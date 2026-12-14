@@ -83,7 +83,7 @@ const Hero = ({ content }) => {
       aria-label="ORGI Instruments & Sensors"
     >
       {/* ─── Background ──────────────────────────────────────────── */}
-      <div ref={bgRef} className="absolute inset-0 z-0 will-change-transform opacity-0">
+      <div ref={bgRef} className="absolute inset-0 z-0 will-change-transform">
         <Image
           src="/images/orgi-hero-bg.jpg"
           alt="ORGI Instruments & Sensors Industrial Instrumentation"
@@ -129,23 +129,23 @@ const Hero = ({ content }) => {
               {content?.heroTitle?.substring(content.heroTitle.indexOf(' ') + 1) || 'INSTRUMENTS & SENSORS'}
             </span>
           </h1>
-          <div className="w-32 h-[2px] bg-gradient-to-r from-[#FF6B00]/0 via-[#FF6B00] to-[#FF6B00]/0 mt-6 md:hidden opacity-0 hero-tagline"></div>
+          <div className="w-32 h-[2px] bg-gradient-to-r from-[#FF6B00]/0 via-[#FF6B00] to-[#FF6B00]/0 mt-6 md:hidden hero-tagline"></div>
         </div>
 
         {/* Tagline */}
-        <div className="hero-tagline flex flex-col md:flex-row items-center md:items-baseline gap-2 md:gap-x-4 mb-8 opacity-0 text-center md:text-left mt-5 md:mt-0">
+        <div className="hero-tagline flex flex-col md:flex-row items-center md:items-baseline gap-2 md:gap-x-4 mb-8 text-center md:text-left mt-5 md:mt-0">
           <span className="text-white/60 text-xs md:text-sm font-heading tracking-[0.2em] uppercase italic">
             Precision in Measurement. Confidence in Every Result.
           </span>
         </div>
 
         {/* Description */}
-        <p className="hero-desc text-white/55 text-sm sm:text-base md:text-lg font-light leading-relaxed max-w-xl mb-10 opacity-0 text-center md:text-left mx-auto md:mx-0">
+        <p className="hero-desc text-white/55 text-sm sm:text-base md:text-lg font-light leading-relaxed max-w-xl mb-10 text-center md:text-left mx-auto md:mx-0">
           {content?.heroDescription || 'ORGI Instruments & Sensors provides industrial instrumentation and measurement-related solutions for businesses that depend on dependable equipment, accurate measurements and professional technical support.'}
         </p>
 
         {/* Horizontal rule */}
-        <div className="hero-rule w-full max-w-2xl h-[1px] bg-gradient-to-r from-[#FF6B00]/60 via-white/20 to-transparent mb-10 opacity-0 hidden md:block" />
+        <div className="hero-rule w-full max-w-2xl h-[1px] bg-gradient-to-r from-[#FF6B00]/60 via-white/20 to-transparent mb-10 hidden md:block" />
 
         {/* CTAs */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 md:gap-5 mb-16 mx-auto md:mx-0 w-full max-w-sm sm:max-w-none">
@@ -153,7 +153,7 @@ const Hero = ({ content }) => {
           {/* Primary — REQUEST RFQ */}
           <Link
             href="/contact"
-            className="hero-cta-btn group relative inline-flex w-full sm:w-auto items-center justify-center gap-4 overflow-hidden rounded-full shadow-[0_4px_30px_rgba(255,107,0,0.3)] hover:shadow-[0_4px_45px_rgba(255,107,0,0.5)] transition-all duration-300 hover:scale-[1.02] opacity-0"
+            className="hero-cta-btn group relative inline-flex w-full sm:w-auto items-center justify-center gap-4 overflow-hidden rounded-full shadow-[0_4px_30px_rgba(255,107,0,0.3)] hover:shadow-[0_4px_45px_rgba(255,107,0,0.5)] transition-all duration-300 hover:scale-[1.02]"
             style={{ textDecoration: 'none' }}
           >
             <span className="relative z-10 flex w-full justify-center items-center gap-2.5 px-5 py-2.5 bg-gradient-to-r from-[#FF6B00] to-[#FF8533] text-white font-heading font-semibold text-[11px] sm:text-xs tracking-[0.16em] uppercase transition-all duration-500 rounded-full border border-[#FF6B00]/50">
@@ -174,12 +174,12 @@ const Hero = ({ content }) => {
           {/* Secondary — Our Services */}
           <Link
             href="/services"
-            className="hero-cta-btn group relative inline-flex w-full sm:w-auto items-center justify-center gap-4 opacity-0"
+            className="hero-cta-btn group relative inline-flex w-full sm:w-auto items-center justify-center gap-4"
             style={{ textDecoration: 'none' }}
           >
             {/* animated border glow */}
             <span
-              className="absolute inset-0 rounded-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+              className="absolute inset-0 rounded-sm group-hover:opacity-100 transition-opacity duration-500"
               style={{ boxShadow: '0 0 0 1px rgba(255,255,255,0.5), 0 0 20px rgba(255,255,255,0.08)' }}
             />
             <span className="relative z-10 flex w-full justify-center items-center gap-2.5 px-5 py-2.5 border border-white/20 text-white/60 font-heading text-[11px] sm:text-xs tracking-[0.16em] uppercase group-hover:border-white/40 group-hover:text-white transition-all duration-300">
@@ -201,7 +201,7 @@ const Hero = ({ content }) => {
               { label: 'ELECTRICAL MEASUREMENT', sub: 'Meters & Testing' },
               { label: 'CALIBRATION', sub: 'Reliable Lab Services' },
             ].map(({ label, sub }) => (
-              <div key={label} className="hero-stat flex flex-col gap-1.5 opacity-0 pr-8 md:pr-0 border-r border-white/10 md:border-r-0 last:border-r-0">
+              <div key={label} className="hero-stat flex flex-col gap-1.5 pr-8 md:pr-0 border-r border-white/10 md:border-r-0 last:border-r-0">
                 <div className="text-[15px] sm:text-base md:text-lg font-heading font-light text-white tracking-tight whitespace-nowrap md:whitespace-normal">
                   {label}
                 </div>
@@ -215,7 +215,7 @@ const Hero = ({ content }) => {
       </div>
 
       {/* ─── Bottom strip ─────────────────────────────────────────── */}
-      <div className="hero-bottomstrip relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between px-4 sm:px-6 md:px-8 lg:px-16 pb-10 opacity-0 overflow-hidden gap-4 sm:gap-0">
+      <div className="hero-bottomstrip relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between px-4 sm:px-6 md:px-8 lg:px-16 pb-10 overflow-hidden gap-4 sm:gap-0">
         {/* Service tags */}
         <div className="flex flex-wrap md:flex-nowrap items-center gap-x-3 gap-y-2 md:gap-5 text-[11px] md:text-xs text-white/40 md:text-white/55 font-heading tracking-[0.15em] md:tracking-[0.18em] uppercase">
           {['Temperature Calibration', 'Pressure Calibration', 'Electrical Calibration', 'Controllers & Sensors', 'Instrument Testing', 'Technical Support'].map((s) => (
