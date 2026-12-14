@@ -257,7 +257,7 @@ function addSignatures(doc, authorizerName, startY) {
   doc.setFontSize(LAYOUT.fontSize.small);
   doc.setFont(LAYOUT.fontName, 'bold');
   doc.setTextColor(...LAYOUT.colors.text);
-  doc.text('For MECELFAB', right + lineW / 2, y + 5, { align: 'center' });
+  doc.text('For ORGI', right + lineW / 2, y + 5, { align: 'center' });
   if (authorizerName) {
     doc.setFont(LAYOUT.fontName, 'normal');
     doc.setFontSize(LAYOUT.fontSize.tiny);

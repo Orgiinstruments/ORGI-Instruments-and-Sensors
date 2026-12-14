@@ -93,13 +93,13 @@ export async function generateMetadata({ params }) {
   if (!industry) return { title: 'Industry Not Found' };
 
   return {
-    title: `${industry.title} | MECELFAB Industrial Solutions`,
+    title: `${industry.title} | ORGI Instruments & Sensors`,
     description: industry.description,
     alternates: {
-      canonical: `https://mecelfabpvtltd.com/industries/${slug}`,
+      canonical: `https://ORGIpvtltd.com/industries/${slug}`,
     },
     openGraph: {
-      title: `${industry.title} | MECELFAB`,
+      title: `${industry.title} | ORGI`,
       description: industry.description,
       images: [{ url: '/images/hero-bg.png', width: 1200, height: 630, alt: industry.title }],
     },
@@ -172,7 +172,7 @@ export default async function IndustryDetailPage({ params }) {
               <span className="text-white/40 text-[10px] font-heading tracking-[0.3em] uppercase">Capabilities</span>
             </div>
             <h2 className="text-2xl md:text-3xl font-heading font-light text-white mb-10">
-              MECELFAB Capabilities for {industry.title}
+              ORGI Capabilities for {industry.title}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {capabilities.map((cap, i) => (
@@ -217,7 +217,7 @@ export default async function IndustryDetailPage({ params }) {
               <span className="text-white/40 text-[10px] font-heading tracking-[0.3em] uppercase">Relevant Services</span>
             </div>
             <h2 className="text-2xl md:text-3xl font-heading font-light text-white mb-10">
-              MECELFAB Services for {industry.title}
+              ORGI Services for {industry.title}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {relatedServices.map((service) => (

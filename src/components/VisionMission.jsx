@@ -68,7 +68,7 @@ const VisionMission = () => {
               Our Vision
             </h3>
             <p style={{ color: '#E2E8F0', fontSize: '1.05rem', lineHeight: 1.6, fontWeight: 400 }}>
-              "To deliver reliable mechanical and structural engineering work for industrial clients, with focus on safety, fabrication quality, and system uptime."
+              "To deliver reliable industrial instrumentation and calibration solutions that support measurement accuracy and operational confidence."
             </p>
           </FadeInCard>
 
@@ -91,7 +91,7 @@ const VisionMission = () => {
               Our Mission
             </h3>
             <p style={{ color: '#E2E8F0', fontSize: '1.05rem', lineHeight: 1.6, fontWeight: 400 }}>
-              "To carry out heavy mechanical work — fabrication, erection, and maintenance — safely, on time, and to documented specifications."
+              "To support industrial businesses with dependable measurement instruments, structured calibration services, and responsive technical expertise."
             </p>
           </FadeInCard>
         </div>

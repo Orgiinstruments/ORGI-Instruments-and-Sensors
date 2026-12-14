@@ -4,7 +4,7 @@ test.describe('Public Website', () => {
   test('Home page loads', async ({ page }) => {
     const response = await page.goto('/');
     expect(response.status()).toBe(200);
-    await expect(page).toHaveTitle(/MECELFAB/i);
+    await expect(page).toHaveTitle(/ORGI/i);
   });
 
   test('Navigation links work', async ({ page }) => {

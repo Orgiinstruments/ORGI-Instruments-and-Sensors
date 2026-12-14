@@ -4,16 +4,21 @@ import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import { Plus, Edit, Trash2, Shield, User as UserIcon } from 'lucide-react';
+import { approveStaffUser, rejectStaffUser } from '@/app/actions/users';
 
 export const metadata = {
-  title: 'User Management | Admin',
+  title: 'Staff & User Management | Admin',
 };
 
 export default async function AdminUsersPage() {
   const session = await getServerSession(authOptions);
   
-  // Protect this specific route for SUPER_ADMIN or ADMIN only
-  if (!session || (session.user.role !== 'SUPER_ADMIN' && session.user.role !== 'ADMIN')) {
+  // Protect this specific route for the single authorized ADMIN only
+  if (
+    !session ||
+    session.user.role !== 'ADMIN' ||
+    session.user.email?.toLowerCase() !== 'jkporgi@gmail.com'
+  ) {
     redirect('/admin/dashboard');
   }
 
@@ -73,8 +78,30 @@ export default async function AdminUsersPage() {
                 </td>
                 <td className="py-4 px-6 text-right">
                   {session.user.email !== user.email && (
-                    <div className="flex items-center justify-end gap-3">
-                      <Link href={`/admin/users/${user.id}/edit`} className="text-blue-600 hover:text-blue-900 transition-colors">
+                    <div className="flex items-center justify-end gap-2">
+                      {user.role === 'PENDING' && (
+                        <>
+                          <form action={approveStaffUser}>
+                            <input type="hidden" name="userId" value={user.id} />
+                            <button
+                              type="submit"
+                              className="px-3 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors"
+                            >
+                              APPROVE
+                            </button>
+                          </form>
+                          <form action={rejectStaffUser}>
+                            <input type="hidden" name="userId" value={user.id} />
+                            <button
+                              type="submit"
+                              className="px-3 py-1 rounded bg-red-600 hover:bg-red-700 text-white text-xs font-semibold transition-colors"
+                            >
+                              REJECT
+                            </button>
+                          </form>
+                        </>
+                      )}
+                      <Link href={`/admin/users/${user.id}/edit`} className="text-blue-600 hover:text-blue-900 transition-colors ml-1">
                         <Edit size={16} />
                       </Link>
                       <button className="text-red-500 hover:text-red-700 transition-colors">

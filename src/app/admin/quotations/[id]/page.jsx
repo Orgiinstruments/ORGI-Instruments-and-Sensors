@@ -154,7 +154,7 @@ export default async function QuotationDetailPage(props) {
             {/* Header */}
             <div className="flex justify-between items-start border-b border-admin-border pb-6 mb-6">
               <div>
-                <h2 className="text-2xl font-black tracking-tight text-admin-heading mb-1">MECELFAB</h2>
+                <h2 className="text-2xl font-black tracking-tight text-admin-heading mb-1">ORGI</h2>
                 <p className="text-xs text-admin-muted max-w-[200px]">Industrial Solutions Private Limited</p>
               </div>
               <div className="text-right">

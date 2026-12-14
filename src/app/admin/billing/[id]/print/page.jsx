@@ -7,7 +7,7 @@ import { getCompanyProfile } from '@/lib/companyConfig';
 import { assertPermission } from '@/lib/permissions';
 
 export const metadata = {
-  title: 'Tax Invoice | MECELFAB',
+  title: 'Tax Invoice | ORGI',
 };
 
 export default async function InvoicePrintPage(props) {

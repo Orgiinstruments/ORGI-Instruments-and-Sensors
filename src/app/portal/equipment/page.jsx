@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { Briefcase, Shield, Calendar, ArrowRight, PlusCircle } from 'lucide-react';
 
 export const metadata = {
-  title: 'My Equipment & AMCs | Customer Portal | MECELFAB',
+  title: 'My Equipment & AMCs | Customer Portal | ORGI',
 };
 
 export default async function CustomerEquipmentPage() {

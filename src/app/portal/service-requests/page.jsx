@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { Shield, PlusCircle, Clock } from 'lucide-react';
 
 export const metadata = {
-  title: 'Service Requests | Customer Portal | MECELFAB',
+  title: 'Service Requests | Customer Portal | ORGI',
 };
 
 export default async function CustomerServiceRequestsPage() {
@@ -70,7 +70,7 @@ export default async function CustomerServiceRequestsPage() {
             <span>Service Requests & Support Tickets</span>
           </h1>
           <p className="text-gray-400 mt-1 text-sm">
-            Track support tickets, emergency breakdown calls, and maintenance inquiries submitted to MECELFAB.
+            Track support tickets, emergency breakdown calls, and maintenance inquiries submitted to ORGI.
           </p>
         </div>
 

@@ -21,7 +21,7 @@ const transporter = hasSmtp
 
 const sendMailSafe = async (options) => {
   if (!transporter) {
-    console.warn('[MECELFAB] SMTP not configured. Email not sent:', options.subject);
+    console.warn('[ORGI] SMTP not configured. Email not sent:', options.subject);
     return;
   }
   return transporter.sendMail(options);
@@ -31,12 +31,12 @@ export const sendVerificationEmail = async (email, token) => {
   const confirmLink = `${process.env.NEXTAUTH_URL}/auth/verify-email?token=${token}`;
 
   const mailOptions = {
-    from: `"MECELFAB" <${process.env.SMTP_USER}>`,
+    from: `"ORGI" <${process.env.SMTP_USER}>`,
     to: email,
     subject: "Verify your email address",
     html: `
       <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
-        <h2>Welcome to MECELFAB</h2>
+        <h2>Welcome to ORGI</h2>
         <p>Please click the button below to verify your email address:</p>
         <a href="${confirmLink}" style="display: inline-block; padding: 10px 20px; background-color: #000; color: #fff; text-decoration: none; border-radius: 5px;">Verify Email</a>
         <p style="margin-top: 20px; font-size: 12px; color: #666;">If you didn't create an account, you can safely ignore this email.</p>
@@ -51,7 +51,7 @@ export const sendPasswordResetEmail = async (email, token) => {
   const resetLink = `${process.env.NEXTAUTH_URL}/auth/reset-password?token=${token}`;
 
   const mailOptions = {
-    from: `"MECELFAB" <${process.env.SMTP_USER}>`,
+    from: `"ORGI" <${process.env.SMTP_USER}>`,
     to: email,
     subject: "Reset your password",
     html: `
@@ -80,7 +80,7 @@ export const sendAdminInquiryNotification = async (inquiryData) => {
     referenceNumber: escapeHtml(inquiryData.referenceNumber),
   };
   const mailOptions = {
-    from: `"MECELFAB Website" <${process.env.SMTP_USER}>`,
+    from: `"ORGI Website" <${process.env.SMTP_USER}>`,
     to: process.env.SMTP_USER,
     subject: `New Service Request — ${safe.referenceNumber}`,
     html: `
@@ -117,13 +117,13 @@ export const sendAdminInquiryNotification = async (inquiryData) => {
 export const sendCustomerInquiryConfirmation = async (customerEmail, customerName, referenceNumber) => {
   const safeName = escapeHtml(customerName);
   const mailOptions = {
-    from: `"MECELFAB Industrial Solutions" <${process.env.SMTP_USER}>`,
+    from: `"ORGI Instruments & Sensors" <${process.env.SMTP_USER}>`,
     to: customerEmail,
     subject: `Your inquiry has been received — ${referenceNumber}`,
     html: `
       <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #333;">
         <div style="background-color: #0a0a0a; padding: 32px; text-align: center;">
-          <h1 style="color: #fff; font-size: 20px; font-weight: 300; letter-spacing: 3px; margin: 0;">MECELFAB</h1>
+          <h1 style="color: #fff; font-size: 20px; font-weight: 300; letter-spacing: 3px; margin: 0;">ORGI</h1>
           <p style="color: #888; font-size: 11px; letter-spacing: 2px; margin: 4px 0 0;">INDUSTRIAL SOLUTIONS</p>
         </div>
 
@@ -131,7 +131,7 @@ export const sendCustomerInquiryConfirmation = async (customerEmail, customerNam
           <h2 style="font-size: 18px; font-weight: 400; margin: 0 0 16px;">Hello ${safeName},</h2>
 
           <p style="font-size: 14px; line-height: 1.7; margin: 0 0 16px;">
-            Thank you for reaching out to MECELFAB. We have received your service inquiry and our engineering team is currently reviewing your requirements.
+            Thank you for reaching out to ORGI. We have received your service inquiry and our engineering team is currently reviewing your requirements.
           </p>
 
           <div style="background-color: #f5f5f5; padding: 20px; border-left: 3px solid #000; margin: 24px 0;">
@@ -150,16 +150,16 @@ export const sendCustomerInquiryConfirmation = async (customerEmail, customerNam
           </ol>
 
           <p style="font-size: 14px; line-height: 1.7; margin: 0 0 24px;">
-            For urgent requirements, you can reach us directly at <a href="mailto:mecelfab@gmail.com" style="color: #000;">mecelfab@gmail.com</a>.
+            For urgent requirements, you can reach us directly at <a href="mailto:ORGI@gmail.com" style="color: #000;">ORGI@gmail.com</a>.
           </p>
 
           <p style="font-size: 14px; margin: 0;">Best Regards,</p>
-          <p style="font-size: 14px; font-weight: 600; margin: 4px 0 0;">The MECELFAB Team</p>
+          <p style="font-size: 14px; font-weight: 600; margin: 4px 0 0;">The ORGI Team</p>
         </div>
 
         <div style="background-color: #f9f9f9; padding: 16px; text-align: center;">
           <p style="font-size: 11px; color: #888; margin: 0;">
-            MECELFAB Industrial Solutions Private Limited &middot; mecelfabpvtltd.com
+            ORGI Instruments & Sensors &middot; ORGIpvtltd.com
           </p>
         </div>
       </div>

@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test.describe('Admin Navigation', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/auth/login');
-    await page.fill('input[type="email"]', 'mecelfab@gmail.com');
+    await page.fill('input[type="email"]', 'ORGI@gmail.com');
     await page.fill('input[type="password"]', 'admin');
     await page.click('button[type="submit"]');
     await page.waitForURL('/');

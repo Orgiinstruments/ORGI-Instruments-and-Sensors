@@ -5,17 +5,13 @@ import { db } from '@/lib/db';
 export const revalidate = 60;
 
 export const metadata = {
-  title: 'Quality & Safety | MECELFAB Industrial Solutions',
-  description: 'ISO 9001:2015 and ISO 45001:2018 certified quality and safety management systems at MECELFAB Industrial Solutions.',
+  title: 'Quality & Technical Competence | ORGI Instruments & Sensors',
+  description: 'Quality-focused instrumentation and calibration operations at ORGI Instruments & Sensors.',
   openGraph: {
-    title: 'Quality & Safety | MECELFAB Industrial Solutions',
-    description: 'ISO 9001:2015 and ISO 45001:2018 certified quality and safety management systems at MECELFAB Industrial Solutions.',
-    url: 'https://mecelfabpvtltd.com/quality',
-    images: [{ url: '/images/hero-bg.png', width: 1200, height: 630, alt: 'MECELFAB Quality & Safety' }],
+    title: 'Quality & Technical Competence | ORGI Instruments & Sensors',
+    description: 'Quality-focused instrumentation and calibration operations at ORGI Instruments & Sensors.',
+    images: [{ url: '/images/hero-bg.png', width: 1200, height: 630, alt: 'ORGI Quality & Technical Competence' }],
     type: 'website',
-  },
-  alternates: {
-    canonical: 'https://mecelfabpvtltd.com/quality',
   },
 };
 
@@ -35,17 +31,46 @@ export default async function QualityPage() {
       <div className="container mx-auto px-4 sm:px-6 md:px-8 max-w-6xl">
 
         {/* Header */}
-        <div className="max-w-3xl mb-20">
+        <div className="max-w-3xl mb-14">
           <div className="flex items-center gap-3 mb-5">
             <div className="w-5 h-[1px] bg-white/30" />
             <span className="text-white/40 text-[10px] font-heading tracking-[0.3em] uppercase">Quality Management</span>
           </div>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-light text-white tracking-tight leading-tight mb-6">
-            Quality & Safety
+            Quality &amp; Technical Competence
           </h1>
           <p className="text-lg text-secondary font-light leading-relaxed max-w-2xl">
-            MECELFAB maintains ISO-certified quality and safety management systems across all service operations.
+            ORGI Instruments &amp; Sensors is committed to measurement accuracy, structured calibration procedures, and transparent technical reporting.
           </p>
+        </div>
+
+        {/* NABL CC-2554 Certificate */}
+        <div className="mb-16 p-6 sm:p-8 rounded-2xl bg-white/[0.03] border border-white/10 flex flex-col sm:flex-row items-center gap-6 sm:gap-8">
+          <img
+            src="/images/nabl-cc-2554.jpg"
+            alt="NABL Certificate CC-2554"
+            className="w-28 h-28 sm:w-32 sm:h-32 object-contain rounded-xl bg-white p-2 shrink-0"
+          />
+          <div className="flex-1 text-center sm:text-left">
+            <span className="text-xs font-heading uppercase tracking-widest text-cyan-400 block mb-2">
+              Quality &amp; Technical Competence
+            </span>
+            <h2 className="text-xl sm:text-2xl font-heading font-medium text-white mb-2">
+              Certificate Reference: CC-2554
+            </h2>
+            <p className="text-secondary text-sm font-light leading-relaxed mb-4">
+              ORGI maintains a focus on quality and technical competence in its measurement-related activities. Please contact our team for information about applicable service scope, available documentation and certification details.
+            </p>
+            <a
+              href="/certificates/Certificate_CC-2554.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-black font-heading text-xs font-semibold uppercase tracking-wider hover:bg-cyan-400 transition-colors"
+            >
+              <span>VIEW CERTIFICATE</span>
+              <span>↗</span>
+            </a>
+          </div>
         </div>
 
         {/* Core Certifications */}

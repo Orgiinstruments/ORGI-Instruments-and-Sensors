@@ -1,325 +1,193 @@
 /**
- * Authoritative fallback repository for MECELFAB's 8 core engineering services.
- * Ensures the website renders complete, high-fidelity technical service data
+ * Authoritative fallback repository for ORGI Instruments & Sensors core services.
+ * Ensures the website renders complete, high-fidelity instrumentation & calibration service data
  * even when the database is offline or during cold static site generation.
  */
 
 export const CORE_SERVICES = [
   {
     id: 'svc-01',
-    title: 'Industrial Erection',
-    slug: 'industrial-erection',
-    description: 'Erection of heavy industrial machinery, structural steel, and complete plant installations with laser alignment and commissioning.',
-    content: 'MECELFAB provides industrial erection services covering structural steel installation, heavy machinery positioning, alignment, grouting, and commissioning. Our erection teams handle projects from single equipment installations to complete plant setups across manufacturing, power, and process industries.',
+    title: 'Electrical Measurement Calibration',
+    slug: 'electrical-measurement-calibration',
+    description: 'Precision calibration for digital multimeters, clamp meters, insulation testers, process calibrators, and electrical measurement instruments.',
+    content: 'ORGI Instruments & Sensors provides electrical measurement calibration services to support industrial quality control, maintenance, and testing operations. We verify accuracy across voltage, current, resistance, frequency, and continuity parameters.',
     scopeOfWork: JSON.stringify([
-      'Structural steel erection and installation',
-      'Heavy machinery positioning and alignment',
-      'Precision grouting and foundation work',
-      'Piping and ducting installation',
-      'Equipment lifting and rigging',
-      'Alignment and leveling using laser instruments',
-      'Commissioning and start-up support',
-      'As-built documentation'
+      'Digital & analog multimeter calibration',
+      'Clamp meter & earth tester calibration',
+      'Insulation resistance tester verification',
+      'Process loop & multifunction calibrator checks',
+      'Panel meter & ammeter/voltmeter calibration',
+      'Detailed calibration & test reporting'
     ]),
     processSteps: JSON.stringify([
-      'Requirement Analysis',
-      'Site Assessment',
-      'Engineering & Planning',
-      'Foundation Preparation',
-      'Erection & Installation',
-      'Alignment & Grouting',
-      'Testing & Commissioning',
-      'Handover'
+      'Instrument Receiving & Visual Inspection',
+      'Pre-Calibration Functional Check',
+      'Reference Standard Comparison',
+      'Multi-Point Measurement Verification',
+      'Adjustment (where applicable)',
+      'Calibration Report & Documentation'
     ]),
     equipment: JSON.stringify([
-      'Mobile cranes (25T–200T capacity)',
-      'Hydraulic jacking systems',
-      'Laser alignment instruments',
-      'Torque wrenches and tensioning tools',
-      'Scaffolding and access platforms',
-      'Welding equipment (SMAW, MIG, TIG)',
-      'Survey and leveling instruments'
+      'Multifunction Electrical Calibrators',
+      'Precision Reference Multimeters',
+      'Standard Resistors & Shunts',
+      'High-Voltage Insulation Test Standards'
     ]),
-    industriesServed: JSON.stringify(['Manufacturing', 'Power & Energy', 'Industrial Maintenance']),
+    industriesServed: JSON.stringify(['Industrial Manufacturing', 'Engineering', 'Process Industries', 'Electrical & Instrumentation']),
     faq: JSON.stringify([
-      { question: 'What types of machinery can MECELFAB erect?', a: 'We handle industrial machinery ranging from 1 ton to 100+ tons including turbines, generators, presses, boilers, reactors, and complete production lines.' },
-      { question: 'Do you provide alignment services?', a: 'Yes. Our teams use laser alignment instruments for precision positioning of rotating equipment, presses, and heavy machinery.' },
-      { question: 'What is the typical timeline for erection projects?', a: 'Single equipment installation: 1-5 days. Complete plant erection: 4-16 weeks depending on scale and complexity.' }
+      { question: 'What electrical instruments can be calibrated?', a: 'We calibrate multimeters, clamp meters, insulation testers, earth testers, panel meters, and process calibrators.' },
+      { question: 'How do I schedule an electrical calibration?', a: 'Contact our Ambattur, Chennai laboratory via phone, WhatsApp, or the online enquiry form with your instrument list.' }
     ]),
   },
   {
     id: 'svc-02',
-    title: 'Industrial Fabrication',
-    slug: 'industrial-fabrication',
-    description: 'Metal fabrication for industrial structures, equipment, and systems using certified welding and quality-controlled processes.',
-    content: 'MECELFAB provides industrial fabrication covering structural steel, pressure vessels, piping systems, tanks, and custom industrial components. Our fabrication facility handles mild steel, stainless steel, and alloy steel with certified welding procedures and quality inspection at every stage.',
+    title: 'Temperature Calibration',
+    slug: 'temperature-calibration',
+    description: 'Accurate calibration for RTDs, thermocouples, digital temperature controllers, indicators, and industrial temperature sensors.',
+    content: 'ORGI Instruments & Sensors offers temperature measurement and calibration services for industrial sensors, controllers, and indicators. Our procedures help ensure reliable thermal monitoring across manufacturing and process operations.',
     scopeOfWork: JSON.stringify([
-      'Structural steel fabrication',
-      'Pressure vessel and tank fabrication',
-      'Piping and pipe spool fabrication',
-      'Custom industrial components',
-      'Plate rolling and bending',
-      'CNC cutting and profiling',
-      'Certified welding (SMAW, MIG, TIG, SAW)',
-      'Surface treatment and painting'
+      'RTD (Pt100 / Pt1000) sensor calibration',
+      'Thermocouple (Type J, K, T, R, S) verification',
+      'Digital temperature controller & indicator calibration',
+      'Temperature transmitter loop verification',
+      'Dry-well & comparison bath testing',
+      'Thermal measurement uncertainty evaluation'
     ]),
     processSteps: JSON.stringify([
-      'Design Review',
-      'Material Procurement',
-      'Cutting & Profiling',
-      'Forming & Bending',
-      'Welding & Assembly',
-      'Inspection & Testing',
-      'Surface Treatment',
-      'Delivery & Installation'
+      'Sensor & Controller Inspection',
+      'Thermal Stabilization',
+      'Multi-Point Temperature Comparison',
+      'Deviation & Error Recording',
+      'Calibration Report Generation'
     ]),
     equipment: JSON.stringify([
-      'CNC plasma and gas cutting machines',
-      'Plate rolling machines (up to 50mm thickness)',
-      'Hydraulic press brakes',
-      'MIG/TIG/SAW welding stations',
-      'Overhead cranes (10T–30T)',
-      'Shot blasting and painting booth',
-      'CMM and dimensional inspection tools'
+      'Dry-Block Temperature Calibrators',
+      'Reference Standard PRT / RTD Sensors',
+      'Precision Temperature Readout Indicators',
+      'Thermocouple Reference Simulators'
     ]),
-    industriesServed: JSON.stringify(['Manufacturing', 'Power & Energy', 'Oil & Gas', 'Industrial Maintenance']),
+    industriesServed: JSON.stringify(['Industrial Manufacturing', 'Process Industries', 'Engineering', 'Electrical & Instrumentation']),
     faq: JSON.stringify([
-      { question: 'What materials can MECELFAB fabricate?', a: 'We work with mild steel, stainless steel (304/316), aluminum, and alloy steels. Our facility handles plate thickness from 3mm to 50mm.' },
-      { question: 'Do you provide certified welding?', a: 'Yes. All welding is performed by certified welders following approved WPS/PQR procedures. We provide weld maps and test certificates.' },
-      { question: 'Can you handle large-volume fabrication?', a: 'Our fabrication yard is equipped for both prototype and large-batch production runs with consistent quality control.' }
+      { question: 'Do you calibrate both sensors and controllers?', a: 'Yes, we calibrate RTDs, thermocouples, digital temperature controllers, and temperature indicators.' },
+      { question: 'Can we send instruments to your Chennai lab?', a: 'Yes, instruments can be dropped off or shipped to our facility in Ambattur, Chennai during working hours (9:30 AM – 5:30 PM).' }
     ]),
   },
   {
     id: 'svc-03',
-    title: 'Hydraulic and Pneumatic System Overhauling',
-    slug: 'hydraulic-pneumatic-overhauling',
-    description: 'Complete system diagnostics, overhaul, and restoration of hydraulic and pneumatic systems for industrial equipment.',
-    content: 'MECELFAB provides comprehensive hydraulic and pneumatic system overhauling including cylinder repair, pump rebuilds, valve servicing, hose replacement, and full system testing. We restore systems to OEM specifications with documented test reports.',
+    title: 'Pressure Instrument Calibration',
+    slug: 'pressure-instrument-calibration',
+    description: 'Reliable calibration for analog and digital pressure gauges, pressure transmitters, vacuum gauges, and differential pressure instruments.',
+    content: 'ORGI Instruments & Sensors provides pressure measurement calibration for industrial gauges, transmitters, and switches. Accurate pressure monitoring is essential for plant safety, process efficiency, and equipment reliability.',
     scopeOfWork: JSON.stringify([
-      'Hydraulic cylinder repair and resealing',
-      'Hydraulic pump and motor rebuilds',
-      'Control valve servicing and calibration',
-      'Pneumatic cylinder and valve repair',
-      'System flushing and oil analysis',
-      'Hose and fitting replacement',
-      'Pressure testing and leak detection',
-      'System performance documentation'
+      'Analog & digital pressure gauge calibration',
+      'Pressure & differential pressure transmitter calibration',
+      'Vacuum & compound gauge verification',
+      'Pressure switch setpoint testing',
+      'Zero & span verification',
+      'Hysteresis & repeatability checks'
     ]),
     processSteps: JSON.stringify([
-      'System Inspection',
-      'Fault Diagnosis',
-      'Disassembly',
-      'Component Repair/Replacement',
-      'Reassembly',
-      'System Flushing',
-      'Pressure Testing',
-      'Performance Validation'
+      'Port & Thread Inspection',
+      'Leakage & Zero Check',
+      'Ascending & Descending Pressure Points',
+      'Deviation Calculation',
+      'Calibration Documentation'
     ]),
     equipment: JSON.stringify([
-      'Hydraulic test benches (up to 700 bar)',
-      'Pneumatic test equipment',
-      'Oil sampling and analysis kits',
-      'Cylinder honing equipment',
-      'Torque tools and calibrated gauges',
-      'Filter carts and flushing units',
-      'Leak detection equipment'
+      'Hydraulic & Pneumatic Pressure Comparators',
+      'Digital Reference Pressure Gauges',
+      'Precision Pressure Controllers',
+      'Vacuum Reference Standards'
     ]),
-    industriesServed: JSON.stringify(['Manufacturing', 'Construction', 'Industrial Maintenance']),
+    industriesServed: JSON.stringify(['Process Industries', 'Industrial Manufacturing', 'Engineering', 'Electrical & Instrumentation']),
     faq: JSON.stringify([
-      { question: 'How do I know if my hydraulic system needs overhauling?', a: 'Signs include slow operation, pressure drops, oil leakage, unusual noise, and overheating. We offer diagnostic assessments to determine the required scope.' },
-      { question: 'Do you provide on-site overhauling?', a: 'Yes. Our mobile service teams can perform most overhauling work at your facility to minimize equipment downtime.' },
-      { question: 'What is the typical turnaround time?', a: 'Cylinder resealing: 1-3 days. Complete system overhaul: 3-10 days depending on system complexity.' }
+      { question: 'What pressure instruments do you cover?', a: 'We calibrate analog pressure gauges, digital gauges, vacuum gauges, and industrial pressure transmitters.' },
+      { question: 'How often should pressure gauges be calibrated?', a: 'Calibration intervals depend on process criticality and operating conditions; we can help establish a suitable schedule.' }
     ]),
   },
   {
     id: 'svc-04',
-    title: 'Industrial Generator Spare Parts',
-    slug: 'generator-spare-parts',
-    description: 'Genuine and OEM-equivalent spare parts for industrial generators including engines, alternators, and control systems.',
-    content: 'MECELFAB supplies genuine and OEM-equivalent spare parts for industrial diesel and gas generators. We stock critical components for major generator brands and provide technical guidance for part selection and compatibility.',
+    title: 'Instrument Testing & Inspection',
+    slug: 'instrument-testing-inspection',
+    description: 'Comprehensive functional testing, diagnostic inspection, and performance verification for industrial measurement instruments and sensors.',
+    content: 'ORGI Instruments & Sensors conducts structured testing and inspection of industrial instrumentation to identify drift, sensor faults, and signal inaccuracies before they impact production.',
     scopeOfWork: JSON.stringify([
-      'Engine spare parts (pistons, rings, gaskets, filters)',
-      'Alternator and AVR components',
-      'Control panel and instrumentation parts',
-      'Fuel system components',
-      'Cooling system parts',
-      'Exhaust system components',
-      'Battery and starting system parts',
-      'Genuine oil and coolant supplies'
+      'Incoming instrument functional testing',
+      'Signal output & loop integrity checks (4–20 mA, 0–10 V)',
+      'Sensor continuity & insulation verification',
+      'Controller relay & alarm output testing',
+      'Pre-commissioning instrument verification'
     ]),
     processSteps: JSON.stringify([
-      'Requirement Identification',
-      'Part Number Verification',
-      'Availability Check',
-      'Quotation',
-      'Order Processing',
-      'Quality Verification',
-      'Delivery',
-      'Installation Support'
+      'Visual & Mechanical Inspection',
+      'Electrical & Signal Testing',
+      'Functional Simulation',
+      'Diagnostic Reporting'
     ]),
-    equipment: JSON.stringify([]),
-    industriesServed: JSON.stringify(['Power & Energy', 'Manufacturing', 'Construction']),
+    equipment: JSON.stringify([
+      'Loop Calibrators',
+      'Signal Generators & Simulators',
+      'Digital Storage Oscilloscopes',
+      'Benchtop Power Supplies'
+    ]),
+    industriesServed: JSON.stringify(['Industrial Manufacturing', 'Engineering', 'Process Industries', 'Electrical & Instrumentation']),
     faq: JSON.stringify([
-      { question: 'Which generator brands do you support?', a: 'We supply parts for Cummins, Perkins, Caterpillar, Mahindra Powerol, Kirloskar, and other major industrial generator brands.' },
-      { question: 'Are the parts genuine or equivalent?', a: 'We stock both genuine OEM parts and certified OEM-equivalent components. All parts come with quality assurance.' },
-      { question: 'Can you source parts not in stock?', a: 'Yes. We have established supply chains for urgent and non-standard part requirements across Tamil Nadu and South India.' }
+      { question: 'Can you test faulty sensors or controllers?', a: 'Yes, we perform diagnostic testing on temperature sensors, controllers, transmitters, and electrical meters to determine serviceability.' }
     ]),
   },
   {
     id: 'svc-05',
-    title: 'Annual Maintenance Contract (AMC)',
-    slug: 'amc',
-    description: 'Comprehensive annual maintenance services for industrial equipment, generators, compressors, and hydraulic systems.',
-    content: 'MECELFAB offers structured Annual Maintenance Contracts covering preventive maintenance, breakdown support, and scheduled servicing for industrial equipment. Our AMC programs are designed to maximize equipment uptime and extend service life.',
+    title: 'Technical Support & Field Service',
+    slug: 'technical-support',
+    description: 'Application guidance, instrument selection assistance, and technical support for industrial measurement and control systems.',
+    content: 'ORGI Instruments & Sensors supports engineering and maintenance teams with practical technical guidance on instrument selection, sensor compatibility, and measurement troubleshooting.',
     scopeOfWork: JSON.stringify([
-      'Scheduled preventive maintenance visits',
-      'Breakdown and emergency repair support',
-      'Oil and filter replacement',
-      'Belt and hose inspection/replacement',
-      'Electrical system inspection',
-      'Performance testing and reporting',
-      'Spare parts management',
-      'Detailed service reports per visit'
+      'Instrument selection & application support',
+      'Sensor & controller compatibility guidance',
+      'Measurement troubleshooting & consultation',
+      'On-site technical assistance (as scheduled)'
     ]),
     processSteps: JSON.stringify([
-      'Equipment Assessment',
-      'AMC Scope Definition',
-      'Contract Agreement',
-      'Maintenance Schedule',
-      'Scheduled Visits',
-      'Breakdown Response',
-      'Reporting',
-      'Annual Review'
+      'Requirement Consultation',
+      'Application & Range Review',
+      'Instrument Recommendation',
+      'Post-Deployment Support'
     ]),
-    equipment: JSON.stringify([]),
-    industriesServed: JSON.stringify(['Manufacturing', 'Power & Energy', 'Industrial Maintenance', 'Commercial']),
+    equipment: JSON.stringify([
+      'Portable Field Calibrators',
+      'Handheld Diagnostic Meters',
+      'Loop Testing Kits'
+    ]),
+    industriesServed: JSON.stringify(['Industrial Manufacturing', 'Engineering', 'Process Industries', 'Electrical & Instrumentation']),
     faq: JSON.stringify([
-      { question: 'What is included in an AMC?', a: 'Standard AMCs include scheduled preventive maintenance visits, breakdown support, oil/filter changes, and performance testing. Specific scope is defined per contract.' },
-      { question: 'How many visits are included?', a: 'Typically 4-12 visits per year depending on the contract tier and equipment type.' },
-      { question: 'What is the response time for breakdowns?', a: 'AMC customers receive priority breakdown support with response times defined in the contract (typically 24-48 hours).' }
+      { question: 'How can I reach technical support?', a: 'Call or WhatsApp us at 9444386671 or 9364460299, or email orginabllab@gmail.com.' }
     ]),
   },
   {
     id: 'svc-06',
-    title: 'Industrial Generator Rental',
-    slug: 'generator-rental',
-    description: 'Reliable industrial generators for rent with installation, fuel management, and maintenance support.',
-    content: 'MECELFAB provides industrial generator rental services covering temporary power requirements for construction sites, events, plant shutdowns, and emergency backup. Our fleet includes generators from 20 kVA to 500 kVA with full installation and support.',
+    title: 'Annual Calibration Contracts (AMC)',
+    slug: 'amc',
+    description: 'Scheduled periodic calibration and instrument health tracking to keep your plant measurement systems compliant and reliable.',
+    content: 'ORGI Instruments & Sensors offers structured Annual Calibration & Maintenance Contracts (AMC) tailored to your plant instrument inventory, helping you avoid overdue calibrations and unexpected measurement drift.',
     scopeOfWork: JSON.stringify([
-      'Generator sizing and selection',
-      'Delivery and installation',
-      'Fuel supply and management',
-      'Load banking and commissioning',
-      '24/7 monitoring and support',
-      'Maintenance during rental period',
-      'Fuel consumption reporting',
-      'Pickup and de-installation'
+      'Scheduled periodic calibration cycles',
+      'Instrument inventory & due-date tracking',
+      'Priority laboratory turnaround',
+      'Consolidated calibration records'
     ]),
     processSteps: JSON.stringify([
-      'Power Requirement Assessment',
-      'Generator Selection',
-      'Site Preparation',
-      'Delivery & Installation',
-      'Commissioning',
-      'Operation & Monitoring',
-      'Maintenance',
-      'Pickup & De-installation'
+      'Instrument List & Scope Review',
+      'Schedule Planning',
+      'Periodic Calibration Execution',
+      'Recordkeeping & Renewal'
     ]),
     equipment: JSON.stringify([
-      'Diesel generators: 20 kVA – 500 kVA',
-      'Silent and super-silent canopy options',
-      'Synchronized parallel operation capability',
-      'Automatic transfer switches (ATS)',
-      'Fuel storage tanks',
-      'Load banks for testing'
+      'Full Laboratory Calibration Suite',
+      'Asset Tracking & Reporting System'
     ]),
-    industriesServed: JSON.stringify(['Construction', 'Manufacturing', 'Events', 'Commercial', 'Power & Energy']),
+    industriesServed: JSON.stringify(['Industrial Manufacturing', 'Process Industries', 'Engineering', 'Electrical & Instrumentation']),
     faq: JSON.stringify([
-      { question: 'What generator capacities are available for rent?', a: 'Our rental fleet includes generators from 20 kVA to 500 kVA with both open and silent canopy options.' },
-      { question: 'Is fuel included in the rental?', a: 'Fuel can be included as part of a comprehensive rental package or supplied separately. We provide consumption reporting.' },
-      { question: 'Do you handle installation?', a: 'Yes. Our team handles delivery, installation, commissioning, and fuel setup as part of the rental service.' }
-    ]),
-  },
-  {
-    id: 'svc-07',
-    title: 'Air Compressor Rental',
-    slug: 'air-compressor-rental',
-    description: 'High-capacity industrial air compressors for rent with installation and maintenance support.',
-    content: 'MECELFAB provides industrial air compressor rental services for construction, manufacturing, and process applications. Our fleet includes rotary screw and reciprocating compressors with associated air treatment equipment.',
-    scopeOfWork: JSON.stringify([
-      'Compressor sizing and selection',
-      'Delivery and installation',
-      'Air treatment (dryers, filters)',
-      'Piping and distribution setup',
-      'Maintenance during rental period',
-      'Performance monitoring',
-      'Oil and filter changes',
-      'Pickup and de-installation'
-    ]),
-    processSteps: JSON.stringify([
-      'Air Demand Assessment',
-      'Compressor Selection',
-      'Site Preparation',
-      'Delivery & Installation',
-      'Commissioning',
-      'Operation & Monitoring',
-      'Maintenance',
-      'Pickup & De-installation'
-    ]),
-    equipment: JSON.stringify([
-      'Rotary screw compressors: 50 CFM – 1000 CFM',
-      'Reciprocating compressors: 25 CFM – 200 CFM',
-      'Refrigerated air dryers',
-      'Desiccant air dryers',
-      'Inline filtration systems',
-      'Air receiver tanks'
-    ]),
-    industriesServed: JSON.stringify(['Construction', 'Manufacturing', 'Automotive', 'Industrial Maintenance']),
-    faq: JSON.stringify([
-      { question: 'What compressor sizes are available?', a: 'Our rental fleet ranges from 50 CFM to 1000 CFM rotary screw compressors and 25 CFM to 200 CFM reciprocating units.' },
-      { question: 'Do you provide air treatment equipment?', a: 'Yes. We supply refrigerated and desiccant dryers, filtration systems, and air receivers as part of the rental package.' },
-      { question: 'Is maintenance included?', a: 'Yes. Routine maintenance including oil and filter changes is included in the rental agreement.' }
-    ]),
-  },
-  {
-    id: 'svc-08',
-    title: 'Turbocharger Services',
-    slug: 'turbocharger-services',
-    description: 'Repair, maintenance, and overhaul of industrial turbochargers for diesel engines and gas turbines.',
-    content: 'MECELFAB provides specialized turbocharger services including rebuild, repair, and maintenance for industrial diesel engines and gas turbines. Our turbocharger technicians handle cartridge replacement, shaft balancing, and complete unit overhauls.',
-    scopeOfWork: JSON.stringify([
-      'Turbocharger inspection and diagnostics',
-      'Cartridge replacement and rebuild',
-      'Shaft and bearing inspection',
-      'Compressor and turbine wheel inspection',
-      'V-band and clamp assembly',
-      'Actuator testing and calibration',
-      'Oil and coolant line inspection',
-      'Performance testing'
-    ]),
-    processSteps: JSON.stringify([
-      'Performance Assessment',
-      'Removal & Inspection',
-      'Disassembly',
-      'Component Inspection',
-      'Repair/Replacement',
-      'Reassembly',
-      'Balancing & Testing',
-      'Reinstallation'
-    ]),
-    equipment: JSON.stringify([
-      'Turbocharger balancing machine',
-      'Vibration analysis equipment',
-      'Compressor flow testing rig',
-      'Oil feed pressure test equipment',
-      'Specialized turbocharger tools',
-      'Shaft runout measurement tools'
-    ]),
-    industriesServed: JSON.stringify(['Power & Energy', 'Marine', 'Oil & Gas', 'Manufacturing']),
-    faq: JSON.stringify([
-      { question: 'What turbocharger brands do you service?', a: 'We service Holset, Garrett, BorgWarner, Napier, ABB, and other major industrial turbocharger brands.' },
-      { question: 'What are common signs of turbocharger failure?', a: 'Loss of engine power, excessive exhaust smoke, whistling or grinding noises, and high oil consumption.' },
-      { question: 'Do you dynamic balance turbocharger rotors?', a: 'Yes. All rebuilt turbochargers undergo precision high-speed dynamic balancing before reassembly.' }
+      { question: 'How do we set up an AMC?', a: 'Share your instrument list and preferred calibration frequency with our team, and we will prepare a tailored service schedule.' }
     ]),
   }
 ];

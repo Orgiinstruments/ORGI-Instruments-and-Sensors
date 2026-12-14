@@ -10,14 +10,14 @@ export default function ContentEditor({ initialSettings, saveContentAction }) {
   // Parse initial JSON strings into state
   const [homepage, setHomepage] = useState(initialSettings.find(s => s.key === 'CONTENT_HOMEPAGE')?.value ? JSON.parse(initialSettings.find(s => s.key === 'CONTENT_HOMEPAGE').value) : {
     heroTitle: 'INDUSTRIAL FABRICATION & ERECTION',
-    heroDescription: 'MECELFAB delivers industrial fabrication, erection, and mechanical services with a focus on safety and quality.',
+    heroDescription: 'ORGI delivers industrial fabrication, erection, and mechanical services with a focus on safety and quality.',
     heroCta: 'REQUEST RFQ',
     secondaryCta: 'Our Services',
     aboutHeading: 'WHO WE ARE'
   });
 
   const [about, setAbout] = useState(initialSettings.find(s => s.key === 'CONTENT_ABOUT')?.value ? JSON.parse(initialSettings.find(s => s.key === 'CONTENT_ABOUT').value) : {
-    title: 'About MECELFAB',
+    title: 'About ORGI',
     mission: 'To provide dependable engineering solutions that support industrial growth while maintaining strong safety and quality standards.',
     vision: 'To be the preferred mechanical and fabrication partner for major industrial sectors across the region.',
     values: 'Safety, Quality, Integrity, Innovation'
@@ -29,9 +29,9 @@ export default function ContentEditor({ initialSettings, saveContentAction }) {
       try {
         const parsed = JSON.parse(existing);
         return {
-          companyName: parsed.companyName || 'MECELFAB INDUSTRIAL SOLUTIONS PRIVATE LIMITED',
+          companyName: parsed.companyName || 'ORGI Instruments & Sensors',
           phone: parsed.phone || '',
-          email: parsed.email || 'mecelfab@gmail.com',
+          email: parsed.email || 'ORGI@gmail.com',
           address: parsed.address || '',
           workingHours: parsed.workingHours || 'Mon - Sat: 9:00 AM - 6:00 PM IST',
           linkedin: parsed.linkedin || '',
@@ -42,9 +42,9 @@ export default function ContentEditor({ initialSettings, saveContentAction }) {
       }
     }
     return {
-      companyName: 'MECELFAB INDUSTRIAL SOLUTIONS PRIVATE LIMITED',
+      companyName: 'ORGI Instruments & Sensors',
       phone: '',
-      email: 'mecelfab@gmail.com',
+      email: 'ORGI@gmail.com',
       address: '',
       workingHours: 'Mon - Sat: 9:00 AM - 6:00 PM IST',
       linkedin: '',

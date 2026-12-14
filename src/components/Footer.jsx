@@ -24,16 +24,27 @@ const Footer = ({ contact }) => {
           {/* Brand Info & Contact Points */}
           <div className="lg:pr-4">
             <Link href="/" className="inline-block mb-6">
-              <Image
-                src="/images/logo-dark-mode.png"
-                alt="MECELFAB Industrial Solutions"
-                width={500}
-                height={166}
-                className="h-14 sm:h-16 w-auto object-contain drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)] transition-transform duration-300 hover:scale-[1.02]"
-              />
+              <div className="flex items-center gap-3">
+                <Image
+                  src="/images/orgi-logo.jpg"
+                  alt="ORGI Instruments & Sensors"
+                  width={48}
+                  height={48}
+                  className="h-12 w-12 rounded-lg object-contain bg-white p-0.5 shadow-md"
+                  unoptimized
+                />
+                <div className="flex flex-col leading-none">
+                  <span className="font-heading text-2xl font-bold tracking-[0.18em] text-white">
+                    ORGI
+                  </span>
+                  <span className="mt-1 text-[10px] font-medium tracking-[0.22em] uppercase text-cyan-300/90">
+                    Instruments &amp; Sensors
+                  </span>
+                </div>
+              </div>
             </Link>
             <p className="text-base sm:text-lg text-white/90 font-light leading-relaxed mb-6">
-              Engineering reliable solutions for industrial growth. Serving fabrication, erection, power distribution, and heavy industrial utility setups across Tamil Nadu and South India.
+              ORGI Instruments &amp; Sensors provides industrial instrumentation and measurement-related solutions, supporting businesses with reliable instruments, technical expertise and calibration services.
             </p>
 
             {/* Contact Points */}
@@ -46,9 +57,15 @@ const Footer = ({ contact }) => {
                 <div>
                   <span className="text-[11px] font-heading uppercase tracking-wider text-secondary block mb-0.5">Phone</span>
                   <div className="flex items-center gap-2 flex-wrap text-white/90 font-light">
-                    <a href={`tel:${(contact?.phone || '+91 9994751504').replace(/[^0-9+]/g, '')}`} className="hover:text-accent transition-colors">
-                      {contact?.phone || '+91 9994751504'}
+                    <a href={`tel:${(contact?.phone || '+91 9444386671').replace(/[^0-9+]/g, '')}`} className="hover:text-accent transition-colors">
+                      {contact?.phone || '+91 9444386671'}
                     </a>
+                    <>
+                      <span className="text-white/30">/</span>
+                      <a href={`tel:${(contact?.secondaryPhone || '+91 9364460299').replace(/[^0-9+]/g, '')}`} className="hover:text-accent transition-colors">
+                        {contact?.secondaryPhone || '+91 9364460299'}
+                      </a>
+                    </>
                   </div>
                 </div>
               </div>
@@ -61,10 +78,10 @@ const Footer = ({ contact }) => {
                 <div>
                   <span className="text-[11px] font-heading uppercase tracking-wider text-secondary block mb-0.5">Email</span>
                   <a
-                    href={`mailto:${contact?.email || 'mecelfab@gmail.com'}`}
+                    href={`mailto:${contact?.email || 'orginabllab@gmail.com'}`}
                     className="text-white/90 font-light hover:text-accent transition-colors break-all block"
                   >
-                    {contact?.email || 'mecelfab@gmail.com'}
+                    {contact?.email || 'orginabllab@gmail.com'}
                   </a>
                 </div>
               </div>
@@ -79,12 +96,12 @@ const Footer = ({ contact }) => {
                 <div>
                   <span className="text-[11px] font-heading uppercase tracking-wider text-secondary block mb-0.5">WhatsApp</span>
                   <a
-                    href={`https://wa.me/${(contact?.phone || '').replace(/[^0-9]/g, '')}?text=${encodeURIComponent('Hello MECELFAB, I have an industrial service requirement.')}`}
+                    href={`https://wa.me/${(contact?.whatsapp || contact?.phone || '919444386671').replace(/[^0-9]/g, '')}?text=${encodeURIComponent('Hello ORGI Instruments & Sensors, I have an instrumentation or calibration enquiry.')}`}
                     target="_blank"
                     rel="noreferrer"
                     className="text-white/90 font-light hover:text-emerald-400 transition-colors inline-flex items-center gap-1.5"
                   >
-                    <span>WhatsApp Inquiries</span>
+                    <span>WhatsApp Enquiries</span>
                     <span className="text-xs text-emerald-400">↗</span>
                   </a>
                 </div>
@@ -126,10 +143,10 @@ const Footer = ({ contact }) => {
             </h4>
             <div className="flex flex-wrap gap-2">
               <Link href="/about" className="px-3.5 py-2 bg-white/5 border border-white/10 rounded-lg text-xs font-heading tracking-wider uppercase text-secondary hover:text-white transition-colors">About</Link>
+              <Link href="/equipment" className="px-3.5 py-2 bg-white/5 border border-white/10 rounded-lg text-xs font-heading tracking-wider uppercase text-secondary hover:text-white transition-colors">Products</Link>
               <Link href="/services" className="px-3.5 py-2 bg-white/5 border border-white/10 rounded-lg text-xs font-heading tracking-wider uppercase text-secondary hover:text-white transition-colors">Services</Link>
               <Link href="/industries" className="px-3.5 py-2 bg-white/5 border border-white/10 rounded-lg text-xs font-heading tracking-wider uppercase text-secondary hover:text-white transition-colors">Industries</Link>
-              <Link href="/projects" className="px-3.5 py-2 bg-white/5 border border-white/10 rounded-lg text-xs font-heading tracking-wider uppercase text-secondary hover:text-white transition-colors">Projects</Link>
-              <Link href="/equipment" className="px-3.5 py-2 bg-white/5 border border-white/10 rounded-lg text-xs font-heading tracking-wider uppercase text-secondary hover:text-white transition-colors">Equipment</Link>
+              <Link href="/quality" className="px-3.5 py-2 bg-white/5 border border-white/10 rounded-lg text-xs font-heading tracking-wider uppercase text-secondary hover:text-white transition-colors">Quality</Link>
               <Link href="/contact" className="px-3.5 py-2 bg-white/5 border border-white/10 rounded-lg text-xs font-heading tracking-wider uppercase text-secondary hover:text-white transition-colors">Contact</Link>
             </div>
           </div>
@@ -142,11 +159,11 @@ const Footer = ({ contact }) => {
             </h4>
             <ul className="flex flex-col gap-2.5 text-sm font-light">
               {[
-                { href: '/about', label: 'About Company' },
-                { href: '/services', label: 'Core Services' },
-                { href: '/industries', label: 'Industries We Serve' },
-                { href: '/projects', label: 'Featured Projects' },
-                { href: '/equipment', label: 'Equipment Catalog' },
+                { href: '/about', label: 'About Us' },
+                { href: '/equipment', label: 'Products & Instruments' },
+                { href: '/services', label: 'Calibration & Services' },
+                { href: '/industries', label: 'Industries Served' },
+                { href: '/quality', label: 'Quality & Competence' },
                 { href: '/contact', label: 'Contact Us' },
               ].map((item) => (
                 <li key={item.href}>
@@ -170,10 +187,10 @@ const Footer = ({ contact }) => {
             </h4>
             <ul className="flex flex-col gap-2.5 text-sm font-light">
               {[
-                { href: '/services/industrial-fabrication', label: 'Industrial Fabrication' },
-                { href: '/services/industrial-erection', label: 'Industrial Erection' },
-                { href: '/services/hydraulic-pneumatic-overhauling', label: 'Hydraulic Systems' },
-                { href: '/services/generator-rental', label: 'Generator Rental' },
+                { href: '/services/electrical-measurement-calibration', label: 'Electrical Calibration' },
+                { href: '/services/temperature-calibration', label: 'Temperature Calibration' },
+                { href: '/services/pressure-instrument-calibration', label: 'Pressure Calibration' },
+                { href: '/services/instrument-testing-inspection', label: 'Testing & Inspection' },
               ].map((item) => (
                 <li key={item.href}>
                   <Link
@@ -188,24 +205,32 @@ const Footer = ({ contact }) => {
             </ul>
           </div>
 
-          {/* Standards & Certifications */}
+          {/* Location & Working Hours */}
           <div>
             <h4 className="text-white text-xs font-heading tracking-widest uppercase mb-6 flex items-center gap-2">
               <ShieldCheck size={15} className="text-accent" />
-              Regulatory
+              Location &amp; Hours
             </h4>
             <div className="space-y-4 text-sm font-light">
               <div className="border-l-2 border-accent/60 pl-3.5">
-                <div className="text-white font-medium text-sm">ISO 9001:2015</div>
-                <div className="text-secondary text-xs mt-0.5">Quality Management System</div>
+                <div className="text-white font-medium text-sm">Ambattur, Chennai</div>
+                <div className="text-secondary text-xs mt-0.5 leading-relaxed">
+                  {contact?.address || 'No. 8A, Natarajan Street, Padmavathi Srinivasan Nagar, Ambattur, Chennai, Tamil Nadu, India – 600053'}
+                </div>
               </div>
               <div className="border-l-2 border-accent/60 pl-3.5">
-                <div className="text-white font-medium text-sm">ISO 45001:2018</div>
-                <div className="text-secondary text-xs mt-0.5">Occupational Health & Safety</div>
+                <div className="text-white font-medium text-sm">Working Hours</div>
+                <div className="text-secondary text-xs mt-0.5">{contact?.workingHours || '9:30 AM – 5:30 PM'}</div>
               </div>
-              <p className="text-xs text-secondary/70 pt-2 border-t border-white/5 leading-relaxed">
-                Industrial fabrication, erection & power setups compliant with statutory quality standards.
-              </p>
+              <a
+                href={contact?.googleMapsUrl || 'https://goo.gl/maps/sh1w1tBr'}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs text-cyan-400 hover:text-cyan-300 transition-colors pt-1"
+              >
+                <span>Open in Google Maps</span>
+                <span>↗</span>
+              </a>
             </div>
           </div>
         </div>
@@ -213,7 +238,7 @@ const Footer = ({ contact }) => {
         {/* Bottom Bar */}
         <div className="border-t border-white/5 pt-8 flex flex-col items-center justify-center gap-6 text-xs text-secondary font-light text-center break-words w-full relative">
           <div className="leading-relaxed break-words">
-            &copy; {new Date().getFullYear()} {contact?.legalName || contact?.companyName || 'MECELFAB INDUSTRIAL SOLUTIONS PRIVATE LIMITED'}. All rights reserved.
+            &copy; {new Date().getFullYear()} {contact?.legalName || contact?.companyName || 'ORGI Instruments & Sensors'}. All rights reserved.
           </div>
           <button
             onClick={handleScrollToTop}

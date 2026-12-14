@@ -5,7 +5,7 @@ import { redirect } from 'next/navigation';
 import ServiceRequestForm from './ServiceRequestForm';
 
 export const metadata = {
-  title: 'Raise Service Request | Customer Portal | MECELFAB',
+  title: 'Raise Service Request | Customer Portal | ORGI',
 };
 
 export default async function NewServiceRequestPage({ searchParams }) {

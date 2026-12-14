@@ -13,34 +13,32 @@ const DROPDOWN_MENUS = {
   services: {
     baseHref: '/services',
     items: [
-      { name: 'Industrial Fabrication', href: '/services/industrial-fabrication' },
-      { name: 'Industrial Erection', href: '/services/industrial-erection' },
-      { name: 'Hydraulic & Pneumatic Overhauling', href: '/services/hydraulic-pneumatic-overhauling' },
-      { name: 'Generator Spare Parts', href: '/services/generator-spare-parts' },
-      { name: 'Generator Rental', href: '/services/generator-rental' },
-      { name: 'Air Compressor Rental', href: '/services/air-compressor-rental' },
-      { name: 'Turbocharger Services', href: '/services/turbocharger-services' },
-      { name: 'Annual Maintenance Contract (AMC)', href: '/services/amc' },
+      { name: 'Electrical Measurement Calibration', href: '/services/electrical-measurement-calibration' },
+      { name: 'Temperature Calibration', href: '/services/temperature-calibration' },
+      { name: 'Pressure Instrument Calibration', href: '/services/pressure-instrument-calibration' },
+      { name: 'Instrument Testing & Inspection', href: '/services/instrument-testing-inspection' },
+      { name: 'Technical Support & Field Service', href: '/services/technical-support' },
+      { name: 'Annual Calibration Contracts (AMC)', href: '/services/amc' },
     ],
   },
   industries: {
     baseHref: '/industries',
     items: [
       { name: 'Industrial Manufacturing', href: '/industries/industrial-manufacturing' },
-      { name: 'Power & Energy', href: '/industries/power-energy' },
-      { name: 'Industrial Maintenance', href: '/industries/industrial-maintenance' },
-      { name: 'Commercial & Temporary Power', href: '/industries/commercial-power' },
+      { name: 'Engineering', href: '/industries/engineering' },
+      { name: 'Process Industries', href: '/industries/process-industries' },
+      { name: 'Electrical & Instrumentation', href: '/industries/electrical-instrumentation' },
     ],
   },
   equipment: {
     baseHref: '/equipment',
     items: [
-      { name: 'Diesel Generators (20–2000 kVA)', href: '/equipment/diesel-generators' },
-      { name: 'Silent Acoustic Generators', href: '/equipment/silent-generators' },
-      { name: 'Industrial Air Compressors', href: '/equipment/industrial-air-compressors' },
-      { name: 'Hydraulic Power Packs & Cylinders', href: '/equipment/hydraulic-power-packs' },
-      { name: 'Heavy Rigging & Erection Cranes', href: '/equipment/rigging-cranes' },
-      { name: 'View All Equipment Catalog', href: '/equipment' },
+      { name: 'Temperature Controllers', href: '/equipment/temperature-controllers' },
+      { name: 'Pressure Transmitters', href: '/equipment/pressure-transmitters' },
+      { name: 'Temperature Sensors', href: '/equipment/temperature-sensors' },
+      { name: 'Pressure Gauges', href: '/equipment/pressure-gauges' },
+      { name: 'Electrical Measurement Instruments', href: '/equipment/electrical-measurement-instruments' },
+      { name: 'View All Products & Instruments', href: '/equipment' },
     ],
   },
 };
@@ -58,10 +56,10 @@ const Navbar = () => {
   const navLinks = [
     { name: 'Home', id: '' },
     { name: 'About', id: 'about' },
+    { name: 'Products', id: 'equipment' },
     { name: 'Services', id: 'services' },
     { name: 'Industries', id: 'industries' },
-    { name: 'Equipment', id: 'equipment' },
-    { name: 'Projects', id: 'projects' },
+    { name: 'Quality', id: 'quality' },
     { name: 'Contact', id: 'contact' },
   ];
 
@@ -78,7 +76,7 @@ const Navbar = () => {
   const toggleMenu = useCallback(() => {
     const nextState = !isOpen;
     setIsOpen(nextState);
-    
+
     // Toggle body scroll (iOS-safe)
     if (nextState) {
       const scrollY = window.scrollY;
@@ -178,13 +176,11 @@ const Navbar = () => {
 
       <header
         ref={navRef}
-        className={`fixed left-1/2 -translate-x-1/2 w-[95%] sm:w-[96%] max-w-[1600px] z-[100] transition-all duration-500 rounded-2xl sm:rounded-3xl ${
-          hidden ? '-top-32 opacity-0 pointer-events-none' : 'top-3 sm:top-4 md:top-5 opacity-100'
-        } ${
-          scrolled || isOpen
+        className={`fixed left-1/2 -translate-x-1/2 w-[95%] sm:w-[96%] max-w-[1600px] z-[100] transition-all duration-500 rounded-2xl sm:rounded-3xl ${hidden ? '-top-32 opacity-0 pointer-events-none' : 'top-3 sm:top-4 md:top-5 opacity-100'
+          } ${scrolled || isOpen
             ? 'bg-[#061224]/92 border border-[#FF6B00]/30 shadow-[0_16px_45px_rgba(2,8,18,0.9),0_0_30px_rgba(255,107,0,0.12)] backdrop-blur-2xl backdrop-saturate-150 px-4 sm:px-6 md:px-8 py-1.5 sm:py-2'
             : 'bg-[#08182f]/85 border border-[#FF6B00]/25 shadow-[0_12px_40px_rgba(2,8,18,0.75),0_0_20px_rgba(255,107,0,0.08)] backdrop-blur-2xl backdrop-saturate-150 px-4 sm:px-6 md:px-8 py-1.5 sm:py-2'
-        } ${isOpen ? 'lg:block hidden' : ''}`}
+          } ${isOpen ? 'lg:block hidden' : ''}`}
       >
         {/* Top ambient industrial orange neon light sheen */}
         <div className="absolute inset-x-6 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#FF6B00]/70 to-transparent pointer-events-none rounded-t-2xl sm:rounded-t-3xl" />
@@ -192,34 +188,30 @@ const Navbar = () => {
         <div className="absolute inset-x-6 bottom-0 h-[1px] bg-gradient-to-r from-transparent via-cyan-400/20 to-transparent pointer-events-none rounded-b-2xl sm:rounded-b-3xl" />
 
         <div className="flex items-center justify-between w-full relative z-10">
-          <Link 
-            href="/" 
-            onClick={() => isOpen && toggleMenu()} 
+          <Link
+            href="/"
+            onClick={() => isOpen && toggleMenu()}
             className={`flex items-center relative z-[101] -ml-2 sm:-ml-3 md:-ml-4 transition-opacity duration-300 ${isOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
           >
-            {/* Desktop: Exact original logo with white typography & transparent background */}
-            <div className="hidden sm:block">
+            {/* Official ORGI Logo */}
+            <div className="flex items-center gap-3 py-1">
               <Image
-                src="/images/logo-dark-mode.png?v=2"
-                alt="MECELFAB Industrial Solutions"
-                width={700}
-                height={233}
-                className="h-16 md:h-18 lg:h-20 w-auto object-contain drop-shadow-[0_2px_14px_rgba(0,0,0,0.8)] transition-transform duration-300 hover:scale-[1.02]"
+                src="/images/orgi-logo.jpg"
+                alt="ORGI Instruments & Sensors"
+                width={44}
+                height={44}
+                className="h-10 w-10 sm:h-11 sm:w-11 rounded-lg object-contain bg-white p-0.5 shadow-md"
                 priority
                 unoptimized
               />
-            </div>
-            {/* Mobile: Exact original mark with white background removed */}
-            <div className="block sm:hidden">
-              <Image
-                src="/images/logo-mark-transparent.png?v=2"
-                alt="MECELFAB"
-                width={56}
-                height={56}
-                className="h-12 w-12 object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]"
-                priority
-                unoptimized
-              />
+              <div className="flex flex-col leading-none">
+                <span className="font-heading text-xl sm:text-2xl font-bold tracking-tighter uppercase bg-gradient-to-b from-white/95 via-white/85 to-white/70 bg-clip-text text-transparent">
+                  ORGI
+                </span>
+                <span className="hidden sm:block mt-0.5 text-[9px] font-heading font-bold tracking-tight uppercase bg-gradient-to-b from-white/90 via-white/80 to-white/65 bg-clip-text text-transparent">
+                  INSTRUMENTS &amp; SENSORS
+                </span>
+              </div>
             </div>
           </Link>
 
@@ -250,13 +242,12 @@ const Navbar = () => {
                       </span>
                       <ChevronDown
                         size={14}
-                        className={`transition-transform duration-300 ease-out ${
-                          isDropdownOpen
-                            ? 'rotate-180 text-white'
-                            : isCurrentActive
+                        className={`transition-transform duration-300 ease-out ${isDropdownOpen
+                          ? 'rotate-180 text-white'
+                          : isCurrentActive
                             ? 'text-white/70'
                             : 'text-white/40 group-hover:text-white/70'
-                        }`}
+                          }`}
                       />
                     </Link>
 
@@ -265,11 +256,10 @@ const Navbar = () => {
 
                     {/* Dropdown Menu Container */}
                     <div
-                      className={`absolute left-1/2 -translate-x-1/2 top-full pt-2 w-64 sm:w-72 transition-all duration-250 ease-out z-50 ${
-                        isDropdownOpen
-                          ? 'opacity-100 translate-y-0 pointer-events-auto visible'
-                          : 'opacity-0 translate-y-1 pointer-events-none invisible'
-                      }`}
+                      className={`absolute left-1/2 -translate-x-1/2 top-full pt-2 w-64 sm:w-72 transition-all duration-250 ease-out z-50 ${isDropdownOpen
+                        ? 'opacity-100 translate-y-0 pointer-events-auto visible'
+                        : 'opacity-0 translate-y-1 pointer-events-none invisible'
+                        }`}
                     >
                       <div className="rounded-2xl bg-[#061224]/95 backdrop-blur-2xl backdrop-saturate-150 border border-[#FF6B00]/30 shadow-[0_20px_50px_rgba(2,8,18,0.9),0_0_20px_rgba(255,107,0,0.1)] p-1.5 overflow-hidden">
                         <div className="flex flex-col py-1">
@@ -280,11 +270,10 @@ const Navbar = () => {
                                 key={item.href}
                                 href={item.href}
                                 onClick={() => setActiveDropdown(null)}
-                                className={`px-3.5 py-2.5 rounded-lg text-xs font-heading tracking-wider uppercase transition-all duration-200 flex items-center justify-between ${
-                                  isItemActive
-                                    ? 'bg-[#FF6B00]/20 text-white font-semibold pl-4 border border-[#FF6B00]/40'
-                                    : 'text-white/70 hover:text-white hover:bg-[#FF6B00]/15 hover:pl-4'
-                                }`}
+                                className={`px-3.5 py-2.5 rounded-lg text-xs font-heading tracking-wider uppercase transition-all duration-200 flex items-center justify-between ${isItemActive
+                                  ? 'bg-[#FF6B00]/20 text-white font-semibold pl-4 border border-[#FF6B00]/40'
+                                  : 'text-white/70 hover:text-white hover:bg-[#FF6B00]/15 hover:pl-4'
+                                  }`}
                               >
                                 <span>{item.name}</span>
                                 {isItemActive && (
@@ -318,12 +307,6 @@ const Navbar = () => {
 
             {!session ? (
               <>
-                <Link
-                  href="/auth/login"
-                  className="text-xs uppercase tracking-widest text-white/55 hover:text-white transition-colors duration-300"
-                >
-                  Login
-                </Link>
                 <Link
                   href="/contact"
                   className="group relative inline-flex items-center p-1 pl-1 pr-4 sm:pr-4.5 bg-gradient-to-r from-[#FF6B00] to-[#FF8533] hover:from-[#FF7A1A] hover:to-[#FFA05C] text-white border border-[#FF6B00]/50 rounded-full font-heading text-xs sm:text-[13px] tracking-wider uppercase transition-all duration-300 shadow-[0_4px_20px_rgba(255,107,0,0.35)] overflow-hidden select-none -mr-1 sm:-mr-2 md:-mr-3 ml-2 hover:scale-[1.03]"
@@ -422,16 +405,9 @@ const Navbar = () => {
               {link.name}
             </Link>
           ))}
-          
+
           {!session ? (
             <>
-              <Link
-                href="/auth/login"
-                onClick={() => toggleMenu()}
-                className="mobile-nav-link mt-4 flex w-full items-center justify-between px-6 py-4 border border-white/15 text-white font-heading font-light text-sm tracking-widest uppercase min-h-[44px] hover:border-white/30 transition-all"
-              >
-                Login <ArrowRight size={16} />
-              </Link>
               <Link
                 href="/contact"
                 onClick={() => toggleMenu()}
@@ -452,8 +428,8 @@ const Navbar = () => {
           )}
 
           <div className="mobile-nav-link mt-4 pt-6 border-t border-white/10 flex flex-col gap-1.5 opacity-60">
-            <span className="text-white text-[11px] font-heading tracking-[0.25em] uppercase">MECELFAB Industrial Solutions</span>
-            <span className="text-white/50 text-[11px] font-heading tracking-[0.2em] uppercase italic">            Fabrication & Erection</span>
+            <span className="text-white text-[11px] font-heading tracking-[0.25em] uppercase">ORGI Instruments &amp; Sensors</span>
+            <span className="text-white/50 text-[11px] font-heading tracking-[0.2em] uppercase italic">Precision in Measurement</span>
           </div>
         </div>
       </div>

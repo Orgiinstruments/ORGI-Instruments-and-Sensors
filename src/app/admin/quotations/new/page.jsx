@@ -5,7 +5,7 @@ import { redirect } from 'next/navigation';
 import QuotationCreateForm from './QuotationCreateForm';
 
 export const metadata = {
-  title: 'Create Quotation | Admin | MECELFAB',
+  title: 'Create Quotation | Admin | ORGI',
 };
 
 export default async function NewQuotationPage() {

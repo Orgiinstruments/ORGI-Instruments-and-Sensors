@@ -33,7 +33,7 @@ export default function PortalSidebar({ customer }) {
           <Zap size={14} className="text-black" />
         </div>
         <div>
-          <p className="text-[13px] font-bold text-white tracking-tight font-heading leading-none">MECELFAB</p>
+          <p className="text-[13px] font-bold text-white tracking-tight font-heading leading-none">ORGI</p>
           <p className="text-[10px] text-zinc-500 uppercase tracking-[0.12em] mt-0.5">Client Portal</p>
         </div>
       </div>

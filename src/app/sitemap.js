@@ -5,13 +5,13 @@ import { EQUIPMENT_ITEMS } from '@/lib/equipmentData';
 
 const DEFAULT_INDUSTRY_SLUGS = [
   'industrial-manufacturing',
-  'power-energy',
-  'industrial-maintenance',
-  'commercial-power',
+  'engineering',
+  'process-industries',
+  'electrical-instrumentation',
 ];
 
 export default async function sitemap() {
-  const baseUrl = 'https://mecelfabpvtltd.com';
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
 
   const staticPages = [
     { url: baseUrl, lastModified: new Date(), changeFrequency: 'weekly', priority: 1.0 },

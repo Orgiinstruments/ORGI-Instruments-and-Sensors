@@ -6,17 +6,17 @@ import { getAllServices } from '@/data/servicesData';
 export const revalidate = 60;
 
 export const metadata = {
-  title: 'Contact Us | MECELFAB Industrial Solutions',
-  description: 'Request a quotation or technical consultation from MECELFAB Industrial Solutions. Phone, email, WhatsApp, and online RFQ form available.',
+  title: 'Contact Us | ORGI Instruments & Sensors',
+  description: 'Request a quotation or technical consultation from ORGI Instruments & Sensors. Phone, email, WhatsApp, and online RFQ form available.',
   openGraph: {
-    title: 'Contact Us | MECELFAB Industrial Solutions',
-    description: 'Request a quotation or technical consultation from MECELFAB Industrial Solutions. Phone, email, WhatsApp, and online RFQ form available.',
-    url: 'https://mecelfabpvtltd.com/contact',
-    images: [{ url: '/images/hero-bg.png', width: 1200, height: 630, alt: 'Contact MECELFAB' }],
+    title: 'Contact Us | ORGI Instruments & Sensors',
+    description: 'Request a quotation or technical consultation from ORGI Instruments & Sensors. Phone, email, WhatsApp, and online RFQ form available.',
+    url: 'https://ORGIpvtltd.com/contact',
+    images: [{ url: '/images/hero-bg.png', width: 1200, height: 630, alt: 'Contact ORGI' }],
     type: 'website',
   },
   alternates: {
-    canonical: 'https://mecelfabpvtltd.com/contact',
+    canonical: 'https://ORGIpvtltd.com/contact',
   },
 };
 
@@ -64,11 +64,10 @@ export default async function ContactPage({ searchParams }) {
     initialService = services.find(s => s.slug === initialServiceSlug)?.title || '';
   } else if (prefillEquipment) {
     const categoryToServiceSlug = {
-      'power-generation': 'generator-rental',
-      'compressed-air': 'air-compressor-rental',
-      'hydraulics-pneumatics': 'hydraulic-pneumatic-overhauling',
-      'turbochargers': 'turbocharger-services',
-      'machinery-rigging': 'industrial-erection',
+      'temperature-control': 'temperature-calibration',
+      'temperature-sensors': 'temperature-calibration',
+      'pressure-instruments': 'pressure-instrument-calibration',
+      'electrical-measurement': 'electrical-measurement-calibration',
     };
     const mappedSlug = categoryToServiceSlug[prefillEquipment.category];
     initialService = services.find(s => s.slug === mappedSlug)?.title || '';

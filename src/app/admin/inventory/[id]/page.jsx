@@ -7,7 +7,7 @@ import { ArrowLeft, Package, History, Wrench } from 'lucide-react';
 import { revalidatePath } from 'next/cache';
 
 export const metadata = {
-  title: 'Part Detail | Admin | MECELFAB',
+  title: 'Part Detail | Admin | ORGI',
 };
 
 async function adjustStock(formData) {

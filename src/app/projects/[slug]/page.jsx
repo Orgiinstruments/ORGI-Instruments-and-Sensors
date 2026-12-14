@@ -35,13 +35,13 @@ export async function generateMetadata({ params }) {
     project = DEFAULT_PROJECTS.find(p => p.slug === slug);
   }
 
-  if (!project) return { title: 'Project Not Found | MECELFAB' };
+  if (!project) return { title: 'Project Not Found | ORGI' };
 
   return {
-    title: `${project.title} | MECELFAB Industrial Solutions`,
+    title: `${project.title} | ORGI Instruments & Sensors`,
     description: project.description,
     alternates: {
-      canonical: `https://mecelfabpvtltd.com/projects/${slug}`,
+      canonical: `https://ORGIpvtltd.com/projects/${slug}`,
     },
     openGraph: {
       title: project.title,

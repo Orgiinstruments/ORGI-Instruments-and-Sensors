@@ -73,7 +73,7 @@ export default function ServiceList({ initialServices }) {
       <div className="flex justify-between items-center mb-8">
         <div>
           <h2 className="text-2xl font-heading font-light text-white mb-2">Services</h2>
-          <p className="text-secondary text-sm">Manage the industrial services offered by MECELFAB.</p>
+          <p className="text-secondary text-sm">Manage the industrial services offered by ORGI.</p>
         </div>
         <button
           onClick={() => handleOpenModal()}

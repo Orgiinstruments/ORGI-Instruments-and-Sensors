@@ -10,26 +10,26 @@ const reasons = [
   {
     icon: CheckCircle,
     num: '01',
-    title: 'Multi-Discipline Execution',
-    desc: 'Fabrication, erection, and maintenance under one contract — no need to coordinate multiple contractors.',
+    title: 'Measurement Expertise',
+    desc: 'We focus on temperature, pressure and electrical measurement requirements, helping customers understand their instrumentation needs.',
   },
   {
     icon: ShieldAlert,
     num: '02',
-    title: 'Documented Safety',
-    desc: 'Risk assessments, toolbox talks, permit-to-work systems, and PPE requirements enforced on every site.',
+    title: 'Calibration-Focused Services',
+    desc: 'Our service categories address calibration-related requirements across different types of industrial measurement instruments.',
   },
   {
     icon: Lightbulb,
     num: '03',
-    title: 'Equipment Availability',
-    desc: 'In-house fleet of cranes, compressors, generators, and hydraulic test benches — no third-party dependency.',
+    title: 'Quality-Focused Operations',
+    desc: 'We recognise the importance of appropriate procedures, equipment handling and technical documentation in measurement-related work.',
   },
   {
     icon: Calendar,
     num: '04',
-    title: 'Rapid Response',
-    desc: 'Breakdown support and emergency mobilization with defined response times for AMC customers.',
+    title: 'Responsive Customer Support',
+    desc: 'We aim to make communication straightforward, from initial enquiries and equipment discussions to service coordination.',
   },
 ];
 
@@ -74,16 +74,16 @@ const WhyChooseUs = () => {
           <div className="wcu-left opacity-0">
             <div className="flex items-center gap-3 mb-8">
               <div className="w-5 h-[1px] bg-white/30" />
-              <span className="text-white/40 text-[10px] font-heading tracking-[0.3em] uppercase">Why MECELFAB</span>
+              <span className="text-white/40 text-[10px] font-heading tracking-[0.3em] uppercase">Why ORGI</span>
             </div>
 
             <h2 className="text-4xl md:text-5xl font-heading font-light text-white tracking-tight leading-tight mb-8">
-              Why MECELFAB<br />
+              Why ORGI<br />
               <span className="text-white/30 italic font-serif">for your next project.</span>
             </h2>
 
             <p className="text-sm md:text-base text-white/45 font-light leading-relaxed mb-10 max-w-sm">
-              We combine fabrication, erection, and maintenance capability with documented safety procedures and in-house equipment — reducing coordination overhead and response time.
+              We combine instrumentation expertise, reliable calibration procedures, and responsive technical support to deliver accurate measurement outcomes.
             </p>
 
             <Link

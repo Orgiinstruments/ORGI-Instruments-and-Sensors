@@ -9,7 +9,7 @@ import WorkOrderPartsManager from './WorkOrderPartsManager';
 import WorkOrderInvoiceGenerator from './WorkOrderInvoiceGenerator';
 
 export const metadata = {
-  title: 'Work Order Detail | Admin | MECELFAB',
+  title: 'Work Order Detail | Admin | ORGI',
 };
 
 async function updateWorkOrder(formData) {

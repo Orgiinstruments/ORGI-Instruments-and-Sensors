@@ -29,23 +29,23 @@ export default function MobileActionBar({ phone, whatsapp }) {
   const whatsappClean = (whatsapp || phone || '').replace(/[^0-9]/g, '');
 
   // Generate contextual WhatsApp message and RFQ URL
-  let whatsappText = 'Hello MECELFAB, I have an industrial inquiry.';
+  let whatsappText = 'Hello ORGI Instruments & Sensors, I have an instrumentation or calibration enquiry.';
   let rfqHref = '/contact';
 
   if (pathname?.startsWith('/equipment/')) {
     const slug = pathname.replace('/equipment/', '');
-    whatsappText = `Hello MECELFAB, I would like to inquire about equipment: ${slug.replace(/-/g, ' ')}.`;
+    whatsappText = `Hello ORGI Instruments & Sensors, I would like to enquire about: ${slug.replace(/-/g, ' ')}.`;
     rfqHref = `/contact?equipment=${slug}`;
   } else if (pathname?.startsWith('/services/')) {
     const slug = pathname.replace('/services/', '');
-    whatsappText = `Hello MECELFAB, I have a requirement for ${slug.replace(/-/g, ' ')}.`;
+    whatsappText = `Hello ORGI Instruments & Sensors, I have a requirement for ${slug.replace(/-/g, ' ')}.`;
     rfqHref = `/contact?service=${slug}`;
   } else if (pathname?.startsWith('/industries/')) {
     const slug = pathname.replace('/industries/', '');
-    whatsappText = `Hello MECELFAB, I would like to discuss engineering solutions for ${slug.replace(/-/g, ' ')}.`;
+    whatsappText = `Hello ORGI Instruments & Sensors, I would like to discuss instrumentation solutions for ${slug.replace(/-/g, ' ')}.`;
     rfqHref = `/contact?industry=${slug}`;
   } else if (pathname === '/equipment') {
-    whatsappText = 'Hello MECELFAB, I am reviewing your Equipment Catalog and would like to request technical specifications.';
+    whatsappText = 'Hello ORGI, I am reviewing your Equipment Catalog and would like to request technical specifications.';
     rfqHref = '/contact';
   }
 

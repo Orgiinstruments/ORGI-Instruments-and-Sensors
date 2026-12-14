@@ -143,14 +143,14 @@ export default function LoginAdminPage() {
           style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '40px', alignSelf: 'center' }}
         >
           <Image
-            src="/images/logo-mark.jpeg"
-            alt="MECELFAB"
+            src="/images/orgi-logo.jpg"
+            alt="ORGI"
             width={56}
             height={56}
             className="rounded-xl"
           />
           <span style={{ fontSize: '32px', fontWeight: 700, color: WHITE, fontFamily: 'Space Grotesk, Inter, sans-serif', letterSpacing: '-0.02em' }}>
-            MECELFAB
+            ORGI
           </span>
         </div>
 

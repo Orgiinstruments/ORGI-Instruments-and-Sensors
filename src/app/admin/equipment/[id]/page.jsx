@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { ArrowLeft, User, Briefcase, MapPin, FileText, Calendar, AlertTriangle } from 'lucide-react';
 
 export const metadata = {
-  title: 'Equipment Detail | Admin | MECELFAB',
+  title: 'Equipment Detail | Admin | ORGI',
 };
 
 export default async function (props) {

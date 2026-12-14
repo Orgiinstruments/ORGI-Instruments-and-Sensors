@@ -7,19 +7,19 @@ import { Settings, Zap, Wrench, Shield, Clock, Target, Award, CheckCircle, FileC
 import TextReveal from './animations/TextReveal';
 
 const disciplines = [
-  { icon: Wrench, name: 'Mechanical Engineering', desc: 'Structural analysis, machine design, and fabrication processes' },
-  { icon: Zap, name: 'Electrical Engineering', desc: 'Power distribution, control systems, and automation integration' },
-  { icon: Settings, name: 'Automation', desc: 'PLC programming and SCADA systems' },
-    { icon: Target, name: 'Fabrication', desc: 'Welding and structural assembly' },
-  { icon: Wrench, name: 'Installation', desc: 'Equipment erection, mechanical alignment, and system commissioning' },
-  { icon: Clock, name: 'Project Management', desc: 'CPM scheduling, resource allocation, and quality control' },
+  { icon: Target, name: 'Temperature Measurement', desc: 'RTDs, thermocouples, digital temperature controllers, and thermal calibration' },
+  { icon: Settings, name: 'Pressure Instrumentation', desc: 'Analog & digital pressure gauges, transmitters, and pressure calibration' },
+  { icon: Zap, name: 'Electrical Measurement', desc: 'Multimeters, clamp meters, insulation testers, and electrical calibration' },
+  { icon: Wrench, name: 'Instrument Testing', desc: 'Functional diagnostics, signal loop verification, and pre-commissioning checks' },
+  { icon: Shield, name: 'Calibration Services', desc: 'Structured laboratory comparison and documented measurement reporting' },
+  { icon: Clock, name: 'Technical Support', desc: 'Application guidance, sensor selection, and customer-oriented service' },
 ];
 
 const values = [
-  { label: 'PRECISION', desc: 'Exact measurements and tight tolerances in all work', icon: Target },
-  { label: 'SAFETY', desc: 'Commitment to workplace safety with adherence to industry standards', icon: Shield },
-  { label: 'ACCOUNTABILITY', desc: 'Full transparency and ownership of project outcomes', icon: CheckCircle },
-  { label: 'DELIVERY', desc: 'On-time completion with verified performance', icon: Clock },
+  { label: 'ACCURACY', desc: 'Precision in measurement and reliable calibration results', icon: Target },
+  { label: 'INTEGRITY', desc: 'Honest technical reporting and transparent documentation', icon: Shield },
+  { label: 'COMPETENCE', desc: 'Instrumentation expertise across industrial applications', icon: CheckCircle },
+  { label: 'SUPPORT', desc: 'Responsive, customer-oriented technical assistance', icon: Clock },
 ];
 
 const About = ({ content }) => {
@@ -61,7 +61,7 @@ const About = ({ content }) => {
             delay={0.1}
             className="text-base md:text-lg text-secondary font-light leading-relaxed max-w-3xl mx-auto"
           >
-            {content?.mission || 'MECELFAB INDUSTRIAL SOLUTIONS PRIVATE LIMITED is an industrial engineering company. We were founded by mechanical and mechatronics engineers and focus on heavy structural fabrication, equipment installation, and maintenance services.'}
+            {content?.mission || 'ORGI Instruments & Sensors provides industrial instrumentation and measurement-related solutions, supporting businesses with reliable instruments, technical expertise, and calibration services.'}
           </TextReveal>
         </div>
 
@@ -75,14 +75,14 @@ const About = ({ content }) => {
           <div className="about-animate w-16 h-[1px] bg-gradient-to-r from-transparent via-accent/40 to-transparent mx-auto mb-12" />
           <div className="max-w-3xl mx-auto text-center">
             <p className="about-animate text-secondary text-base md:text-lg font-light leading-relaxed mb-8">
-              {content?.vision || 'Our work covers heavy metal fabrication, structural erection, and maintenance of pneumatic and hydraulic systems. We build and maintain industrial facilities and mechanical systems to reduce downtime.'}
+              {content?.vision || 'Our work covers temperature, pressure, and electrical measurement instrumentation, sensor verification, and structured calibration services to support reliable industrial operations.'}
             </p>
             <div className="about-animate flex items-start gap-4 p-5 bg-white/[0.02] border border-accent/20 rounded-lg text-left shadow-sm shadow-accent/5">
               <div className="w-10 h-10 rounded-full bg-accent/10 border border-accent/25 flex items-center justify-center shrink-0 mt-0.5">
                 <Award size={18} className="text-accent" />
               </div>
               <p className="text-secondary text-sm font-light leading-relaxed">
-                MECELFAB handles fabrication, erection, and maintenance projects for industrial clients. We focus on completing work to specification, on schedule, and at the agreed cost.
+                ORGI Instruments &amp; Sensors supports industrial clients with dependable measurement instruments, calibration accuracy, and responsive technical assistance.
               </p>
             </div>
           </div>
@@ -152,8 +152,8 @@ const About = ({ content }) => {
                 <Award size={24} className="text-white/50" />
               </div>
               <div>
-                <h4 className="font-heading text-lg text-white mb-1">ISO 9001:2015</h4>
-                <p className="text-secondary text-sm font-light">Quality Management Systems</p>
+                <h4 className="font-heading text-lg text-white mb-1">Measurement Accuracy</h4>
+                <p className="text-secondary text-sm font-light">Structured Comparison &amp; Verification</p>
               </div>
             </div>
             <div className="about-animate flex items-center gap-5 p-6 bg-white/[0.02] border border-white/5 rounded-lg">
@@ -161,8 +161,8 @@ const About = ({ content }) => {
                 <Shield size={24} className="text-white/50" />
               </div>
               <div>
-                <h4 className="font-heading text-lg text-white mb-1">ISO 45001:2018</h4>
-                <p className="text-secondary text-sm font-light">Occupational Health and Safety</p>
+                <h4 className="font-heading text-lg text-white mb-1">Technical Competence</h4>
+                <p className="text-secondary text-sm font-light">Temperature, Pressure &amp; Electrical</p>
               </div>
             </div>
           </div>
@@ -178,7 +178,7 @@ const About = ({ content }) => {
           <div className="about-animate w-16 h-[1px] bg-gradient-to-r from-transparent via-accent/40 to-transparent mx-auto mb-12" />
           <div className="max-w-3xl mx-auto text-center">
             <p className="about-animate text-secondary text-base md:text-lg font-light leading-relaxed">
-              Our team consists of qualified engineers with professional experience in industrial fabrication, automation, and infrastructure projects. We maintain a policy of using only verified team member information and do not publish individual profiles without explicit consent.
+              Our team consists of instrumentation specialists focused on measurement accuracy, sensor diagnostics, and reliable calibration reporting. We maintain a policy of using only verified team member information and do not publish individual profiles without explicit consent.
             </p>
           </div>
         </div>
@@ -201,12 +201,12 @@ const About = ({ content }) => {
               <div className="p-5 bg-white/[0.02] border border-white/5 rounded-lg">
                 <CheckCircle size={24} className="text-white/50 mx-auto mb-3" />
                 <h4 className="font-heading text-sm text-white mb-2">Inspection & Testing</h4>
-                <p className="text-secondary text-xs font-light leading-relaxed">Systematic quality checks at each fabrication and erection stage</p>
+                <p className="text-secondary text-xs font-light leading-relaxed">Systematic quality checks at every calibration and testing stage</p>
               </div>
               <div className="p-5 bg-white/[0.02] border border-white/5 rounded-lg">
                 <Shield size={24} className="text-white/50 mx-auto mb-3" />
-                <h4 className="font-heading text-sm text-white mb-2">Standards Compliance</h4>
-                <p className="text-secondary text-xs font-light leading-relaxed">Work executed to ISO 9001 and project-specific quality requirements</p>
+                <h4 className="font-heading text-sm text-white mb-2">Clear Reporting</h4>
+                <p className="text-secondary text-xs font-light leading-relaxed">Transparent deviation and performance documentation for every instrument</p>
               </div>
             </div>
           </div>
@@ -214,7 +214,7 @@ const About = ({ content }) => {
 
         {/* ─── Bottom tagline ─── */}
         <div className="about-animate text-center text-white text-base md:text-lg font-light uppercase tracking-[0.2em] border-y border-white/10 py-8">
-          Fabrication. Erection. Maintenance.
+          Precision in Measurement. Confidence in Every Result.
         </div>
 
       </div>

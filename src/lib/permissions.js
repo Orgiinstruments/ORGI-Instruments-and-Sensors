@@ -1,98 +1,84 @@
 /**
- * MECELFAB — Authoritative Role-Permission Matrix
+ * ORGI Instruments & Sensors — Authoritative Role-Permission Matrix
  *
- * This is the SINGLE SOURCE OF TRUTH for what each role can do.
- * 
- * Rules:
- * - UI must never be the only gate (sidebars hidden ≠ secured)
- * - Every server action / API must call `checkPermission()` before executing
- * - Never grant access based on client-supplied role values
- *
- * Role hierarchy (descending privilege):
- *   SUPER_ADMIN > ADMIN > MANAGER > STAFF > TECHNICIAN > CUSTOMER
+ * Simplified RBAC: ADMIN (Owner) and STAFF only.
+ * Unapproved registrations have role 'PENDING' and zero permissions.
  */
 
 export const ROLES = {
-  SUPER_ADMIN: 'SUPER_ADMIN',
   ADMIN: 'ADMIN',
-  MANAGER: 'MANAGER',
   STAFF: 'STAFF',
-  TECHNICIAN: 'TECHNICIAN',
-  CUSTOMER: 'CUSTOMER',
+  PENDING: 'PENDING',
 };
 
 /**
  * Permission definitions.
- * Each permission maps to an array of roles that may perform it.
+ * Each permission maps to ['ADMIN'] (owner-only) or ['ADMIN', 'STAFF'].
  */
 export const PERMISSIONS = {
-  // ── Users & Settings ─────────────────────────────────────────────────────
-  'users:read':             ['SUPER_ADMIN', 'ADMIN'],
-  'users:write':            ['SUPER_ADMIN', 'ADMIN'],
-  'users:delete':           ['SUPER_ADMIN'],
-  'settings:read':          ['SUPER_ADMIN', 'ADMIN'],
-  'settings:write':         ['SUPER_ADMIN', 'ADMIN'],
+  // ── Users & Settings (Owner Only) ────────────────────────────────────────
+  'users:read':             ['ADMIN'],
+  'users:write':            ['ADMIN'],
+  'users:delete':           ['ADMIN'],
+  'settings:read':          ['ADMIN'],
+  'settings:write':         ['ADMIN'],
 
   // ── CMS Content ──────────────────────────────────────────────────────────
-  'cms:read':               ['SUPER_ADMIN', 'ADMIN', 'MANAGER'],
-  'cms:write':              ['SUPER_ADMIN', 'ADMIN'],
-  'projects:write':         ['SUPER_ADMIN', 'ADMIN'],
-  'services:write':         ['SUPER_ADMIN', 'ADMIN'],
-  'testimonials:write':     ['SUPER_ADMIN', 'ADMIN'],
-  'certifications:write':   ['SUPER_ADMIN', 'ADMIN'],
-  'clients:write':          ['SUPER_ADMIN', 'ADMIN'],
+  'cms:read':               ['ADMIN', 'STAFF'],
+  'cms:write':              ['ADMIN'],
+  'projects:write':         ['ADMIN'],
+  'services:write':         ['ADMIN'],
+  'testimonials:write':     ['ADMIN'],
+  'certifications:write':   ['ADMIN'],
+  'clients:write':          ['ADMIN'],
 
   // ── CRM / Inquiries ───────────────────────────────────────────────────────
-  'inquiries:read':         ['SUPER_ADMIN', 'ADMIN', 'MANAGER', 'STAFF'],
-  'inquiries:write':        ['SUPER_ADMIN', 'ADMIN', 'MANAGER', 'STAFF'],
-  'inquiries:delete':       ['SUPER_ADMIN', 'ADMIN'],
+  'inquiries:read':         ['ADMIN', 'STAFF'],
+  'inquiries:write':        ['ADMIN', 'STAFF'],
+  'inquiries:delete':       ['ADMIN'],
 
   // ── Quotations ────────────────────────────────────────────────────────────
-  'quotations:read':        ['SUPER_ADMIN', 'ADMIN', 'MANAGER', 'STAFF'],
-  'quotations:create':      ['SUPER_ADMIN', 'ADMIN', 'MANAGER'],
-  'quotations:status':      ['SUPER_ADMIN', 'ADMIN', 'MANAGER'],
-  'quotations:convert':     ['SUPER_ADMIN', 'ADMIN', 'MANAGER'],
-  'quotations:delete':      ['SUPER_ADMIN', 'ADMIN'],
+  'quotations:read':        ['ADMIN', 'STAFF'],
+  'quotations:create':      ['ADMIN', 'STAFF'],
+  'quotations:status':      ['ADMIN', 'STAFF'],
+  'quotations:convert':     ['ADMIN', 'STAFF'],
+  'quotations:delete':      ['ADMIN'],
 
   // ── Work Orders ───────────────────────────────────────────────────────────
-  'workorders:read':        ['SUPER_ADMIN', 'ADMIN', 'MANAGER', 'STAFF', 'TECHNICIAN'],
-  'workorders:create':      ['SUPER_ADMIN', 'ADMIN', 'MANAGER'],
-  'workorders:write':       ['SUPER_ADMIN', 'ADMIN', 'MANAGER', 'STAFF'],
-  'workorders:assign':      ['SUPER_ADMIN', 'ADMIN', 'MANAGER'],
-  'workorders:delete':      ['SUPER_ADMIN', 'ADMIN'],
+  'workorders:read':        ['ADMIN', 'STAFF'],
+  'workorders:create':      ['ADMIN', 'STAFF'],
+  'workorders:write':       ['ADMIN', 'STAFF'],
+  'workorders:assign':      ['ADMIN'],
+  'workorders:delete':      ['ADMIN'],
 
   // ── Inventory ─────────────────────────────────────────────────────────────
-  'inventory:read':         ['SUPER_ADMIN', 'ADMIN', 'MANAGER', 'STAFF', 'TECHNICIAN'],
-  'inventory:issue':        ['SUPER_ADMIN', 'ADMIN', 'MANAGER', 'STAFF', 'TECHNICIAN'],
-  'inventory:return':       ['SUPER_ADMIN', 'ADMIN', 'MANAGER', 'STAFF', 'TECHNICIAN'],
-  'inventory:receive':      ['SUPER_ADMIN', 'ADMIN', 'MANAGER', 'STAFF'],
-  'inventory:adjust':       ['SUPER_ADMIN', 'ADMIN', 'MANAGER'],
-  'inventory:write':        ['SUPER_ADMIN', 'ADMIN', 'MANAGER'],
+  'inventory:read':         ['ADMIN', 'STAFF'],
+  'inventory:issue':        ['ADMIN', 'STAFF'],
+  'inventory:return':       ['ADMIN', 'STAFF'],
+  'inventory:receive':      ['ADMIN', 'STAFF'],
+  'inventory:adjust':       ['ADMIN'],
+  'inventory:write':        ['ADMIN'],
 
   // ── Field Service / AMC ───────────────────────────────────────────────────
-  'fieldservice:read':      ['SUPER_ADMIN', 'ADMIN', 'MANAGER', 'STAFF', 'TECHNICIAN'],
-  'fieldservice:assign':    ['SUPER_ADMIN', 'ADMIN', 'MANAGER'],
-  'fieldservice:execute':   ['SUPER_ADMIN', 'ADMIN', 'MANAGER', 'STAFF', 'TECHNICIAN'],
-  'amc:read':               ['SUPER_ADMIN', 'ADMIN', 'MANAGER', 'STAFF'],
-  'amc:write':              ['SUPER_ADMIN', 'ADMIN', 'MANAGER'],
+  'fieldservice:read':      ['ADMIN', 'STAFF'],
+  'fieldservice:assign':    ['ADMIN'],
+  'fieldservice:execute':   ['ADMIN', 'STAFF'],
+  'amc:read':               ['ADMIN', 'STAFF'],
+  'amc:write':              ['ADMIN'],
 
   // ── Billing / Invoices ────────────────────────────────────────────────────
-  'billing:read':           ['SUPER_ADMIN', 'ADMIN', 'MANAGER', 'STAFF'],
-  'billing:create':         ['SUPER_ADMIN', 'ADMIN', 'MANAGER'],
-  'billing:payment':        ['SUPER_ADMIN', 'ADMIN', 'MANAGER'],
-  'billing:cancel':         ['SUPER_ADMIN', 'ADMIN'],
+  'billing:read':           ['ADMIN', 'STAFF'],
+  'billing:create':         ['ADMIN', 'STAFF'],
+  'billing:payment':        ['ADMIN', 'STAFF'],
+  'billing:cancel':         ['ADMIN'],
 
   // ── Dashboard ─────────────────────────────────────────────────────────────
-  'dashboard:read':         ['SUPER_ADMIN', 'ADMIN', 'MANAGER', 'STAFF', 'TECHNICIAN'],
-
-  // ── Customer Portal (own records only) ───────────────────────────────────
-  'portal:read':            ['CUSTOMER'],
-  'portal:write':           ['CUSTOMER'],
+  'dashboard:read':         ['ADMIN', 'STAFF'],
 
   // ── Documents / Equipment ─────────────────────────────────────────────────
-  'documents:read':         ['SUPER_ADMIN', 'ADMIN', 'MANAGER'],
-  'equipment:read':         ['SUPER_ADMIN', 'ADMIN', 'MANAGER', 'STAFF', 'TECHNICIAN'],
-  'equipment:write':        ['SUPER_ADMIN', 'ADMIN', 'MANAGER'],
+  'documents:read':         ['ADMIN', 'STAFF'],
+  'equipment:read':         ['ADMIN', 'STAFF'],
+  'equipment:write':        ['ADMIN'],
 };
 
 /**
@@ -101,16 +87,10 @@ export const PERMISSIONS = {
  * @param {string} role - The user's role from the database session
  * @param {string} permission - The permission key from PERMISSIONS
  * @returns {boolean}
- *
- * @example
- * if (!hasPermission(user.role, 'billing:create')) {
- *   return { success: false, error: 'Unauthorized' };
- * }
  */
 export function hasPermission(role, permission) {
   const allowedRoles = PERMISSIONS[permission];
   if (!allowedRoles) {
-    // Unknown permission — deny by default
     console.error(`[RBAC] Unknown permission requested: '${permission}'`);
     return false;
   }
@@ -124,9 +104,6 @@ export function hasPermission(role, permission) {
  *
  * @param {string} role
  * @param {string} permission
- *
- * @example
- * assertPermission(user.role, 'quotations:create');
  */
 export function assertPermission(role, permission) {
   if (!hasPermission(role, permission)) {

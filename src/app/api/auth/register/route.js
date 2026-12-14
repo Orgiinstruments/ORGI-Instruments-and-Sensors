@@ -14,10 +14,19 @@ export async function POST(req) {
       return NextResponse.json({ message: 'Too many requests. Please try again later.' }, { status: 429 });
     }
 
-    const { name, email, password } = await req.json();
+    const { name, email: rawEmail, password, confirmPassword } = await req.json();
+    const email = typeof rawEmail === 'string' ? rawEmail.trim().toLowerCase() : '';
 
     if (!name || !email || !password) {
       return NextResponse.json({ message: 'Missing required fields' }, { status: 400 });
+    }
+
+    if (confirmPassword !== undefined && password !== confirmPassword) {
+      return NextResponse.json({ message: 'Passwords do not match' }, { status: 400 });
+    }
+
+    if (email === 'jkporgi@gmail.com') {
+      return NextResponse.json({ message: 'This email is reserved for the administrator.' }, { status: 403 });
     }
 
     if (password.length < 8) {
@@ -39,17 +48,7 @@ export async function POST(req) {
         name,
         email,
         password: hashedPassword,
-        role: 'CUSTOMER',
-      },
-    });
-
-    // Automatically create a Customer record linked to this user
-    await db.customer.create({
-      data: {
-        userId: user.id,
-        companyName: name, // Default to their name for now
-        contactPerson: name,
-        email: email,
+        role: 'PENDING', // Requires owner approval before login
       },
     });
 

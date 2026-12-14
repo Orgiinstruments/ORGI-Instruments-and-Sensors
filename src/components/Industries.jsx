@@ -8,35 +8,35 @@ import { ArrowRight } from 'lucide-react';
 
 import TextReveal from './animations/TextReveal';
 
-// Default industries if no DB data — visual placeholders only
+// Default industries if no DB data
 const DEFAULT_INDUSTRIES = [
   {
     id: '01', title: 'Industrial Manufacturing',
-      desc: 'Fabrication, machine foundations, automation and industrial infrastructure for manufacturing plants.',
-    image: '/images/project-fabrication.png',
-    capabilities: ['Equipment Erection', 'Machine Foundations', 'Structural Fabrication'],
+    desc: 'Instrumentation and measurement requirements associated with production, equipment monitoring and industrial operations.',
+    image: '/images/hero-bg.png',
+    capabilities: ['Temperature Calibration', 'Pressure Gauges', 'Electrical Testing'],
     slug: 'industrial-manufacturing',
   },
   {
-    id: '02', title: 'Power & Energy',
-    desc: 'Generator installations, spare parts supply and complete power systems for energy sector clients.',
-    image: '/images/project-electrical.png',
-    capabilities: ['Generator Services', 'Spare Parts', 'Temporary Power'],
-    slug: 'power-energy',
+    id: '02', title: 'Engineering',
+    desc: 'Measurement instruments and calibration-related requirements for engineering applications, technical testing and maintenance activities.',
+    image: '/images/temp-sensors.jpg',
+    capabilities: ['Instrument Testing', 'Sensor Selection', 'Calibration Reports'],
+    slug: 'engineering',
   },
   {
-    id: '03', title: 'Industrial Maintenance',
-    desc: 'Overhauling and annual maintenance contracts for hydraulic, pneumatic and turbocharger systems.',
-    image: '/images/project-maintenance.png',
-    capabilities: ['Hydraulic Systems', 'Pneumatic Systems', 'Turbocharger Servicing', 'AMC'],
-    slug: 'industrial-maintenance',
+    id: '03', title: 'Process Industries',
+    desc: 'Temperature and pressure measurement requirements associated with process monitoring and instrumentation systems.',
+    image: '/images/pressure-electrical.jpg',
+    capabilities: ['Process Controllers', 'Pressure Transmitters', 'RTD & Thermocouples'],
+    slug: 'process-industries',
   },
   {
-    id: '04', title: 'Commercial / Temporary Power',
-    desc: 'Flexible rental solutions for generators and air compressors across commercial and event applications.',
-    image: '/images/project-commercial.png',
-    capabilities: ['Generator Rental', 'Air Compressor Rental', 'Event Power'],
-    slug: 'commercial-power',
+    id: '04', title: 'Electrical & Instrumentation',
+    desc: 'Electrical testing instruments, measurement equipment and instrumentation-related support for electrical and maintenance activities.',
+    image: '/images/pressure-electrical.jpg',
+    capabilities: ['Electrical Calibration', 'Loop Verification', 'AMC Support'],
+    slug: 'electrical-instrumentation',
   },
 ];
 

@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { Wrench, Calendar, User, ArrowRight, PlusCircle } from 'lucide-react';
 
 export const metadata = {
-  title: 'My Work Orders | Customer Portal | MECELFAB',
+  title: 'My Work Orders | Customer Portal | ORGI',
 };
 
 export default async function CustomerWorkOrdersPage() {
@@ -75,7 +75,7 @@ export default async function CustomerWorkOrdersPage() {
             <span>My Work Orders & Operations</span>
           </h1>
           <p className="text-gray-400 mt-1 text-sm">
-            Live status of your engineering, fabrication, and maintenance contracts with MECELFAB.
+            Live status of your engineering, fabrication, and maintenance contracts with ORGI.
           </p>
         </div>
 

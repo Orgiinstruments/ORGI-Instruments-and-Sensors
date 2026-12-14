@@ -4,7 +4,7 @@ import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 import Link from 'next/link';
 import { Plus, Clock, FileText } from 'lucide-react';
 
-export const metadata = { title: 'My Requests | MECELFAB Portal' };
+export const metadata = { title: 'My Requests | ORGI Portal' };
 
 const STATUS_LABELS = {
   NEW: 'New', CONTACTED: 'Contacted', REQUIREMENT_VERIFIED: 'Requirement Verified',

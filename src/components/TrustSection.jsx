@@ -7,27 +7,27 @@ import { Award, ShieldCheck, Cog, TrendingUp } from 'lucide-react';
 const pillars = [
   {
     icon: Award,
-    label: 'Quality Management',
-    value: 'ISO 9001:2015',
-    sub: 'Certified Operations',
+    label: 'Measurement Accuracy',
+    value: 'Measurement Accuracy',
+    sub: 'Reliable measurement begins with suitable instruments and appropriate calibration practices.',
   },
   {
     icon: ShieldCheck,
-    label: 'Safety Standard',
-    value: 'ISO 45001:2018',
-    sub: 'Zero LTI Target',
+    label: 'Instrumentation Expertise',
+    value: 'Instrumentation Expertise',
+    sub: 'Temperature and pressure measurement products suited to your industrial applications.',
   },
   {
     icon: Cog,
-    label: 'Fabrication & Erection',
-    value: 'Structural Steel',
-    sub: 'Welding & Assembly',
+    label: 'Electrical Measurement',
+    value: 'Electrical Measurement',
+    sub: 'Essential electrical measurement equipment for testing, monitoring and maintenance.',
   },
   {
     icon: TrendingUp,
-    label: 'Project Delivery',
-    value: 'On-Time',
-    sub: 'Documented Handover',
+    label: 'Customer Support',
+    value: 'Customer Support',
+    sub: 'Responsive communication and practical assistance from enquiry to technical discussion.',
   },
 ];
 

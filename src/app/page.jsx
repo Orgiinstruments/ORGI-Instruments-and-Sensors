@@ -13,20 +13,22 @@ import { DEFAULT_PROJECTS } from '@/data/projectsData';
 
 export const revalidate = 60;
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+
 export const metadata = {
-  title: 'MECELFAB Industrial Solutions | Fabrication, Erection, Power & Maintenance',
-    description: 'Industrial mechanical services — fabrication, erection, generator solutions, hydraulic overhauling, AMC, and equipment rental across Tamil Nadu and South India. ISO 9001 & ISO 45001 certified.',
+  title: 'ORGI Instruments & Sensors | Industrial Instrumentation & Calibration',
+  description: 'ORGI Instruments & Sensors provides industrial instrumentation and measurement-related solutions, supporting businesses with reliable instruments, technical expertise and calibration services.',
   openGraph: {
-    title: 'MECELFAB Industrial Solutions',
-    description: 'Industrial mechanical services — fabrication, erection, generator solutions, hydraulic overhauling, AMC, and equipment rental across Tamil Nadu and South India.',
-    url: 'https://mecelfabpvtltd.com',
-    siteName: 'MECELFAB',
-    images: [{ url: '/images/hero-bg.png', width: 1200, height: 630, alt: 'MECELFAB Industrial Solutions' }],
-    locale: 'en_US',
+    title: 'ORGI Instruments & Sensors',
+    description: 'Precision in Measurement. Confidence in Every Result. Industrial instrumentation, measurement instruments, and calibration services.',
+    url: siteUrl,
+    siteName: 'ORGI Instruments & Sensors',
+    images: [{ url: '/images/hero-bg.png', width: 1200, height: 630, alt: 'ORGI Instruments & Sensors' }],
+    locale: 'en_IN',
     type: 'website',
   },
   alternates: {
-    canonical: 'https://mecelfabpvtltd.com',
+    canonical: siteUrl,
   },
 };
 

@@ -25,19 +25,19 @@ export async function generateMetadata({ params }) {
   const item = getEquipmentBySlug(slug);
 
   if (!item) {
-    return { title: 'Equipment Not Found | MECELFAB' };
+    return { title: 'Equipment Not Found | ORGI' };
   }
 
   return {
-    title: `${item.title} (${item.capacityRange}) | MECELFAB Equipment`,
+    title: `${item.title} (${item.capacityRange}) | ORGI Equipment`,
     description: item.shortDescription,
     alternates: {
-      canonical: `https://mecelfabpvtltd.com/equipment/${slug}`,
+      canonical: `https://ORGIpvtltd.com/equipment/${slug}`,
     },
     openGraph: {
-      title: `${item.title} | MECELFAB Industrial Solutions`,
+      title: `${item.title} | ORGI Instruments & Sensors`,
       description: item.shortDescription,
-      url: `https://mecelfabpvtltd.com/equipment/${slug}`,
+      url: `https://ORGIpvtltd.com/equipment/${slug}`,
       type: 'website',
     },
   };
@@ -72,7 +72,7 @@ export default async function EquipmentDetailPage({ params }) {
   const company = await getCompanyProfile();
   const whatsappNumber = (company?.phone || '').replace(/[^0-9]/g, '');
   const whatsappMessage = encodeURIComponent(
-    `Hello MECELFAB, I would like to inquire about ${item.title} (${item.capacityRange}).`
+    `Hello ORGI, I would like to inquire about ${item.title} (${item.capacityRange}).`
   );
 
   return (
@@ -194,7 +194,7 @@ export default async function EquipmentDetailPage({ params }) {
                 <div className="p-6 bg-white/[0.02] border border-white/5 rounded-xl">
                   <h3 className="text-xs font-heading uppercase tracking-widest text-white/50 mb-4 flex items-center gap-2">
                     <Wrench size={14} />
-                    Available MECELFAB Services
+                    Available ORGI Services
                   </h3>
                   <div className="flex flex-col gap-2.5">
                     {item.relatedServiceSlugs.map((serviceSlug) => {
@@ -243,7 +243,7 @@ export default async function EquipmentDetailPage({ params }) {
               <div className="p-6 bg-white/[0.02] border border-white/5 rounded-xl text-xs font-light text-secondary space-y-3">
                 <div className="flex items-center gap-2 text-white font-heading text-xs uppercase tracking-wider">
                   <ShieldCheck size={16} className="text-accent" />
-                  MECELFAB Quality Promise
+                  ORGI Quality Promise
                 </div>
                 <p className="leading-relaxed">
                   Every equipment deployment, overhauling, or erection job is executed under documented ISO 9001:2015 QA procedures and calibrated measurement standards.

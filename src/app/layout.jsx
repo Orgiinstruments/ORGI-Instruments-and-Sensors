@@ -6,7 +6,6 @@ import Footer from '../components/Footer';
 import MobileActionBar from '../components/MobileActionBar';
 import Analytics from '../components/Analytics';
 import SmoothScroller from '../components/SmoothScroller';
-import SplashIntro from '../components/SplashIntro';
 import '../index.css';
 import { getCompanyProfile } from '@/lib/companyConfig';
 import { validateEnv } from '@/lib/validateEnv';
@@ -14,38 +13,40 @@ import { validateEnv } from '@/lib/validateEnv';
 validateEnv();
 
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+
 export const metadata = {
-  title: 'MECELFAB INDUSTRIAL SOLUTIONS PRIVATE LIMITED',
-  description: 'Industrial mechanical services, fabrication, generator solutions, rentals, and hydraulic/pneumatic system overhauling in India.',
-  metadataBase: new URL('https://mecelfabpvtltd.com'),
+  title: 'ORGI Instruments & Sensors | Industrial Instrumentation & Calibration',
+  description: 'ORGI Instruments & Sensors provides industrial instrumentation and measurement-related solutions, supporting businesses with reliable instruments, technical expertise and calibration services.',
+  metadataBase: new URL(siteUrl),
   openGraph: {
-    title: 'MECELFAB INDUSTRIAL SOLUTIONS',
-    description: 'Industrial mechanical services, fabrication, generator solutions, rentals, and hydraulic/pneumatic system overhauling in India.',
-    url: 'https://mecelfabpvtltd.com',
-    siteName: 'MECELFAB',
+    title: 'ORGI Instruments & Sensors',
+    description: 'Precision in Measurement. Confidence in Every Result. Industrial instrumentation, measurement instruments, and calibration services.',
+    url: siteUrl,
+    siteName: 'ORGI Instruments & Sensors',
     images: [
       {
         url: '/images/hero-bg.png',
         width: 1200,
         height: 630,
-        alt: 'MECELFAB Industrial Solutions',
+        alt: 'ORGI Instruments & Sensors',
       }
     ],
-    locale: 'en_US',
+    locale: 'en_IN',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'MECELFAB INDUSTRIAL SOLUTIONS',
-    description: 'Industrial mechanical services, fabrication, generator solutions, rentals, and hydraulic/pneumatic system overhauling.',
+    title: 'ORGI Instruments & Sensors',
+    description: 'Industrial instrumentation, measurement instruments, and calibration services.',
     images: ['/images/hero-bg.png'],
   },
   icons: {
     icon: [
-      { url: '/images/logo-mark.jpeg', type: 'image/jpeg' },
+      { url: '/images/orgi-logo.jpg', type: 'image/jpeg' },
     ],
-    shortcut: '/images/logo-mark.jpeg',
-    apple: '/images/logo-mark.jpeg',
+    shortcut: '/images/orgi-logo.jpg',
+    apple: '/images/orgi-logo.jpg',
   },
   manifest: '/manifest.json',
 };
@@ -95,7 +96,6 @@ export default async function RootLayout({ children }) {
           <I18nProvider>
             <SmoothScroller>
               <CMSProvider>
-                <SplashIntro />
                 <Analytics />
                 <Navbar contact={company} />
                 <main id="main-content" className="flex-grow pb-16 md:pb-0">{children}</main>

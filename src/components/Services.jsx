@@ -74,8 +74,8 @@ const Services = ({ services = [] }) => {
               <span className="text-white/40 text-[10px] font-heading tracking-[0.3em] uppercase">Our Capabilities</span>
             </div>
             <h1 className="svc-heading text-3xl md:text-5xl lg:text-6xl font-heading font-light text-white tracking-tight leading-tight opacity-0">
-              Eight Disciplines.<br />
-              <span className="text-white/35 italic font-serif">One Partner.</span>
+              Instrumentation &amp;<br />
+              <span className="text-white/35 italic font-serif">Calibration Services.</span>
             </h1>
           </div>
           <Link

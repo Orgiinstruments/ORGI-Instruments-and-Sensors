@@ -7,17 +7,16 @@ import { getAllServices } from '@/data/servicesData';
 export const revalidate = 60;
 
 export const metadata = {
-  title: 'Our Services | MECELFAB Industrial Solutions',
-  description: 'Explore MECELFAB industrial services — fabrication, erection, hydraulic overhauling, generator spare parts, AMC, generator rental, compressor rental, and turbocharger services.',
+  title: 'Our Services | ORGI Instruments & Sensors',
+  description: 'Explore ORGI Instruments & Sensors services — electrical measurement calibration, temperature calibration, pressure instrument calibration, instrument testing, and technical support.',
   openGraph: {
-    title: 'Our Services | MECELFAB Industrial Solutions',
-    description: 'Explore MECELFAB industrial services — fabrication, erection, hydraulic overhauling, generator spare parts, AMC, generator rental, compressor rental, and turbocharger services.',
-    url: 'https://mecelfabpvtltd.com/services',
-    images: [{ url: '/images/hero-bg.png', width: 1200, height: 630, alt: 'MECELFAB Services' }],
+    title: 'Our Services | ORGI Instruments & Sensors',
+    description: 'Explore ORGI Instruments & Sensors services — electrical, temperature, and pressure calibration, instrument testing, and technical support.',
+    images: [{ url: '/images/hero-bg.png', width: 1200, height: 630, alt: 'ORGI Instruments & Sensors Services' }],
     type: 'website',
   },
   alternates: {
-    canonical: 'https://mecelfabpvtltd.com/services',
+    canonical: 'https://ORGIpvtltd.com/services',
   },
 };
 

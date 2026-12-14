@@ -7,16 +7,18 @@ import { getEquipmentByServiceSlug } from '@/lib/equipmentData';
 import { getAllServices, getServiceBySlug } from '@/data/servicesData';
 
 export async function generateStaticParams() {
-  try {
-    const services = await db.service.findMany({
-      where: { status: 'ACTIVE' },
-      select: { slug: true }
-    });
-    if (services && services.length > 0) {
-      return services.map((s) => ({ slug: s.slug }));
+  if (process.env.DATABASE_URL) {
+    try {
+      const services = await db.service.findMany({
+        where: { status: 'ACTIVE' },
+        select: { slug: true }
+      });
+      if (services && services.length > 0) {
+        return services.map((s) => ({ slug: s.slug }));
+      }
+    } catch {
+      // Fall back to static dataset
     }
-  } catch {
-    // Fall back to static dataset
   }
   return getAllServices().map((s) => ({ slug: s.slug }));
 }
@@ -24,12 +26,14 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   let service;
-  try {
-    service = await db.service.findUnique({
-      where: { slug, status: 'ACTIVE' }
-    });
-  } catch {
-    service = null;
+  if (process.env.DATABASE_URL) {
+    try {
+      service = await db.service.findUnique({
+        where: { slug, status: 'ACTIVE' }
+      });
+    } catch {
+      service = null;
+    }
   }
 
   if (!service) {
@@ -38,14 +42,15 @@ export async function generateMetadata({ params }) {
 
   if (!service) return { title: 'Service Not Found' };
 
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
   return {
-    title: `${service.title} | MECELFAB Industrial Solutions`,
+    title: `${service.title} | ORGI Instruments & Sensors`,
     description: service.description,
     alternates: {
-      canonical: `https://mecelfabpvtltd.com/services/${slug}`,
+      canonical: `${baseUrl}/services/${slug}`,
     },
     openGraph: {
-      title: `${service.title} | MECELFAB`,
+      title: `${service.title} | ORGI`,
       description: service.description,
       images: [{ url: '/images/hero-bg.png', width: 1200, height: 630, alt: service.title }],
     },
@@ -65,12 +70,14 @@ function parseFaq(str) {
 export default async function ServicePage({ params }) {
   const { slug } = await params;
   let service;
-  try {
-    service = await db.service.findUnique({
-      where: { slug, status: 'ACTIVE' }
-    });
-  } catch {
-    service = null;
+  if (process.env.DATABASE_URL) {
+    try {
+      service = await db.service.findUnique({
+        where: { slug, status: 'ACTIVE' }
+      });
+    } catch {
+      service = null;
+    }
   }
 
   if (!service) {
@@ -95,8 +102,8 @@ export default async function ServicePage({ params }) {
     description: service.description,
     provider: {
       '@type': 'Organization',
-      name: 'MECELFAB Industrial Solutions',
-      url: 'https://mecelfabpvtltd.com',
+      name: 'ORGI Instruments & Sensors',
+      url: 'https://ORGIpvtltd.com',
     },
     areaServed: 'IN',
     serviceType: service.title,
@@ -116,11 +123,24 @@ export default async function ServicePage({ params }) {
   } : null;
 
   // Find related services (same category, excluding current)
-  const allServices = await db.service.findMany({
-    where: { status: 'ACTIVE', NOT: { slug } },
-    select: { title: true, slug: true, description: true },
-    take: 3,
-  });
+  let allServices = [];
+  if (process.env.DATABASE_URL) {
+    try {
+      allServices = await db.service.findMany({
+        where: { status: 'ACTIVE', NOT: { slug } },
+        select: { title: true, slug: true, description: true },
+        take: 3,
+      });
+    } catch {
+      allServices = [];
+    }
+  }
+  if (allServices.length === 0) {
+    allServices = getAllServices()
+      .filter((s) => s.slug !== slug)
+      .slice(0, 3)
+      .map(({ title, slug: sSlug, description }) => ({ title, slug: sSlug, description }));
+  }
 
   // Query verified equipment catalog items matching this service
   const relatedEquipment = getEquipmentByServiceSlug(slug);

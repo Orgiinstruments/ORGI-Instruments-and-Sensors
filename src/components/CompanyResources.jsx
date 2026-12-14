@@ -5,9 +5,9 @@ const RESOURCE_SECTIONS = [
   {
     icon: FileText,
     title: 'Company Profile',
-    description: 'Overview of MECELFAB capabilities, project history, and service portfolio.',
+    description: 'Overview of ORGI capabilities, project history, and service portfolio.',
     items: [
-      { name: 'Company Profile PDF', desc: 'Complete overview of MECELFAB Industrial Solutions', available: false },
+      { name: 'Company Profile PDF', desc: 'Complete overview of ORGI Instruments & Sensors', available: false },
     ],
   },
   {
@@ -30,7 +30,7 @@ const RESOURCE_SECTIONS = [
   {
     icon: BookOpen,
     title: 'Technical Documents',
-    description: 'Technical references and specifications for MECELFAB services.',
+    description: 'Technical references and specifications for ORGI services.',
     items: [
       { name: 'Service Specifications', desc: 'Detailed service scope and technical parameters', available: false },
     ],
@@ -38,11 +38,11 @@ const RESOURCE_SECTIONS = [
 ];
 
 const FAQS = [
-  { q: 'What services does MECELFAB provide?', a: 'MECELFAB provides industrial fabrication, erection, hydraulic & pneumatic overhauling, generator spare parts, AMC maintenance, generator rental, air compressor rental, and turbocharger services.' },
-  { q: 'What regions does MECELFAB serve?', a: 'MECELFAB serves industrial clients across Tamil Nadu and South India, with project site coverage in major industrial zones.' },
-  { q: 'What certifications does MECELFAB hold?', a: 'MECELFAB is ISO 9001:2015 (Quality Management) and ISO 45001:2018 (Occupational Health & Safety) certified.' },
+  { q: 'What services does ORGI provide?', a: 'ORGI provides industrial fabrication, erection, hydraulic & pneumatic overhauling, generator spare parts, AMC maintenance, generator rental, air compressor rental, and turbocharger services.' },
+  { q: 'What regions does ORGI serve?', a: 'ORGI serves industrial clients across Tamil Nadu and South India, with project site coverage in major industrial zones.' },
+  { q: 'What certifications does ORGI hold?', a: 'ORGI is ISO 9001:2015 (Quality Management) and ISO 45001:2018 (Occupational Health & Safety) certified.' },
   { q: 'How do I request a quotation?', a: 'Use the Request RFQ form on our Contact page or call us directly. Our engineering team will review your requirements and respond within 24-48 hours.' },
-  { q: 'Does MECELFAB provide generator rental?', a: 'Yes. MECELFAB offers industrial generator rental with installation, fuel management, and maintenance support.' },
+  { q: 'Does ORGI provide generator rental?', a: 'Yes. ORGI offers industrial generator rental with installation, fuel management, and maintenance support.' },
   { q: 'What is the typical project turnaround?', a: 'Timelines depend on scope and scale. Standard fabrication projects range from 2-12 weeks. Emergency breakdown support is available.' },
 ];
 

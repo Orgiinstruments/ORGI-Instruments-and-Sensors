@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { Wrench, Calendar, Clock, MapPin, User, ChevronRight, CheckCircle } from 'lucide-react';
 
 export const metadata = {
-  title: 'Field Service Visits | MECELFAB Admin',
+  title: 'Field Service Visits | ORGI Admin',
 };
 
 export default async function FieldServicePage() {

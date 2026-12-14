@@ -89,7 +89,7 @@ export default function AdminSidebar({ user }) {
             </div>
             {!collapsed && (
               <div className="overflow-hidden">
-                <h2 className="text-sm font-bold text-admin-heading tracking-tight font-heading leading-none">MECELFAB</h2>
+                <h2 className="text-sm font-bold text-admin-heading tracking-tight font-heading leading-none">ORGI</h2>
                 <p className="text-[10px] text-admin-accent uppercase tracking-[0.15em] mt-0.5 font-medium">Admin Portal</p>
               </div>
             )}
@@ -212,7 +212,7 @@ export default function AdminSidebar({ user }) {
                 </div>
                 {!collapsed && (
                   <div className="overflow-hidden">
-                    <h2 className="text-sm font-bold text-admin-heading tracking-tight font-heading leading-none">MECELFAB</h2>
+                    <h2 className="text-sm font-bold text-admin-heading tracking-tight font-heading leading-none">ORGI</h2>
                     <p className="text-[10px] text-admin-accent uppercase tracking-[0.15em] mt-0.5 font-medium">Admin Portal</p>
                   </div>
                 )}

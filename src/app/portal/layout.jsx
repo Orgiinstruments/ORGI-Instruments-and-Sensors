@@ -8,7 +8,7 @@ import PortalSidebar from '@/components/portal/PortalSidebar';
 import PortalHeader from '@/components/portal/PortalHeader';
 
 export const metadata = {
-  title: 'Customer Portal | MECELFAB',
+  title: 'Customer Portal | ORGI',
   robots: 'noindex, nofollow',
 };
 
@@ -41,7 +41,7 @@ export default async function PortalLayout({ children }) {
         </div>
         <h1 className="text-2xl font-bold mb-2 font-heading">Access Denied</h1>
         <p className="text-zinc-400 max-w-md text-sm leading-relaxed">
-          Your account is not authorized for the customer portal. Please contact MECELFAB support.
+          Your account is not authorized for the customer portal. Please contact ORGI support.
         </p>
         <Link
           href="/"

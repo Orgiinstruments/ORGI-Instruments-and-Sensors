@@ -5,7 +5,7 @@ import { redirect } from 'next/navigation';
 import { FileText, Clock, CheckCircle } from 'lucide-react';
 
 export const metadata = {
-  title: 'My Invoices | MECELFAB',
+  title: 'My Invoices | ORGI',
 };
 
 export default async function PortalInvoicesPage() {

@@ -10,7 +10,7 @@ import {
 import Link from 'next/link';
 import ScrollReveal from '@/components/animations/ScrollReveal';
 
-export const metadata = { title: 'Dashboard | MECELFAB Admin' };
+export const metadata = { title: 'Dashboard | ORGI Admin' };
 
 // Status color + label map for pipeline
 const PIPELINE_META = {

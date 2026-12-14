@@ -44,8 +44,8 @@ export default function SignOutPage() {
         gap: '10px',
       }}>
         <Image
-          src="/images/logo-mark.jpeg"
-          alt="MECELFAB"
+          src="/images/orgi-logo.jpg"
+          alt="ORGI"
           width={48}
           height={48}
           className="rounded-xl"
@@ -54,7 +54,7 @@ export default function SignOutPage() {
           fontSize: '14px', fontWeight: 700, color: WHITE,
           fontFamily: 'Space Grotesk, Inter, sans-serif', letterSpacing: '-0.02em',
         }}>
-          MECELFAB
+          ORGI
         </span>
       </div>
 

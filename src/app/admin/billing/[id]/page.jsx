@@ -7,7 +7,7 @@ import { ArrowLeft, User, FileText, Printer } from 'lucide-react';
 import PaymentManager from './PaymentManager';
 
 export const metadata = {
-  title: 'Invoice Detail | Admin | MECELFAB',
+  title: 'Invoice Detail | Admin | ORGI',
 };
 
 export default async function InvoiceDetailPage(props) {

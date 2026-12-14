@@ -33,14 +33,14 @@ export function validateEnv() {
   const missingCritical = CRITICAL_VARS.filter((key) => !process.env[key]);
   if (missingCritical.length > 0) {
     console.warn(
-      `[MECELFAB] WARNING: Missing critical environment variables:\n${missingCritical.map((k) => `  - ${k}`).join('\n')}`
+      `[ORGI] WARNING: Missing critical environment variables:\n${missingCritical.map((k) => `  - ${k}`).join('\n')}`
     );
   }
 
   const missingOptional = OPTIONAL_VARS.filter((key) => !process.env[key]);
   if (missingOptional.length > 0) {
     console.warn(
-      `[MECELFAB] NOTICE: Some optional integrations are not configured in environment variables:\n${missingOptional.map((k) => `  - ${k}`).join('\n')}`
+      `[ORGI] NOTICE: Some optional integrations are not configured in environment variables:\n${missingOptional.map((k) => `  - ${k}`).join('\n')}`
     );
   }
 }

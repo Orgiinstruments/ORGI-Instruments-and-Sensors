@@ -7,17 +7,13 @@ import { db } from '@/lib/db';
 export const revalidate = 60;
 
 export const metadata = {
-  title: 'About Us | MECELFAB Industrial Solutions',
-  description: 'Learn about MECELFAB Industrial Solutions — our engineering background, quality systems, company resources, and certifications.',
+  title: 'About Us | ORGI Instruments & Sensors',
+  description: 'Learn about ORGI Instruments & Sensors — industrial instrumentation, measurement solutions, and calibration services.',
   openGraph: {
-    title: 'About Us | MECELFAB Industrial Solutions',
-    description: 'Learn about MECELFAB Industrial Solutions — our engineering background, quality systems, company resources, and certifications.',
-    url: 'https://mecelfabpvtltd.com/about',
-    images: [{ url: '/images/hero-bg.png', width: 1200, height: 630, alt: 'About MECELFAB' }],
+    title: 'About Us | ORGI Instruments & Sensors',
+    description: 'Learn about ORGI Instruments & Sensors — industrial instrumentation, measurement solutions, and calibration services.',
+    images: [{ url: '/images/hero-bg.png', width: 1200, height: 630, alt: 'About ORGI Instruments & Sensors' }],
     type: 'website',
-  },
-  alternates: {
-    canonical: 'https://mecelfabpvtltd.com/about',
   },
 };
 

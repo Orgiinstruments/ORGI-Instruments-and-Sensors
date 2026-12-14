@@ -5,7 +5,7 @@ import { redirect } from 'next/navigation';
 import InvoiceCreateForm from './InvoiceCreateForm';
 
 export const metadata = {
-  title: 'Create Invoice | Admin | MECELFAB',
+  title: 'Create Invoice | Admin | ORGI',
 };
 
 export default async function NewInvoicePage() {

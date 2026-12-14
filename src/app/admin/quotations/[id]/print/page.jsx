@@ -8,7 +8,7 @@ import { getCompanyProfile } from '@/lib/companyConfig';
 import { assertPermission } from '@/lib/permissions';
 
 export const metadata = {
-  title: 'Print Quotation | MECELFAB',
+  title: 'Print Quotation | ORGI',
 };
 
 export default async function (props) {
@@ -54,7 +54,7 @@ export default async function (props) {
               {company.address ? (
                 <p className="whitespace-pre-wrap">{company.address}</p>
               ) : (
-                <p className="italic text-admin-muted">No. 35 & 36, Jayam Nagar, Shanmugapuram, Surapattu, Chennai – 600 099</p>
+                <p className="italic text-admin-muted">No. 8A, Natarajan Street, Padmavathi Srinivasan Nagar, Ambattur, Chennai, Tamil Nadu, India – 600053</p>
               )}
               <p>Email: {company.email}</p>
               {company.phone ? (
@@ -161,7 +161,7 @@ export default async function (props) {
               <div className="border-b border-admin-border pb-2 mb-2 h-8 flex items-end justify-center">
                 <span className="font-signature text-xl text-admin-heading">{quotation.user.name}</span>
               </div>
-              <p className="text-xs font-medium text-admin-heading">For MECELFAB</p>
+              <p className="text-xs font-medium text-admin-heading">For ORGI</p>
               <p className="text-[10px] text-admin-muted mt-1">Authorized Signatory</p>
             </div>
           </div>

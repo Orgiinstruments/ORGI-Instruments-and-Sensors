@@ -4,7 +4,7 @@ import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 import Link from 'next/link';
 import { FileText, CheckCircle, AlertTriangle, Clock, Receipt } from 'lucide-react';
 
-export const metadata = { title: 'Billing | MECELFAB Portal' };
+export const metadata = { title: 'Billing | ORGI Portal' };
 
 const STATUS = {
   DRAFT:     { dot: 'bg-zinc-600',    label: 'Draft' },
@@ -86,7 +86,7 @@ export default async function BillingPage() {
           <div className="flex-1">
             <p className="text-sm font-semibold text-red-300">{overdueList.length} overdue invoice{overdueList.length > 1 ? 's' : ''}</p>
             <p className="text-xs text-red-400/70 mt-0.5">
-              Please contact MECELFAB to arrange payment or discuss a payment schedule.
+              Please contact ORGI to arrange payment or discuss a payment schedule.
             </p>
           </div>
           <Link href="/contact" className="text-xs text-red-400 hover:text-red-300 transition-colors flex-shrink-0 font-medium">

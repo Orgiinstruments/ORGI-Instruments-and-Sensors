@@ -7,7 +7,7 @@ import { ArrowLeft, Wrench, Save } from 'lucide-react';
 import { revalidatePath } from 'next/cache';
 
 export const metadata = {
-  title: 'New Work Order | Admin | MECELFAB',
+  title: 'New Work Order | Admin | ORGI',
 };
 
 async function createWorkOrder(formData) {

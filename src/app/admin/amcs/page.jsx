@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { FileText, Search, Plus, Calendar } from 'lucide-react';
 
 export const metadata = {
-  title: 'AMCs | Admin | MECELFAB',
+  title: 'AMCs | Admin | ORGI',
 };
 
 export default async function AMCsPage({ searchParams }) {

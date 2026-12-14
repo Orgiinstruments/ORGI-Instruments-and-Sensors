@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Wrench, Briefcase, FileText, CheckCircle, Clock } from 'lucide-react';
 
 export const metadata = {
-  title: 'Portal Dashboard | MECELFAB',
+  title: 'Portal Dashboard | ORGI',
 };
 
 export default async function PortalDashboard() {
@@ -49,7 +49,7 @@ export default async function PortalDashboard() {
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-white">Client Dashboard</h1>
         <p className="text-gray-400 mt-2 text-sm max-w-2xl">
-          Welcome to your MECELFAB client portal. Here you can track active service requests, manage your registered equipment, and view outstanding invoices.
+          Welcome to your ORGI client portal. Here you can track active service requests, manage your registered equipment, and view outstanding invoices.
         </p>
       </div>
 

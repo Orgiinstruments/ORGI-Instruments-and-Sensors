@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { Calendar, User, Play, Image as ImageIcon, Video, X } from 'lucide-react';
 import { gsap } from '@/lib/gsap';
 import { useGSAP } from '@gsap/react';
-import { DEFAULT_PROJECTS } from '@/data/projectsData';
+import { DEFAULT_PROJECTS, TECHNICAL_CAPABILITIES } from '@/data/projectsData';
 
 const IMAGE_FALLBACKS = {
   'Erection':               '/images/project-erection.png',
@@ -90,6 +90,40 @@ const ProjectsGallery = ({ projects = [] }) => {
     };
   };
 
+  if (effectiveProjects.length === 0) {
+    return (
+      <section ref={containerRef} id="capabilities" className="section-padding bg-primary border-t border-white/5">
+        <div className="container mx-auto px-4 sm:px-6 md:px-8 max-w-7xl">
+          <div className="gallery-header max-w-3xl mb-12">
+            <span className="inline-block text-cyan-400 text-sm font-heading tracking-widest uppercase mb-4">
+              Technical Capabilities
+            </span>
+            <h2 className="text-3xl md:text-5xl font-heading font-light text-white tracking-tight mb-6">
+              Instrumentation Knowledge. <span className="font-semibold">Practical Technical Support.</span>
+            </h2>
+            <p className="text-secondary text-lg font-light leading-relaxed">
+              Our focus is on instrumentation and measurement requirements involving temperature, pressure and electrical measurement.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {TECHNICAL_CAPABILITIES.map((cap, idx) => (
+              <div
+                key={idx}
+                className="p-8 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-cyan-400/40 transition-all duration-300"
+              >
+                <span className="text-xs font-heading uppercase tracking-widest text-cyan-400 block mb-3">
+                  {cap.scope}
+                </span>
+                <h3 className="text-xl font-heading font-medium text-white mb-3">{cap.title}</h3>
+                <p className="text-secondary text-sm leading-relaxed">{cap.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section ref={containerRef} id="projects" className="section-padding bg-primary border-t border-white/5">
       <div className="container mx-auto px-4 sm:px-6 md:px-8 max-w-7xl">
@@ -133,7 +167,41 @@ const ProjectsGallery = ({ projects = [] }) => {
               
               const mediaInfo = getMediaInfo(project);
 
-              return (
+              if (effectiveProjects.length === 0) {
+    return (
+      <section ref={containerRef} id="capabilities" className="section-padding bg-primary border-t border-white/5">
+        <div className="container mx-auto px-4 sm:px-6 md:px-8 max-w-7xl">
+          <div className="gallery-header max-w-3xl mb-12">
+            <span className="inline-block text-cyan-400 text-sm font-heading tracking-widest uppercase mb-4">
+              Technical Capabilities
+            </span>
+            <h2 className="text-3xl md:text-5xl font-heading font-light text-white tracking-tight mb-6">
+              Instrumentation Knowledge. <span className="font-semibold">Practical Technical Support.</span>
+            </h2>
+            <p className="text-secondary text-lg font-light leading-relaxed">
+              Our focus is on instrumentation and measurement requirements involving temperature, pressure and electrical measurement.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {TECHNICAL_CAPABILITIES.map((cap, idx) => (
+              <div
+                key={idx}
+                className="p-8 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-cyan-400/40 transition-all duration-300"
+              >
+                <span className="text-xs font-heading uppercase tracking-widest text-cyan-400 block mb-3">
+                  {cap.scope}
+                </span>
+                <h3 className="text-xl font-heading font-medium text-white mb-3">{cap.title}</h3>
+                <p className="text-secondary text-sm leading-relaxed">{cap.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  return (
                 <div
                   key={project.id || project.slug}
                   className="group flex flex-col bg-white/[0.02] border border-white/5 rounded-xl overflow-hidden hover:border-accent/40 transition-all duration-500 hover:shadow-2xl hover:shadow-accent/5 flex-grow"
@@ -315,7 +383,7 @@ const ProjectsGallery = ({ projects = [] }) => {
 
               {/* Modal Footer */}
               <div className="px-6 py-3 bg-white/[0.02] border-t border-white/10 flex items-center justify-between text-xs text-secondary">
-                <span>Verified MECELFAB field test footage</span>
+                <span>Verified ORGI field test footage</span>
                 <span className="text-accent">Official Inspection Documentation</span>
               </div>
             </div>

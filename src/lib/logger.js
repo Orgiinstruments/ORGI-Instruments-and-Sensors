@@ -1,5 +1,5 @@
 /**
- * Structured Logger for MECELFAB
+ * Structured Logger for ORGI
  * Formats logs as JSON for easy consumption by log aggregators (e.g., Vercel, AWS CloudWatch, Datadog)
  */
 

@@ -15,7 +15,7 @@ test.describe('Mobile Viewport Tests', () => {
       test('Admin Dashboard renders correctly without horizontal overflow', async ({ page }) => {
         // Login as admin
         await page.goto('/auth/login');
-        await page.fill('input[type="email"]', 'mecelfab@gmail.com');
+        await page.fill('input[type="email"]', 'ORGI@gmail.com');
         await page.fill('input[type="password"]', 'admin');
         await page.click('button[type="submit"]');
         await page.waitForURL('/');

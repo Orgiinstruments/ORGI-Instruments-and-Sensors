@@ -4,8 +4,10 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 import { db } from '@/lib/db';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata = {
-  title: 'Admin Dashboard | MECELFAB',
+  title: 'Admin Dashboard | ORGI',
   robots: 'noindex, nofollow',
 };
 

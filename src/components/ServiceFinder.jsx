@@ -11,14 +11,12 @@ const ServiceFinder = ({ services = [] }) => {
   const servicesOptions = services.length > 0 
     ? services.map(s => ({ label: `I need ${s.title.toLowerCase()}.`, value: s.slug }))
     : [
-        { label: 'I need industrial erection.', value: 'industrial-erection' },
-        { label: 'I need fabrication.', value: 'industrial-fabrication' },
-        { label: 'I need hydraulic/pneumatic servicing.', value: 'hydraulic-pneumatic-overhauling' },
-        { label: 'I need generator spare parts.', value: 'generator-spare-parts' },
-        { label: 'I need AMC.', value: 'amc-maintenance' },
-        { label: 'I need generator rental.', value: 'generator-rental' },
-        { label: 'I need air compressor rental.', value: 'air-compressor-rental' },
-        { label: 'I need turbocharger service.', value: 'turbocharger-services' },
+        { label: 'I need electrical measurement calibration.', value: 'electrical-measurement-calibration' },
+        { label: 'I need temperature calibration.', value: 'temperature-calibration' },
+        { label: 'I need pressure instrument calibration.', value: 'pressure-instrument-calibration' },
+        { label: 'I need instrument testing & inspection.', value: 'instrument-testing-inspection' },
+        { label: 'I need technical support.', value: 'technical-support' },
+        { label: 'I need an annual calibration contract (AMC).', value: 'amc' },
       ];
 
   useGSAP(() => {

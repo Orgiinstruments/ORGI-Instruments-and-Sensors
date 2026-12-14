@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { Briefcase, Search, Plus, MapPin, Tag } from 'lucide-react';
 
 export const metadata = {
-  title: 'Equipment Ledger | Admin | MECELFAB',
+  title: 'Equipment Ledger | Admin | ORGI',
 };
 
 export default async function EquipmentPage({ searchParams }) {

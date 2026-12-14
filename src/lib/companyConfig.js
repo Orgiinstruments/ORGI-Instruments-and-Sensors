@@ -2,44 +2,35 @@ import { db } from './db';
 import { logger } from './logger';
 
 export const DEFAULT_COMPANY_PROFILE = {
-  legalName: 'MECELFAB INDUSTRIAL SOLUTIONS PRIVATE LIMITED',
-  shortName: 'MECELFAB',
-  tagline: 'Engineering reliable solutions for industrial growth.',
-    description: 'Industrial mechanical services, heavy structural fabrication, equipment erection, power solutions, and equipment rental.',
-  email: 'mecelfab@gmail.com',
-  billingEmail: 'mecelfab@gmail.com',
-  phone: '+91 9994751504',
-  secondaryPhone: '',
-  whatsapp: '+91 9994751504',
-  address: 'No. 35 & 36, Jayam Nagar, Shanmugapuram, Surapattu, Chennai – 600 099',
-  workingHours: 'Mon - Sat: 9:00 AM - 6:00 PM IST',
-  gstin: '', // Official GSTIN
+  legalName: 'ORGI Instruments & Sensors',
+  shortName: 'ORGI',
+  tagline: 'Precision in Measurement. Confidence in Every Result.',
+  description: 'ORGI Instruments & Sensors provides industrial instrumentation and measurement-related solutions, supporting businesses with reliable instruments, technical expertise and calibration services.',
+  email: 'orginabllab@gmail.com',
+  billingEmail: 'orginabllab@gmail.com',
+  phone: '+91 9444386671',
+  secondaryPhone: '+91 9364460299',
+  whatsapp: '+91 9444386671',
+  secondaryWhatsapp: '+91 9364460299',
+  address: 'No. 8A, Natarajan Street, Padmavathi Srinivasan Nagar, Ambattur, Chennai, Tamil Nadu, India – 600053',
+  workingHours: '9:30 AM – 5:30 PM',
+  googleMapsUrl: 'https://goo.gl/maps/sh1w1tBr',
+  gstin: '', // Pending business owner verification
   pan: '', // Official PAN
   cin: '', // Official CIN
   bankName: '', // Official Bank Name
   bankAccount: '', // Official Bank Account
   bankIfsc: '', // Official IFSC Code
-  bankBeneficiary: 'MECELFAB INDUSTRIAL SOLUTIONS PRIVATE LIMITED',
-  jurisdiction: 'Competent Courts in India',
+  bankBeneficiary: 'ORGI Instruments & Sensors',
+  jurisdiction: 'Competent Courts in Chennai, Tamil Nadu, India',
   linkedin: '',
   twitter: '',
-  websiteUrl: 'https://mecelfabpvtltd.com',
+  websiteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
   country: 'IN'
 };
 
-// Known synthetic/placeholder values to filter out from legacy DB/CMS entries
-const KNOWN_SYNTHETIC_STRINGS = [
-  '123 industrial area',
-  'mumbai, maharashtra 400001',
-  '98765 43210',
-  '9876543210',
-  '90000 00000',
-  '27aabcm1234f1z5',
-  'aabcm1234f',
-  '38810293849102',
-  'sbin0001234',
-  'peenya industrial area, bengaluru+(mecelfab industrial solutions llp)'
-];
+// Known synthetic/placeholder values to filter out from DB/CMS entries
+const KNOWN_SYNTHETIC_STRINGS = [];
 
 function isSynthetic(val) {
   if (!val || typeof val !== 'string') return false;
@@ -54,11 +45,14 @@ function sanitizeValue(val, fallback = '') {
 }
 
 /**
- * Retrieves the unified authoritative MECELFAB Company Profile.
+ * Retrieves the unified authoritative ORGI Instruments & Sensors Company Profile.
  * Merges database settings (CONTENT_CONTACT & individual setting keys) over the default profile.
- * Strips any residual synthetic/placeholder data and returns clean values.
+ * Strips any residual synthetic/placeholder/legacy data and returns clean values.
  */
 export async function getCompanyProfile() {
+  if (!process.env.DATABASE_URL) {
+    return { ...DEFAULT_COMPANY_PROFILE };
+  }
   // Cache for 60 seconds to avoid per-request DB hit
   if (getCompanyProfile._cache && Date.now() - getCompanyProfile._cacheTime < 60000) {
     return getCompanyProfile._cache;
@@ -195,6 +189,8 @@ export async function getCompanyProfile() {
       phone,
       secondaryPhone: sanitizeValue(settingsMap.secondaryPhone || contentContact.secondaryPhone, DEFAULT_COMPANY_PROFILE.secondaryPhone),
       whatsapp: sanitizeValue(settingsMap.whatsapp || contentContact.whatsapp, DEFAULT_COMPANY_PROFILE.whatsapp),
+      secondaryWhatsapp: DEFAULT_COMPANY_PROFILE.secondaryWhatsapp,
+      googleMapsUrl: DEFAULT_COMPANY_PROFILE.googleMapsUrl,
       address,
       workingHours,
       gstin,

@@ -26,7 +26,7 @@ const STATIC_SEARCH_ITEMS = [
 
   // Quick Action
   { type: 'Action', title: 'Request RFQ / Technical Quotation', href: '/contact', subtitle: 'Submit scope and technical specifications to engineering', icon: FileText },
-  { type: 'Action', title: 'Company Capabilities Document', href: '/capabilities', subtitle: 'Explore MECELFAB technical capabilities and infrastructure', icon: FileText },
+  { type: 'Action', title: 'Company Capabilities Document', href: '/capabilities', subtitle: 'Explore ORGI Instruments & Sensors technical capabilities', icon: FileText },
 ];
 
 export default function GlobalSearch({ isOpen, onClose }) {

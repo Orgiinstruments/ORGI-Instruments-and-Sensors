@@ -1,16 +1,15 @@
 import EquipmentCatalogView from '@/components/EquipmentCatalogView';
 
 export const metadata = {
-  title: 'Equipment & Capabilities Catalog | MECELFAB Industrial Solutions',
-  description: 'Explore industrial equipment types, capacity ranges, and verified brand families serviced and deployed by MECELFAB — generators, compressors, hydraulic power packs, and turbochargers.',
+  title: 'Products & Instrumentation Catalog | ORGI Instruments & Sensors',
+  description: 'Explore industrial instrumentation & measurement products from ORGI Instruments & Sensors — temperature controllers, sensors, pressure transmitters, gauges, and electrical instruments.',
   openGraph: {
-    title: 'Industrial Equipment Catalog | MECELFAB Industrial Solutions',
-    description: 'Explore industrial equipment types, capacity ranges, and verified brand families serviced and deployed by MECELFAB.',
-    url: 'https://mecelfabpvtltd.com/equipment',
-    images: [{ url: '/images/hero-bg.png', width: 1200, height: 630, alt: 'MECELFAB Equipment' }],
+    title: 'Products & Instrumentation Catalog | ORGI Instruments & Sensors',
+    description: 'Explore industrial instrumentation & measurement products from ORGI Instruments & Sensors.',
+    images: [{ url: '/images/hero-bg.png', width: 1200, height: 630, alt: 'ORGI Instruments & Sensors Products' }],
     type: 'website',
   },
-  alternates: { canonical: 'https://mecelfabpvtltd.com/equipment' },
+  alternates: { canonical: 'https://ORGIpvtltd.com/equipment' },
 };
 
 export default function EquipmentPage() {

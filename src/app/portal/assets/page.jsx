@@ -4,7 +4,7 @@ import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 import Link from 'next/link';
 import { Cpu, CheckCircle, AlertTriangle, Clock, ArrowRight, Settings } from 'lucide-react';
 
-export const metadata = { title: 'My Assets | MECELFAB Portal' };
+export const metadata = { title: 'My Assets | ORGI Portal' };
 
 function getDaysLeft(date) {
   return Math.ceil((new Date(date) - new Date()) / (1000 * 60 * 60 * 24));
@@ -158,7 +158,7 @@ export default async function AssetsPage() {
           <Settings size={28} className="text-zinc-700 mx-auto mb-3" />
           <p className="text-sm font-semibold text-zinc-400 mb-1">No equipment registered</p>
           <p className="text-xs text-zinc-600 max-w-sm mx-auto leading-relaxed">
-            When MECELFAB services or installs equipment under your account, it will appear here with full AMC and maintenance history.
+            When ORGI services or installs equipment under your account, it will appear here with full AMC and maintenance history.
           </p>
         </div>
       )}

@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { Banknote, Search, Plus, ArrowRight, IndianRupee } from 'lucide-react';
 
 export const metadata = {
-  title: 'Billing & Invoices | Admin | MECELFAB',
+  title: 'Billing & Invoices | Admin | ORGI',
 };
 
 export default async function BillingPage({ searchParams }) {

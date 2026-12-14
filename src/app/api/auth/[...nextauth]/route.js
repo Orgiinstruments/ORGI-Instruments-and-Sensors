@@ -1,6 +1,5 @@
 import NextAuth from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
-import GoogleProvider from "next-auth/providers/google";
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import { db } from "@/lib/db";
 import bcrypt from "bcryptjs";
@@ -12,33 +11,37 @@ export const authOptions = {
   session: { strategy: "jwt" },
   secret: process.env.NEXTAUTH_SECRET,
   providers: [
-    ...(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET
-      ? [
-          GoogleProvider({
-            clientId: process.env.GOOGLE_CLIENT_ID,
-            clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-          }),
-        ]
-      : []),
     CredentialsProvider({
       name: "Credentials",
       credentials: {
-        email: { label: "Email", type: "email", placeholder: "mecelfab@gmail.com" },
+        email: { label: "Email", type: "email", placeholder: "ORGI@gmail.com" },
         password: { label: "Password", type: "password" }
       },
       async authorize(credentials) {
         if (!credentials?.email || !credentials?.password) return null;
 
 
+        const email = credentials.email.trim().toLowerCase();
         const user = await db.user.findUnique({
-          where: { email: credentials.email }
+          where: { email }
         });
 
-        if (!user) return null;
+        if (!user || !user.password) return null;
 
-        // If the user signed up via Google, they might not have a password
-        if (!user.password) {
-          throw new Error("Please sign in with Google.");
+        if (user.role === "ADMIN" && email !== "jkporgi@gmail.com") {
+          throw new Error("Unauthorized administrator account.");
+        }
+
+        if (user.role === "PENDING") {
+          throw new Error("Your account is pending administrator approval.");
+        }
+
+        if (user.role === "REJECTED") {
+          throw new Error("Your registration was rejected by the administrator.");
+        }
+
+        if (user.role === "DISABLED") {
+          throw new Error("Your account has been disabled.");
         }
 
         const isPasswordValid = await bcrypt.compare(credentials.password, user.password);
@@ -75,19 +78,54 @@ export const authOptions = {
       }
       return true;
     },
-    async jwt({ token, user, _trigger, _session }) {
-      // Pass the role & id from user to token
+    async jwt({ token, user }) {
       if (user) {
-        token.role = user.role || "CUSTOMER"; // Default to CUSTOMER if not set (for OAuth creation)
+        token.role = user.role || "PENDING";
         token.id = user.id;
+        token.email = user.email;
+      }
+
+      if (!token?.id) {
+        token.revoked = true;
+        token.role = null;
+        return token;
+      }
+
+      try {
+        const dbUser = await db.user.findUnique({
+          where: { id: token.id },
+          select: { id: true, email: true, role: true },
+        });
+
+        const normalizedEmail = dbUser?.email?.toLowerCase();
+        const isInvalidStatus = !dbUser || ['PENDING', 'REJECTED', 'DISABLED'].includes(dbUser.role);
+        const isUnauthorizedAdmin = dbUser?.role === 'ADMIN' && normalizedEmail !== 'jkporgi@gmail.com';
+
+        if (isInvalidStatus || isUnauthorizedAdmin) {
+          token.revoked = true;
+          token.role = null;
+          return token;
+        }
+
+        token.revoked = false;
+        token.role = dbUser.role;
+        token.email = dbUser.email;
+      } catch {
+        // Fail closed if DB revalidation fails
+        token.revoked = true;
+        token.role = null;
       }
 
       return token;
     },
     async session({ session, token }) {
+      if (!token || token.revoked || !token.role || !token.id) {
+        return null;
+      }
       if (session.user) {
         session.user.role = token.role;
         session.user.id = token.id;
+        session.user.email = token.email;
       }
       return session;
     }

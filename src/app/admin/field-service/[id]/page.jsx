@@ -7,7 +7,7 @@ import { ArrowLeft, User, Phone, MapPin, Clock, Wrench } from 'lucide-react';
 import TechnicianVisitForm from './TechnicianVisitForm';
 
 export const metadata = {
-  title: 'Service Visit Job Sheet | MECELFAB Admin',
+  title: 'Service Visit Job Sheet | ORGI Admin',
 };
 
 export default async function ServiceVisitDetailPage(props) {

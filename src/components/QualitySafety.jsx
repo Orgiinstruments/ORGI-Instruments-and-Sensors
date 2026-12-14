@@ -10,23 +10,23 @@ const QualitySafety = () => {
   const complianceCards = [
     {
       icon: <FileCheck size={24} className="text-white" />,
-      title: 'International Standards Compliance',
-      desc: 'All welding procedures (WPS), fabrication drawings, and structural assemblies comply with applicable ISO mechanical standards.'
+      title: 'Measurement Accuracy',
+      desc: 'Structured comparison against reference standards to verify instrument performance across temperature, pressure, and electrical parameters.'
     },
     {
       icon: <Shield size={24} className="text-white" />,
-      title: 'Health and Safety Compliance',
-      desc: 'We enforce compliance with environmental and occupational health regulations. Site hazard assessments are conducted before and during all field work.'
+      title: 'Documented Procedures',
+      desc: 'Consistent pre-calibration inspection, multi-point verification, and clear deviation reporting for every instrument.'
     },
     {
       icon: <ClipboardCheck size={24} className="text-white" />,
-      title: 'Non-Destructive Testing',
-      desc: 'Ultrasonic, dye-penetrant, and magnetic particle NDT methods verify weld integrity on critical structural and pressure components.'
+      title: 'Technical Competence',
+      desc: 'Handled by instrumentation specialists focused on repeatability, stability, and reliable measurement outcomes.'
     },
     {
       icon: <AlertTriangle size={24} className="text-white" />,
-      title: 'Hazard and Risk Assessment',
-      desc: 'Detailed HIRA assessments for heavy lifting, overhead erection, and dynamic load installations before work commences.'
+      title: 'Quality-Focused Operations',
+      desc: 'Careful handling, diagnostic checks, and transparent communication throughout the calibration and testing lifecycle.'
     }
   ];
 
@@ -70,7 +70,7 @@ const QualitySafety = () => {
               Committed to <br/> Quality & Safety
             </h2>
             <p className="qs-text text-lg text-white/90 font-light leading-relaxed mb-6">
-              At MECELFAB, quality and safety are requirements on every project, not aspirations.
+              At ORGI, quality and safety are requirements on every project, not aspirations.
             </p>
             <p className="qs-text text-base text-secondary font-light leading-relaxed mb-12">
               Safety procedures are enforced on all fabrication and field sites. Engineers coordinate with safety officers to ensure work meets specified standards and documented requirements.

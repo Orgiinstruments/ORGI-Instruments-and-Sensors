@@ -20,7 +20,7 @@ export default async function AdminServicesPage() {
     <div>
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-admin-heading">Services Management</h1>
-        <p className="text-admin-muted text-sm mt-1">Manage the core services offered by MECELFAB.</p>
+        <p className="text-admin-muted text-sm mt-1">Manage the core services offered by ORGI.</p>
       </div>
       <ServiceList initialServices={services} />
     </div>

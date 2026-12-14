@@ -6,17 +6,17 @@ import { getAllServices } from '@/data/servicesData';
 export const revalidate = 60;
 
 export const metadata = {
-  title: 'Capabilities | MECELFAB Industrial Solutions',
-  description: 'Technical capability matrix across fabrication, erection, maintenance, power, hydraulic, and rental services at MECELFAB.',
+  title: 'Capabilities | ORGI Instruments & Sensors',
+  description: 'Technical capability matrix across fabrication, erection, maintenance, power, hydraulic, and rental services at ORGI.',
   openGraph: {
-    title: 'Capabilities | MECELFAB Industrial Solutions',
-    description: 'Technical capability matrix across fabrication, erection, maintenance, power, hydraulic, and rental services at MECELFAB.',
-    url: 'https://mecelfabpvtltd.com/capabilities',
-    images: [{ url: '/images/hero-bg.png', width: 1200, height: 630, alt: 'MECELFAB Capabilities' }],
+    title: 'Capabilities | ORGI Instruments & Sensors',
+    description: 'Technical capability matrix across fabrication, erection, maintenance, power, hydraulic, and rental services at ORGI.',
+    url: 'https://ORGIpvtltd.com/capabilities',
+    images: [{ url: '/images/hero-bg.png', width: 1200, height: 630, alt: 'ORGI Capabilities' }],
     type: 'website',
   },
   alternates: {
-    canonical: 'https://mecelfabpvtltd.com/capabilities',
+    canonical: 'https://ORGIpvtltd.com/capabilities',
   },
 };
 
@@ -118,7 +118,7 @@ export default async function CapabilitiesPage() {
             Capabilities
           </h1>
           <p className="text-lg text-secondary font-light leading-relaxed max-w-2xl">
-            Can MECELFAB actually handle your requirement? This page answers that question with specifics.
+            Can ORGI actually handle your requirement? This page answers that question with specifics.
           </p>
         </div>
 

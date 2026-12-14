@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { ArrowLeft, Calendar, User, FileText, Clock, ShieldCheck } from 'lucide-react';
 
 export const metadata = {
-  title: 'Work Order Details | Customer Portal | MECELFAB',
+  title: 'Work Order Details | Customer Portal | ORGI',
 };
 
 export default async function CustomerWorkOrderDetailPage(props) {
@@ -199,7 +199,7 @@ export default async function CustomerWorkOrderDetailPage(props) {
               <p className="text-xs text-secondary mb-0.5">Assigned Specialist</p>
               <div className="flex items-center gap-2 text-sm text-white">
                 <User size={15} className="text-blue-400" />
-                <span>{workOrder.assignedTo ? `${workOrder.assignedTo.name} (${workOrder.assignedTo.role})` : 'MECELFAB Engineering Team'}</span>
+                <span>{workOrder.assignedTo ? `${workOrder.assignedTo.name} (${workOrder.assignedTo.role})` : 'ORGI Engineering Team'}</span>
               </div>
             </div>
           </div>

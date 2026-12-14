@@ -8,7 +8,7 @@ import { revalidatePath } from 'next/cache';
 import AMCVisitsManager from './AMCVisitsManager';
 
 export const metadata = {
-  title: 'AMC Detail | Admin | MECELFAB',
+  title: 'AMC Detail | Admin | ORGI',
 };
 
 async function updateAMCStatus(formData) {

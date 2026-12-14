@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { Package, Search, Plus, AlertTriangle, ArrowRight } from 'lucide-react';
 
 export const metadata = {
-  title: 'Inventory | Admin | MECELFAB',
+  title: 'Inventory | Admin | ORGI',
 };
 
 export default async function InventoryPage({ searchParams }) {

@@ -5,7 +5,7 @@ import bcrypt from 'bcryptjs';
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log('Initializing database with verified MECELFAB data...');
+  console.log('Initializing database with verified ORGI data...');
 
   // 1. Clear existing transactional/seed records to prevent conflicts during re-seed
   await prisma.payment.deleteMany();
@@ -28,15 +28,15 @@ async function main() {
   await prisma.customer.deleteMany();
   await prisma.service.deleteMany();
 
-  // 2. Administrative User (Official MECELFAB Admin Account)
+  // 2. Administrative User (Official ORGI Admin Account)
   const passwordHash = await bcrypt.hash('admin', 10);
   
   await prisma.user.upsert({
-    where: { email: 'mecelfab@gmail.com' },
+    where: { email: 'ORGI@gmail.com' },
     update: {},
     create: {
-      name: 'MECELFAB Administrator',
-      email: 'mecelfab@gmail.com',
+      name: 'ORGI Administrator',
+      email: 'ORGI@gmail.com',
       password: passwordHash,
       role: 'SUPER_ADMIN'
     }
@@ -48,7 +48,7 @@ async function main() {
       title: 'Industrial Erection',
       slug: 'industrial-erection',
       description: 'Erection of heavy industrial machinery, structural steel, and complete plant installations with alignment and commissioning.',
-      content: 'MECELFAB provides industrial erection services covering structural steel installation, heavy machinery positioning, alignment, grouting, and commissioning. Our erection teams handle projects from single equipment installations to complete plant setups across manufacturing, power, and process industries.',
+      content: 'ORGI provides industrial erection services covering structural steel installation, heavy machinery positioning, alignment, grouting, and commissioning. Our erection teams handle projects from single equipment installations to complete plant setups across manufacturing, power, and process industries.',
       scopeOfWork: JSON.stringify([
         'Structural steel erection and installation',
         'Heavy machinery positioning and alignment',
@@ -80,7 +80,7 @@ async function main() {
       ]),
       industriesServed: JSON.stringify(['Manufacturing', 'Power & Energy', 'Industrial Maintenance']),
       faq: JSON.stringify([
-        { question: 'What types of machinery can MECELFAB erect?', a: 'We handle industrial machinery ranging from 1 ton to 100+ tons including turbines, generators, presses, boilers, reactors, and complete production lines.' },
+        { question: 'What types of machinery can ORGI erect?', a: 'We handle industrial machinery ranging from 1 ton to 100+ tons including turbines, generators, presses, boilers, reactors, and complete production lines.' },
         { question: 'Do you provide alignment services?', a: 'Yes. Our teams use laser alignment instruments for precision positioning of rotating equipment, presses, and heavy machinery.' },
         { question: 'What is the typical timeline for erection projects?', a: 'Single equipment installation: 1-5 days. Complete plant erection: 4-16 weeks depending on scale and complexity.' }
       ]),
@@ -89,7 +89,7 @@ async function main() {
       title: 'Industrial Fabrication',
       slug: 'industrial-fabrication',
       description: 'Metal fabrication for industrial structures, equipment, and systems using certified welding and quality-controlled processes.',
-      content: 'MECELFAB provides industrial fabrication covering structural steel, pressure vessels, piping systems, tanks, and custom industrial components. Our fabrication facility handles mild steel, stainless steel, and alloy steel with certified welding procedures and quality inspection at every stage.',
+      content: 'ORGI provides industrial fabrication covering structural steel, pressure vessels, piping systems, tanks, and custom industrial components. Our fabrication facility handles mild steel, stainless steel, and alloy steel with certified welding procedures and quality inspection at every stage.',
       scopeOfWork: JSON.stringify([
         'Structural steel fabrication',
         'Pressure vessel and tank fabrication',
@@ -121,7 +121,7 @@ async function main() {
       ]),
       industriesServed: JSON.stringify(['Manufacturing', 'Power & Energy', 'Oil & Gas', 'Industrial Maintenance']),
       faq: JSON.stringify([
-        { question: 'What materials can MECELFAB fabricate?', a: 'We work with mild steel, stainless steel (304/316), aluminum, and alloy steels. Our facility handles plate thickness from 3mm to 50mm.' },
+        { question: 'What materials can ORGI fabricate?', a: 'We work with mild steel, stainless steel (304/316), aluminum, and alloy steels. Our facility handles plate thickness from 3mm to 50mm.' },
         { question: 'Do you provide certified welding?', a: 'Yes. All welding is performed by certified welders following approved WPS/PQR procedures. We provide weld maps and test certificates.' },
         { question: 'Can you handle large-volume fabrication?', a: 'Our fabrication yard is equipped for both prototype and large-batch production runs with consistent quality control.' }
       ]),
@@ -130,7 +130,7 @@ async function main() {
       title: 'Hydraulic and Pneumatic System Overhauling',
       slug: 'hydraulic-pneumatic-overhauling',
       description: 'Complete system diagnostics, overhaul, and restoration of hydraulic and pneumatic systems for industrial equipment.',
-      content: 'MECELFAB provides comprehensive hydraulic and pneumatic system overhauling including cylinder repair, pump rebuilds, valve servicing, hose replacement, and full system testing. We restore systems to OEM specifications with documented test reports.',
+      content: 'ORGI provides comprehensive hydraulic and pneumatic system overhauling including cylinder repair, pump rebuilds, valve servicing, hose replacement, and full system testing. We restore systems to OEM specifications with documented test reports.',
       scopeOfWork: JSON.stringify([
         'Hydraulic cylinder repair and resealing',
         'Hydraulic pump and motor rebuilds',
@@ -171,7 +171,7 @@ async function main() {
       title: 'Industrial Generator Spare Parts',
       slug: 'generator-spare-parts',
       description: 'Genuine and OEM-equivalent spare parts for industrial generators including engines, alternators, and control systems.',
-      content: 'MECELFAB supplies genuine and OEM-equivalent spare parts for industrial diesel and gas generators. We stock critical components for major generator brands and provide technical guidance for part selection and compatibility.',
+      content: 'ORGI supplies genuine and OEM-equivalent spare parts for industrial diesel and gas generators. We stock critical components for major generator brands and provide technical guidance for part selection and compatibility.',
       scopeOfWork: JSON.stringify([
         'Engine spare parts (pistons, rings, gaskets, filters)',
         'Alternator and AVR components',
@@ -204,7 +204,7 @@ async function main() {
       title: 'Annual Maintenance Contract (AMC)',
       slug: 'amc',
       description: 'Comprehensive annual maintenance services for industrial equipment, generators, compressors, and hydraulic systems.',
-      content: 'MECELFAB offers structured Annual Maintenance Contracts covering preventive maintenance, breakdown support, and scheduled servicing for industrial equipment. Our AMC programs are designed to maximize equipment uptime and extend service life.',
+      content: 'ORGI offers structured Annual Maintenance Contracts covering preventive maintenance, breakdown support, and scheduled servicing for industrial equipment. Our AMC programs are designed to maximize equipment uptime and extend service life.',
       scopeOfWork: JSON.stringify([
         'Scheduled preventive maintenance visits',
         'Breakdown and emergency repair support',
@@ -237,7 +237,7 @@ async function main() {
       title: 'Industrial Generator Rental',
       slug: 'generator-rental',
       description: 'Reliable industrial generators for rent with installation, fuel management, and maintenance support.',
-      content: 'MECELFAB provides industrial generator rental services covering temporary power requirements for construction sites, events, plant shutdowns, and emergency backup. Our fleet includes generators from 20 kVA to 500 kVA with full installation and support.',
+      content: 'ORGI provides industrial generator rental services covering temporary power requirements for construction sites, events, plant shutdowns, and emergency backup. Our fleet includes generators from 20 kVA to 500 kVA with full installation and support.',
       scopeOfWork: JSON.stringify([
         'Generator sizing and selection',
         'Delivery and installation',
@@ -277,7 +277,7 @@ async function main() {
       title: 'Air Compressor Rental',
       slug: 'air-compressor-rental',
       description: 'High-capacity industrial air compressors for rent with installation and maintenance support.',
-      content: 'MECELFAB provides industrial air compressor rental services for construction, manufacturing, and process applications. Our fleet includes rotary screw and reciprocating compressors with associated air treatment equipment.',
+      content: 'ORGI provides industrial air compressor rental services for construction, manufacturing, and process applications. Our fleet includes rotary screw and reciprocating compressors with associated air treatment equipment.',
       scopeOfWork: JSON.stringify([
         'Compressor sizing and selection',
         'Delivery and installation',
@@ -317,7 +317,7 @@ async function main() {
       title: 'Turbocharger Services',
       slug: 'turbocharger-services',
       description: 'Repair, maintenance, and overhaul of industrial turbochargers for diesel engines and gas turbines.',
-      content: 'MECELFAB provides specialized turbocharger services including rebuild, repair, and maintenance for industrial diesel engines and gas turbines. Our turbocharger technicians handle cartridge replacement, shaft balancing, and complete unit overhauls.',
+      content: 'ORGI provides specialized turbocharger services including rebuild, repair, and maintenance for industrial diesel engines and gas turbines. Our turbocharger technicians handle cartridge replacement, shaft balancing, and complete unit overhauls.',
       scopeOfWork: JSON.stringify([
         'Turbocharger inspection and diagnostics',
         'Cartridge replacement and rebuild',
@@ -367,9 +367,9 @@ async function main() {
   // 4. Official Company Settings (Single Source of Truth)
   // Unverified/unsupplied fields remain empty strings for clean neutral states
   const defaultContact = {
-    companyName: 'MECELFAB INDUSTRIAL SOLUTIONS PRIVATE LIMITED',
-    email: 'mecelfab@gmail.com',
-    billingEmail: 'mecelfab@gmail.com',
+    companyName: 'ORGI Instruments & Sensors',
+    email: 'ORGI@gmail.com',
+    billingEmail: 'ORGI@gmail.com',
     phone: '',
     address: '',
     workingHours: 'Mon - Sat: 9:00 AM - 6:00 PM IST',
@@ -379,7 +379,7 @@ async function main() {
     bankName: '',
     bankAccount: '',
     bankIfsc: '',
-    bankBeneficiary: 'MECELFAB INDUSTRIAL SOLUTIONS PRIVATE LIMITED',
+    bankBeneficiary: 'ORGI Instruments & Sensors',
     jurisdiction: 'Competent Courts in India',
     linkedin: '',
     twitter: ''
@@ -398,22 +398,22 @@ async function main() {
   await prisma.setting.upsert({
     where: { key: 'companyName' },
     update: {},
-    create: { key: 'companyName', value: 'MECELFAB INDUSTRIAL SOLUTIONS PRIVATE LIMITED', type: 'STRING' }
+    create: { key: 'companyName', value: 'ORGI Instruments & Sensors', type: 'STRING' }
   });
 
   await prisma.setting.upsert({
     where: { key: 'contactEmail' },
     update: {},
-    create: { key: 'contactEmail', value: 'mecelfab@gmail.com', type: 'STRING' }
+    create: { key: 'contactEmail', value: 'ORGI@gmail.com', type: 'STRING' }
   });
 
   await prisma.setting.upsert({
     where: { key: 'billingEmail' },
     update: {},
-    create: { key: 'billingEmail', value: 'mecelfab@gmail.com', type: 'STRING' }
+    create: { key: 'billingEmail', value: 'ORGI@gmail.com', type: 'STRING' }
   });
 
-  console.log('Database initialized successfully with verified MECELFAB infrastructure.');
+  console.log('Database initialized successfully with verified ORGI infrastructure.');
 }
 
 main()

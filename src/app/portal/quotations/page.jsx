@@ -4,7 +4,7 @@ import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 import Link from 'next/link';
 import { FileText, Download } from 'lucide-react';
 
-export const metadata = { title: 'Quotations | MECELFAB Portal' };
+export const metadata = { title: 'Quotations | ORGI Portal' };
 
 const STATUS = {
   DRAFT:     { dot: 'bg-zinc-600',    label: 'Draft' },

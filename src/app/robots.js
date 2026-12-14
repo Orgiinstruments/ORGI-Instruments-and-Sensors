@@ -1,4 +1,5 @@
 export default function robots() {
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
   return {
     rules: [
       {
@@ -7,6 +8,6 @@ export default function robots() {
         disallow: ['/admin/', '/portal/', '/auth/', '/api/'],
       },
     ],
-    sitemap: 'https://mecelfabpvtltd.com/sitemap.xml',
+    sitemap: `${baseUrl}/sitemap.xml`,
   };
 }

@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { Wrench, Search, Plus, Calendar, ArrowRight } from 'lucide-react';
 
 export const metadata = {
-  title: 'Work Orders | Admin | MECELFAB',
+  title: 'Work Orders | Admin | ORGI',
 };
 
 export default async function WorkOrdersPage({ searchParams }) {

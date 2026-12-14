@@ -6,7 +6,7 @@ export const ThemeContext = createContext();
 export const ThemeProvider = ({ children }) => {
   const [theme, setTheme] = useState(() => {
     if (typeof window !== 'undefined') {
-      return localStorage.getItem('MECELFAB_theme') || 'dark';
+      return localStorage.getItem('ORGI_theme') || 'dark';
     }
     return 'dark';
   });
@@ -18,7 +18,7 @@ export const ThemeProvider = ({ children }) => {
   const toggleTheme = () => {
     const newTheme = theme === 'dark' ? 'light' : 'dark';
     setTheme(newTheme);
-    localStorage.setItem('MECELFAB_theme', newTheme);
+    localStorage.setItem('ORGI_theme', newTheme);
     document.documentElement.setAttribute('data-theme', newTheme);
   };
 

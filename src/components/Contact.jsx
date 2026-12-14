@@ -228,7 +228,7 @@ const Contact = ({
           <div className="contact-left flex flex-col gap-12">
             <div>
               <h3 className="text-2xl font-light text-white mb-8">
-                {content?.legalName || content?.companyName || 'MECELFAB INDUSTRIAL SOLUTIONS PRIVATE LIMITED'}
+                {content?.legalName || content?.companyName || 'ORGI Instruments & Sensors'}
               </h3>
               <div className="flex flex-col gap-4">
                 {/* Registered Office & Location QR Hub */}
@@ -243,10 +243,10 @@ const Contact = ({
                           REGISTERED OFFICE / YARDS
                         </h4>
                         <p className="text-white/90 text-sm font-light leading-relaxed whitespace-pre-wrap">
-                          {content?.address || 'No. 35 & 36, Jayam Nagar, Shanmugapuram, Surapattu, Chennai – 600 099'}
+                          {content?.address || 'No. 8A, Natarajan Street, Padmavathi Srinivasan Nagar, Ambattur, Chennai, Tamil Nadu, India – 600053'}
                         </p>
                         <a
-                          href={`https://maps.google.com/?q=${encodeURIComponent(content?.address || 'No. 35 & 36, Jayam Nagar, Shanmugapuram, Surapattu, Chennai – 600 099')}`}
+                          href={`https://maps.google.com/?q=${encodeURIComponent(content?.address || 'No. 8A, Natarajan Street, Padmavathi Srinivasan Nagar, Ambattur, Chennai, Tamil Nadu, India – 600053')}`}
                           target="_blank"
                           rel="noreferrer"
                           className="inline-flex items-center gap-1.5 text-xs text-accent hover:underline font-medium pt-1"
@@ -260,14 +260,14 @@ const Contact = ({
                     {/* Integrated QR Scan Token */}
                     <div className="flex items-center sm:flex-col gap-3.5 pt-4 sm:pt-0 border-t sm:border-t-0 sm:border-l border-white/10 sm:pl-6 shrink-0 justify-center">
                       <a
-                        href={`https://maps.google.com/?q=${encodeURIComponent(content?.address || 'No. 35 & 36, Jayam Nagar, Shanmugapuram, Surapattu, Chennai – 600 099')}`}
+                        href={`https://maps.google.com/?q=${encodeURIComponent(content?.address || 'No. 8A, Natarajan Street, Padmavathi Srinivasan Nagar, Ambattur, Chennai, Tamil Nadu, India – 600053')}`}
                         target="_blank"
                         rel="noreferrer"
                         title="Scan with phone or click to navigate on Google Maps"
                         className="group relative p-2.5 bg-white rounded-xl shadow-lg hover:scale-105 transition-all duration-300 block shrink-0 ring-1 ring-white/20"
                       >
                         <Image
-                          src="/images/location-qr.png"
+                          src="/images/orgi-logo.jpg"
                           alt="Scan location QR code for Google Maps"
                           width={160}
                           height={160}
@@ -299,9 +299,15 @@ const Contact = ({
                         PHONE NUMBER
                       </h4>
                       <div className="flex flex-col gap-1 text-sm font-light">
-                        <a href={`tel:${(content?.phone || '+91 9994751504').replace(/[^0-9+]/g, '')}`} className="text-white/90 hover:text-white transition-colors">
-                          {content?.phone || '+91 9994751504'}
+                        <a href={`tel:${(content?.phone || '+91 9444386671').replace(/[^0-9+]/g, '')}`} className="text-white/90 hover:text-white transition-colors">
+                          {content?.phone || '+91 9444386671'}
                         </a>
+                        <>
+                          <span className="text-white/30">/</span>
+                          <a href={`tel:${(content?.secondaryPhone || '+91 9364460299').replace(/[^0-9+]/g, '')}`} className="text-white/90 hover:text-white transition-colors">
+                            {content?.secondaryPhone || '+91 9364460299'}
+                          </a>
+                        </>
                       </div>
                     </div>
                   </div>
@@ -316,10 +322,10 @@ const Contact = ({
                         EMAIL
                       </h4>
                       <a
-                        href={`mailto:${content?.email || 'mecelfab@gmail.com'}`}
+                        href={`mailto:${content?.email || 'ORGI@gmail.com'}`}
                         className="text-white/90 text-sm font-light hover:text-white transition-colors break-all"
                       >
-                        {content?.email || 'mecelfab@gmail.com'}
+                        {content?.email || 'ORGI@gmail.com'}
                       </a>
                     </div>
                   </div>
@@ -337,7 +343,7 @@ const Contact = ({
                           WHATSAPP
                         </h4>
                         <a
-                          href={`https://wa.me/${(content?.phone || '').replace(/[^0-9]/g, '')}?text=${encodeURIComponent('Hello MECELFAB, I have an industrial service requirement.')}`}
+                          href={`https://wa.me/${(content?.whatsapp || content?.phone || '919444386671').replace(/[^0-9]/g, '')}?text=${encodeURIComponent('Hello ORGI Instruments & Sensors, I have an instrumentation or calibration enquiry.')}`}
                           target="_blank"
                           rel="noreferrer"
                           className="text-white/90 text-sm font-light hover:text-white transition-colors"
@@ -374,7 +380,7 @@ const Contact = ({
                   Office Location Map
                 </span>
                 <a
-                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(content?.address || 'No. 35 & 36, Jayam Nagar, Shanmugapuram, Surapattu, Chennai – 600 099')}`}
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(content?.address || 'No. 8A, Natarajan Street, Padmavathi Srinivasan Nagar, Ambattur, Chennai, Tamil Nadu, India – 600053')}`}
                   target="_blank"
                   rel="noreferrer"
                   className="text-[11px] font-heading tracking-wider uppercase text-accent hover:underline flex items-center gap-1 transition-colors"
@@ -385,7 +391,7 @@ const Contact = ({
 
               <div className="w-full h-72 sm:h-80 rounded-xl border border-white/10 overflow-hidden relative shadow-lg bg-black/40">
                 <iframe
-                  title="MECELFAB Industrial Location Map"
+                  title="ORGI Instruments & Sensors Location Map"
                   width="100%"
                   height="100%"
                   frameBorder="0"
@@ -393,7 +399,7 @@ const Contact = ({
                   marginHeight="0"
                   marginWidth="0"
                   loading="lazy"
-                  src={`https://maps.google.com/maps?width=100%25&height=320&hl=en&q=${encodeURIComponent(content?.address || 'No. 35 & 36, Jayam Nagar, Shanmugapuram, Surapattu, Chennai – 600 099')}&t=m&z=15&ie=UTF8&iwloc=B&output=embed`}
+                  src={`https://maps.google.com/maps?width=100%25&height=320&hl=en&q=${encodeURIComponent(content?.address || 'No. 8A, Natarajan Street, Padmavathi Srinivasan Nagar, Ambattur, Chennai, Tamil Nadu, India – 600053')}&t=m&z=15&ie=UTF8&iwloc=B&output=embed`}
                   className="w-full h-full filter contrast-[1.08] opacity-90"
                 />
               </div>

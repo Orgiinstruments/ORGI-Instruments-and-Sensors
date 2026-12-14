@@ -4,7 +4,7 @@ import { Suspense } from 'react';
 import RequestForm from '@/components/portal/RequestForm';
 import { Loader2 } from 'lucide-react';
 
-export const metadata = { title: 'New Request | MECELFAB Portal' };
+export const metadata = { title: 'New Request | ORGI Portal' };
 
 export default async function NewRequestPage() {
   const session = await getServerSession(authOptions);
