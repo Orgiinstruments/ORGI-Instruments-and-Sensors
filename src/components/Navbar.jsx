@@ -13,12 +13,9 @@ const DROPDOWN_MENUS = {
   services: {
     baseHref: '/services',
     items: [
-      { name: 'Electrical Measurement Calibration', href: '/services/electrical-measurement-calibration' },
-      { name: 'Temperature Calibration', href: '/services/temperature-calibration' },
-      { name: 'Pressure Instrument Calibration', href: '/services/pressure-instrument-calibration' },
-      { name: 'Instrument Testing & Inspection', href: '/services/instrument-testing-inspection' },
-      { name: 'Technical Support & Field Service', href: '/services/technical-support' },
-      { name: 'Annual Calibration Contracts (AMC)', href: '/services/amc' },
+      { name: 'Electro Technical Calibration', href: '/services/electro-technical-calibration' },
+      { name: 'Mechanical Calibration', href: '/services/mechanical-calibration' },
+      { name: 'Thermal Calibration', href: '/services/thermal-calibration' },
     ],
   },
   industries: {
@@ -33,12 +30,17 @@ const DROPDOWN_MENUS = {
   equipment: {
     baseHref: '/equipment',
     items: [
-      { name: 'Temperature Controllers', href: '/equipment/temperature-controllers' },
-      { name: 'Pressure Transmitters', href: '/equipment/pressure-transmitters' },
-      { name: 'Temperature Sensors', href: '/equipment/temperature-sensors' },
-      { name: 'Pressure Gauges', href: '/equipment/pressure-gauges' },
-      { name: 'Electrical Measurement Instruments', href: '/equipment/electrical-measurement-instruments' },
-      { name: 'View All Products & Instruments', href: '/equipment' },
+      { name: 'Thermocouples', href: '/equipment/thermocouples' },
+      { name: 'Cartridge Heaters', href: '/equipment/cartridge-heaters' },
+      { name: 'Alkaline Heaters', href: '/equipment/alkaline-heaters' },
+      { name: 'Strip Heaters', href: '/equipment/strip-heaters' },
+      { name: 'Water/Oil Immersion Heaters', href: '/equipment/water-oil-immersion-heaters' },
+      { name: 'Air Heaters', href: '/equipment/air-heaters' },
+      { name: 'Porcelain Heaters', href: '/equipment/porcelain-heaters' },
+      { name: 'Finned Strip Heaters', href: '/equipment/finned-strip-heaters' },
+      { name: 'Band Heaters', href: '/equipment/band-heaters' },
+      { name: 'Nozzle Band Heaters', href: '/equipment/nozzle-band-heaters' },
+      { name: 'View All Products (10)', href: '/equipment' },
     ],
   },
 };
@@ -477,23 +479,23 @@ const Navbar = () => {
               </button>
             </div>
             <h3 className="font-heading text-lg font-medium text-white mb-5">
-              Select Portal
+              Account Access
             </h3>
             <div className="flex flex-col gap-3">
               <Link
-                href="/admin/login"
+                href="/auth/login"
                 onClick={() => setShowPortalModal(false)}
                 className="flex items-center justify-between px-4 py-3 rounded-xl bg-white text-black font-heading text-xs font-semibold uppercase tracking-wider hover:bg-cyan-400 transition-colors"
               >
-                <span>Admin Login</span>
+                <span>Sign In</span>
                 <ArrowRight size={15} />
               </Link>
               <Link
-                href="/staff/login"
+                href="/auth/register"
                 onClick={() => setShowPortalModal(false)}
                 className="flex items-center justify-between px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-white font-heading text-xs font-semibold uppercase tracking-wider hover:bg-white/20 transition-colors"
               >
-                <span>Staff Login</span>
+                <span>Create Account</span>
                 <ArrowRight size={15} />
               </Link>
             </div>

@@ -7,32 +7,24 @@ import { useGSAP } from '@gsap/react';
 import { gsap } from '@/lib/gsap';
 
 const SERVICE_FIELDS = {
-  'Electrical Measurement Calibration': [
-    { key: 'instrumentType', label: 'Instrument Type', type: 'text', placeholder: 'e.g. Digital Multimeter, Clamp Meter, Insulation Tester' },
+  'Electro Technical Calibration': [
+    { key: 'instrumentType', label: 'Instrument / Parameter', type: 'text', placeholder: 'e.g. Multimeter, Clamp Meter, Indicator / Controller / Recorder' },
     { key: 'quantity', label: 'Quantity', type: 'text', placeholder: 'e.g. 5 units' },
-    { key: 'serviceLocation', label: 'Service Location', type: 'select', options: ['ORGI Ambattur Lab', 'Customer Site'] },
+    { key: 'serviceLocation', label: 'Calibration Location', type: 'select', options: ['AT LAB (Ambattur, Chennai)', 'AT SITE'] },
   ],
-  'Temperature Calibration': [
-    { key: 'sensorType', label: 'Sensor / Controller Type', type: 'text', placeholder: 'e.g. RTD Pt100, Thermocouple Type K, PID Controller' },
-    { key: 'tempRange', label: 'Temperature Range', type: 'text', placeholder: 'e.g. 0°C to 400°C' },
-    { key: 'quantity', label: 'Quantity', type: 'text', placeholder: 'e.g. 10 sensors' },
+  'Mechanical Calibration': [
+    { key: 'pressureMedia', label: 'Pressure Discipline', type: 'select', options: ['Hydraulic Pressure (0 to 700 BAR)', 'Pneumatic Pressure (-0.85 to 10 BAR)'] },
+    { key: 'instrumentType', label: 'Instrument Type', type: 'text', placeholder: 'e.g. Dial Pressure Gauge, Digital Pressure Gauge, Pressure Transmitter' },
+    { key: 'serviceLocation', label: 'Calibration Location', type: 'select', options: ['AT LAB (Ambattur, Chennai)', 'AT SITE'] },
   ],
-  'Pressure Instrument Calibration': [
-    { key: 'gaugeType', label: 'Instrument Type', type: 'text', placeholder: 'e.g. Analog Gauge, Digital Gauge, Pressure Transmitter' },
-    { key: 'pressureRange', label: 'Pressure Range', type: 'text', placeholder: 'e.g. 0 to 10 bar / 0 to 100 kg/cm²' },
-    { key: 'quantity', label: 'Quantity', type: 'text', placeholder: 'e.g. 8 gauges' },
+  'Thermal Calibration': [
+    { key: 'sensorType', label: 'Sensor / Equipment', type: 'text', placeholder: 'e.g. RTD, Thermocouple, Thermistor, Bath, Oven, Climatic Chamber' },
+    { key: 'tempRange', label: 'Temperature Range', type: 'text', placeholder: 'e.g. -15°C to 1200°C or 0°C to 1000°C' },
+    { key: 'serviceLocation', label: 'Calibration Location', type: 'select', options: ['AT LAB (Ambattur, Chennai)', 'AT SITE'] },
   ],
-  'Instrument Testing & Inspection': [
-    { key: 'signalType', label: 'Signal / Output Type', type: 'select', options: ['4–20 mA', '0–10 V', 'Relay / Switch', 'Other'] },
-    { key: 'instrumentModel', label: 'Make / Model', type: 'text', placeholder: 'e.g. Model & serial if available' },
-  ],
-  'Technical Support & Field Service': [
-    { key: 'application', label: 'Application / Process', type: 'text', placeholder: 'e.g. Furnace temperature control, hydraulic pressure loop' },
-    { key: 'urgency', label: 'Urgency', type: 'select', options: ['Standard', 'Urgent', 'Scheduled Visit'] },
-  ],
-  'Annual Calibration Contracts (AMC)': [
-    { key: 'instrumentCount', label: 'Approximate Instrument Count', type: 'text', placeholder: 'e.g. 50 instruments across temperature & pressure' },
-    { key: 'frequency', label: 'Preferred Calibration Cycle', type: 'select', options: ['Half-Yearly', 'Annual', 'Quarterly'] },
+  'Thermocouples & Industrial Heating Products': [
+    { key: 'productCategory', label: 'Product Category', type: 'select', options: ['Thermocouples', 'Cartridge Heaters', 'Alkaline Heaters', 'Strip Heaters', 'Water/Oil Immersion Heaters', 'Air Heaters', 'Porcelain Heaters', 'Finned Strip Heaters', 'Band Heaters', 'Nozzle Band Heaters'] },
+    { key: 'specifications', label: 'Application / Requirement', type: 'text', placeholder: 'e.g. Thermocouple Type K or Heater voltage/wattage requirement' },
   ],
 };
 
@@ -51,7 +43,7 @@ const Contact = ({
     email: '',
     phone: '',
     projectLocation: '',
-    serviceRequired: initialService || (services.length > 0 ? services[0].title : 'Electrical Measurement Calibration'),
+    serviceRequired: initialService || (services.length > 0 ? services[0].title : 'Electro Technical Calibration'),
     projectDescription: initialDescription || '',
     expectedTimeline: '',
     preferredContactMethod: 'Email',
@@ -284,14 +276,11 @@ const Contact = ({
                     </div>
                     <div>
                       <h4 className="text-xs font-heading font-medium text-secondary uppercase tracking-widest mb-1.5">
-                        PHONE &amp; LAB CELL
+                        PHONE NUMBER
                       </h4>
                       <div className="flex flex-col gap-1 text-sm font-light">
-                        <a href={`tel:${(content?.phone || '+91 9444386671').replace(/[^0-9+]/g, '')}`} className="text-white/90 hover:text-white transition-colors">
-                          Phone: {content?.phone || '+91 9444386671'}
-                        </a>
-                        <a href={`tel:${(content?.labCell || '+91 9952063382').replace(/[^0-9+]/g, '')}`} className="text-white/90 hover:text-white transition-colors">
-                          Lab Cell: {content?.labCell || '+91 9952063382'}
+                        <a href={`tel:${(content?.phone || '+91 902569124').replace(/[^0-9+]/g, '')}`} className="text-white/90 hover:text-white transition-colors">
+                          {content?.phone || '+91 902569124'}
                         </a>
                       </div>
                     </div>
@@ -328,7 +317,7 @@ const Contact = ({
                           WHATSAPP
                         </h4>
                         <a
-                          href={`https://wa.me/${(content?.whatsapp || content?.phone || '919444386671').replace(/[^0-9]/g, '')}?text=${encodeURIComponent('Hello ORGI Instruments & Sensors, I have an instrumentation or calibration enquiry.')}`}
+                          href={`https://wa.me/${(content?.whatsapp || content?.phone || '91902569124').replace(/[^0-9]/g, '')}?text=${encodeURIComponent('Hello ORGI Instruments & Sensors, I have an instrumentation or calibration enquiry.')}`}
                           target="_blank"
                           rel="noreferrer"
                           className="text-white/90 text-sm font-light hover:text-white transition-colors"
@@ -362,31 +351,32 @@ const Contact = ({
               <div className="flex items-center justify-between">
                 <span className="text-xs font-heading font-semibold text-secondary uppercase tracking-widest flex items-center gap-2">
                   <MapPin size={14} className="text-accent" />
-                  Office Location Map
+                  Scan Location QR
                 </span>
-                <a
-                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(content?.address || 'No. 8A, Natarajan Street, Padmavathi Srinivasan Nagar, Ambattur, Chennai, Tamil Nadu, India – 600053')}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-[11px] font-heading tracking-wider uppercase text-accent hover:underline flex items-center gap-1 transition-colors"
-                >
-                  Open in Maps ↗
-                </a>
               </div>
 
-              <div className="w-full h-72 sm:h-80 rounded-xl border border-white/10 overflow-hidden relative shadow-lg bg-black/40">
-                <iframe
-                  title="ORGI Instruments & Sensors Location Map"
-                  width="100%"
-                  height="100%"
-                  frameBorder="0"
-                  scrolling="no"
-                  marginHeight="0"
-                  marginWidth="0"
-                  loading="lazy"
-                  src={`https://maps.google.com/maps?width=100%25&height=320&hl=en&q=${encodeURIComponent(content?.address || 'No. 8A, Natarajan Street, Padmavathi Srinivasan Nagar, Ambattur, Chennai, Tamil Nadu, India – 600053')}&t=m&z=15&ie=UTF8&iwloc=B&output=embed`}
-                  className="w-full h-full filter contrast-[1.08] opacity-90"
-                />
+              <div className="w-full p-6 rounded-xl border border-white/10 bg-white/[0.02] flex flex-col sm:flex-row items-center gap-6 shadow-lg">
+                <div className="bg-white p-3 rounded-xl shrink-0">
+                  <Image
+                    src="/images/location-qr.png"
+                    alt="QR Scanner for ORGI Instruments & Sensors Ambattur Location"
+                    width={160}
+                    height={160}
+                    className="w-40 h-40 object-contain"
+                    unoptimized
+                  />
+                </div>
+                <div className="text-center sm:text-left">
+                  <h4 className="text-white font-heading text-base font-light mb-2">
+                    ORGI INSTRUMENTS &amp; SENSORS
+                  </h4>
+                  <p className="text-secondary text-sm font-light leading-relaxed mb-3">
+                    {content?.address || 'No. 8A, Natarajan Street, Padmavathi Srinivasan Nagar, Ambattur, Chennai – 600053'}
+                  </p>
+                  <p className="text-xs text-cyan-300/90 font-heading uppercase tracking-wider">
+                    Scan with your phone camera for directions
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -588,12 +578,10 @@ const Contact = ({
                       ))
                     ) : (
                       <>
-                        <option value="Electrical Measurement Calibration" style={{ backgroundColor: '#1e293b', color: '#fff' }}>Electrical Measurement Calibration</option>
-                        <option value="Temperature Calibration" style={{ backgroundColor: '#1e293b', color: '#fff' }}>Temperature Calibration</option>
-                        <option value="Pressure Instrument Calibration" style={{ backgroundColor: '#1e293b', color: '#fff' }}>Pressure Instrument Calibration</option>
-                        <option value="Instrument Testing & Inspection" style={{ backgroundColor: '#1e293b', color: '#fff' }}>Instrument Testing &amp; Inspection</option>
-                        <option value="Technical Support & Field Service" style={{ backgroundColor: '#1e293b', color: '#fff' }}>Technical Support &amp; Field Service</option>
-                        <option value="Annual Calibration Contracts (AMC)" style={{ backgroundColor: '#1e293b', color: '#fff' }}>Annual Calibration Contracts (AMC)</option>
+                        <option value="Electro Technical Calibration" style={{ backgroundColor: '#1e293b', color: '#fff' }}>Electro Technical Calibration</option>
+                        <option value="Mechanical Calibration" style={{ backgroundColor: '#1e293b', color: '#fff' }}>Mechanical Calibration</option>
+                        <option value="Thermal Calibration" style={{ backgroundColor: '#1e293b', color: '#fff' }}>Thermal Calibration</option>
+                        <option value="Thermocouples & Industrial Heating Products" style={{ backgroundColor: '#1e293b', color: '#fff' }}>Thermocouples &amp; Industrial Heating Products</option>
                       </>
                     )}
                     <option value="Other" style={{ backgroundColor: '#1e293b', color: '#fff' }}>Other Solutions</option>

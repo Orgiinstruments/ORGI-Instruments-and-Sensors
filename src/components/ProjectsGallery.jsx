@@ -8,14 +8,11 @@ import { useGSAP } from '@gsap/react';
 import { DEFAULT_PROJECTS, TECHNICAL_CAPABILITIES } from '@/data/projectsData';
 
 const IMAGE_FALLBACKS = {
-  'Erection':               '/images/project-erection.png',
-  'Fabrication':            '/images/project-fabrication.png',
-  'Hydraulic & Pneumatic':  '/images/project-maintenance.png',
-  'Generator Services':     '/images/project-electrical.png',
-  'AMC':                    '/images/project-maintenance.png',
-  'Rental':                 '/images/project-commercial.png',
-  'Turbocharger':           '/images/project-maintenance.png',
-  'default':                '/images/project-fabrication.png',
+  'Electro Technical':      '/images/catalogue/electro-lab.jpg',
+  'Mechanical':             '/images/catalogue/mechanical-lab.jpg',
+  'Thermal':                '/images/catalogue/thermal-lab.jpg',
+  'Heating & Sensors':      '/images/catalogue/thermocouples-1.jpg',
+  'default':                '/images/catalogue/electro-lab.jpg',
 };
 
 const ProjectsGallery = ({ projects = [] }) => {
@@ -29,7 +26,7 @@ const ProjectsGallery = ({ projects = [] }) => {
   // Derive real categories from project data
   const rawCategories = ['All', ...Array.from(new Set(effectiveProjects.map(p => p.category).filter(Boolean)))];
   const categories = rawCategories.length > 1 ? rawCategories
-    : ['All', 'Hydraulic & Pneumatic', 'Generator Services', 'Fabrication', 'Erection'];
+    : ['All', 'Electro Technical', 'Mechanical', 'Thermal', 'Heating & Sensors'];
 
   const filteredProjects = activeFilter === 'All'
     ? effectiveProjects

@@ -44,12 +44,12 @@ export async function generateMetadata({ params }) {
 }
 
 const SERVICE_TITLES = {
-  'electrical-measurement-calibration': 'Electrical Measurement Calibration',
-  'temperature-calibration': 'Temperature Calibration',
-  'pressure-instrument-calibration': 'Pressure Instrument Calibration',
-  'instrument-testing-inspection': 'Instrument Testing & Inspection',
-  'technical-support': 'Technical Support & Field Service',
-  'amc': 'Annual Calibration Contracts (AMC)',
+  'electro-technical-calibration': 'Electro Technical Calibration',
+  'mechanical-calibration': 'Mechanical Calibration',
+  'thermal-calibration': 'Thermal Calibration',
+  'electrical-measurement-calibration': 'Electro Technical Calibration',
+  'pressure-instrument-calibration': 'Mechanical Calibration',
+  'temperature-calibration': 'Thermal Calibration',
 };
 
 const INDUSTRY_TITLES = {

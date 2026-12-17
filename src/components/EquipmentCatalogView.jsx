@@ -19,10 +19,7 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import { EQUIPMENT_CATEGORIES, EQUIPMENT_ITEMS } from '@/lib/equipmentData';
 
 const CATEGORY_ICONS = {
-  'temperature-control': Sliders,
-  'temperature-sensors': Thermometer,
-  'pressure-instruments': Gauge,
-  'electrical-measurement': Zap,
+  'thermocouples': Thermometer,
   'industrial-heating': Flame,
 };
 
@@ -55,14 +52,14 @@ export default function EquipmentCatalogView() {
           
           <div className="max-w-3xl">
             <span className="inline-block text-secondary text-sm font-heading tracking-widest uppercase mb-4">
-              Equipment Catalog
+              Product Catalogue
             </span>
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-light text-white tracking-tight leading-tight mb-6">
-              Industrial Equipment<br />
-              <span className="text-white/40 italic font-serif">& Technical Systems</span>
+              Thermocouples &amp;<br />
+              <span className="text-white/40 italic font-serif">Industrial Heating Products</span>
             </h1>
             <p className="text-base sm:text-lg text-secondary font-light leading-relaxed max-w-2xl">
-              Explore ORGI Instruments &amp; Sensors products — temperature controllers, thermocouples &amp; RTDs, pressure gauges &amp; transmitters, electrical measurement instruments, and industrial heating products.
+              Explore all ten product categories from the ORGI INSTRUMENTS &amp; SENSORS catalogue — Thermocouples (Types J, K, R, N, S) and nine Industrial Heating Products built to customer requirements.
             </p>
           </div>
 
@@ -77,7 +74,7 @@ export default function EquipmentCatalogView() {
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search thermocouples, cartridge, band, strip, pressure..."
+                placeholder="Search thermocouples, cartridge, alkaline, strip, air, band..."
                 className="w-full bg-white/[0.03] border border-white/10 rounded-xl pl-11 pr-10 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white/40 focus:ring-1 focus:ring-white/40 transition-all"
               />
               {searchQuery && (

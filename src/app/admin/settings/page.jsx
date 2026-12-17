@@ -5,6 +5,8 @@ import { redirect } from 'next/navigation';
 import { Save, Building, CreditCard, ShieldAlert, Share2 } from 'lucide-react';
 import { revalidatePath } from 'next/cache';
 import { getCompanyProfile } from '@/lib/companyConfig';
+import { getCloudStorageStatus } from '@/lib/cloudStorage';
+import BackupAndStoragePanel from '@/components/admin/BackupAndStoragePanel';
 
 export const metadata = {
   title: 'Global Company Settings | Admin',
@@ -349,6 +351,8 @@ export default async function AdminSettingsPage() {
           </button>
         </div>
       </form>
+
+      <BackupAndStoragePanel storageStatus={getCloudStorageStatus()} />
     </div>
   );
 }

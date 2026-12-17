@@ -11,12 +11,10 @@ const ServiceFinder = ({ services = [] }) => {
   const servicesOptions = services.length > 0 
     ? services.map(s => ({ label: `I need ${s.title.toLowerCase()}.`, value: s.slug }))
     : [
-        { label: 'I need electrical measurement calibration.', value: 'electrical-measurement-calibration' },
-        { label: 'I need temperature calibration.', value: 'temperature-calibration' },
-        { label: 'I need pressure instrument calibration.', value: 'pressure-instrument-calibration' },
-        { label: 'I need instrument testing & inspection.', value: 'instrument-testing-inspection' },
-        { label: 'I need technical support.', value: 'technical-support' },
-        { label: 'I need an annual calibration contract (AMC).', value: 'amc' },
+        { label: 'I need electro technical calibration (Lab / Site).', value: 'electro-technical-calibration' },
+        { label: 'I need mechanical calibration (Hydraulic / Pneumatic).', value: 'mechanical-calibration' },
+        { label: 'I need thermal calibration (-15°C to 1200°C).', value: 'thermal-calibration' },
+        { label: 'I need thermocouples or industrial heating products.', value: 'thermocouples-heating' },
       ];
 
   useGSAP(() => {

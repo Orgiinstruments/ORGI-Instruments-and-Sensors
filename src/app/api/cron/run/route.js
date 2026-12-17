@@ -17,6 +17,9 @@ async function handleCron(req) {
     }
   }
 
+  // Lightweight Supabase keep-alive query to prevent free-tier inactivity pausing
+  await db.$queryRaw`SELECT 1`;
+
   const now = new Date();
   const lockUntil = new Date(now.getTime() + 5 * 60000);
   const jobKeys = [

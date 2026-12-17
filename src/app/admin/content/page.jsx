@@ -59,6 +59,7 @@ async function saveContentAction(formData) {
     });
   }
 
+  revalidatePath('/', 'layout');
   revalidatePath('/');
   revalidatePath('/about');
   revalidatePath('/contact');
@@ -74,19 +75,31 @@ export default async function AdminContentPage() {
     redirect('/admin/dashboard');
   }
 
-  const settings = await db.setting.findMany({
-    where: {
-      key: {
-        in: ['CONTENT_HOMEPAGE', 'CONTENT_ABOUT', 'CONTENT_CONTACT']
+  let settings;
+  try {
+    settings = await db.setting.findMany({
+      where: {
+        key: {
+          in: ['CONTENT_HOMEPAGE', 'CONTENT_ABOUT', 'CONTENT_CONTACT']
+        }
       }
-    }
-  });
+    });
+  } catch {
+    settings = [];
+  }
 
   return (
     <div className="pb-12 max-w-5xl mx-auto">
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-admin-heading">Content Management</h1>
-        <p className="text-admin-muted text-sm mt-1">Manage static page content like the Homepage hero, About Us text, and global Contact information.</p>
+        <p className="text-admin-muted text-sm mt-1">Manage Homepage, About Us, and global Contact/Footer information, or jump directly to Services, Products, Industries, and Certifications.</p>
+        <div className="flex flex-wrap gap-2 mt-4">
+          <a href="/admin/services" className="px-3 py-1.5 rounded-md bg-admin-elevated border border-admin-border text-xs font-medium text-admin-text hover:border-admin-accent">Manage Services</a>
+          <a href="/admin/equipment" className="px-3 py-1.5 rounded-md bg-admin-elevated border border-admin-border text-xs font-medium text-admin-text hover:border-admin-accent">Manage Products</a>
+          <a href="/admin/industries" className="px-3 py-1.5 rounded-md bg-admin-elevated border border-admin-border text-xs font-medium text-admin-text hover:border-admin-accent">Manage Industries</a>
+          <a href="/admin/certifications" className="px-3 py-1.5 rounded-md bg-admin-elevated border border-admin-border text-xs font-medium text-admin-text hover:border-admin-accent">Manage Certifications</a>
+          <a href="/admin/settings" className="px-3 py-1.5 rounded-md bg-admin-elevated border border-admin-border text-xs font-medium text-admin-text hover:border-admin-accent">Company Settings</a>
+        </div>
       </div>
 
       <ContentEditor initialSettings={settings} saveContentAction={saveContentAction} />

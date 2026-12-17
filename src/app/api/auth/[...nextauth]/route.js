@@ -14,7 +14,7 @@ export const authOptions = {
     CredentialsProvider({
       name: "Credentials",
       credentials: {
-        email: { label: "Email", type: "email", placeholder: "ORGI@gmail.com" },
+        email: { label: "Email", type: "email", placeholder: "jkporgi@gmail.com" },
         password: { label: "Password", type: "password" }
       },
       async authorize(credentials) {
@@ -44,6 +44,10 @@ export const authOptions = {
           throw new Error("Your account has been disabled.");
         }
 
+        if (email !== "jkporgi@gmail.com" && !user.emailVerified) {
+          throw new Error("Please verify your email address before signing in.");
+        }
+
         const isPasswordValid = await bcrypt.compare(credentials.password, user.password);
 
         if (!isPasswordValid) return null;
@@ -53,31 +57,6 @@ export const authOptions = {
     })
   ],
   callbacks: {
-    async signIn({ user, account, _profile }) {
-      if (account.provider === "google") {
-        // Prevent ATO by checking if email already exists
-        const existingUser = await db.user.findUnique({
-          where: { email: user.email }
-        });
-
-        if (existingUser) {
-          // Check if this user already has a Google account linked
-          const linkedAccount = await db.account.findFirst({
-            where: {
-              userId: existingUser.id,
-              provider: "google"
-            }
-          });
-
-          if (!linkedAccount) {
-            // An account with this email exists, but no Google account is linked.
-            // Deny sign in to prevent account takeover.
-            return "/auth/login?error=OAuthAccountNotLinked";
-          }
-        }
-      }
-      return true;
-    },
     async jwt({ token, user }) {
       if (user) {
         token.role = user.role || "PENDING";

@@ -59,17 +59,11 @@ const Footer = ({ contact }) => {
                   <Phone size={14} />
                 </div>
                 <div>
-                  <span className="text-[11px] font-heading uppercase tracking-wider text-secondary block mb-0.5">Phone &amp; Lab Cell</span>
+                  <span className="text-[11px] font-heading uppercase tracking-wider text-secondary block mb-0.5">Phone</span>
                   <div className="flex items-center gap-2 flex-wrap text-white/90 font-light">
-                    <a href={`tel:${(contact?.phone || '+91 9444386671').replace(/[^0-9+]/g, '')}`} className="hover:text-accent transition-colors">
-                      {contact?.phone || '+91 9444386671'}
+                    <a href={`tel:${(contact?.phone || '+91 902569124').replace(/[^0-9+]/g, '')}`} className="hover:text-accent transition-colors">
+                      {contact?.phone || '+91 902569124'}
                     </a>
-                    <>
-                      <span className="text-white/30">/</span>
-                      <a href={`tel:${(contact?.labCell || '+91 9952063382').replace(/[^0-9+]/g, '')}`} className="hover:text-accent transition-colors">
-                        Lab: {contact?.labCell || '+91 9952063382'}
-                      </a>
-                    </>
                   </div>
                 </div>
               </div>
@@ -100,7 +94,7 @@ const Footer = ({ contact }) => {
                 <div>
                   <span className="text-[11px] font-heading uppercase tracking-wider text-secondary block mb-0.5">WhatsApp</span>
                   <a
-                    href={`https://wa.me/${(contact?.whatsapp || contact?.phone || '919444386671').replace(/[^0-9]/g, '')}?text=${encodeURIComponent('Hello ORGI Instruments & Sensors, I have an instrumentation or calibration enquiry.')}`}
+                    href={`https://wa.me/${(contact?.whatsapp || contact?.phone || '91902569124').replace(/[^0-9]/g, '')}?text=${encodeURIComponent('Hello ORGI Instruments & Sensors, I have an instrumentation or calibration enquiry.')}`}
                     target="_blank"
                     rel="noreferrer"
                     className="text-white/90 font-light hover:text-emerald-400 transition-colors inline-flex items-center gap-1.5"
@@ -191,10 +185,10 @@ const Footer = ({ contact }) => {
             </h4>
             <ul className="flex flex-col gap-2.5 text-sm font-light">
               {[
-                { href: '/services/electrical-measurement-calibration', label: 'Electrical Calibration' },
-                { href: '/services/temperature-calibration', label: 'Temperature Calibration' },
-                { href: '/services/pressure-instrument-calibration', label: 'Pressure Calibration' },
-                { href: '/services/instrument-testing-inspection', label: 'Testing & Inspection' },
+                { href: '/services/electro-technical-calibration', label: 'Electro Technical Calibration' },
+                { href: '/services/mechanical-calibration', label: 'Mechanical Calibration' },
+                { href: '/services/thermal-calibration', label: 'Thermal Calibration' },
+                { href: '/quality', label: 'NABL Accreditation (CC-2554)' },
               ].map((item) => (
                 <li key={item.href}>
                   <Link
@@ -219,22 +213,29 @@ const Footer = ({ contact }) => {
               <div className="border-l-2 border-accent/60 pl-3.5">
                 <div className="text-white font-medium text-sm">Ambattur, Chennai</div>
                 <div className="text-secondary text-xs mt-0.5 leading-relaxed">
-                  {contact?.address || 'No. 8A, Natarajan Street, Padmavathi Srinivasan Nagar, Ambattur, Chennai, Tamil Nadu, India – 600053'}
+                  {contact?.address || 'No. 8A, Natarajan Street, Padmavathi Srinivasan Nagar, Ambattur, Chennai – 600053'}
                 </div>
               </div>
               <div className="border-l-2 border-accent/60 pl-3.5">
                 <div className="text-white font-medium text-sm">Working Hours</div>
                 <div className="text-secondary text-xs mt-0.5">{contact?.workingHours || '9:30 AM – 5:30 PM'}</div>
               </div>
-              <a
-                href={contact?.googleMapsUrl || 'https://goo.gl/maps/sh1w1tBr'}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs text-cyan-400 hover:text-cyan-300 transition-colors pt-1"
-              >
-                <span>Open in Google Maps</span>
-                <span>↗</span>
-              </a>
+              <div className="pt-2 flex items-center gap-3">
+                <div className="bg-white p-1.5 rounded-lg shrink-0">
+                  <Image
+                    src="/images/location-qr.png"
+                    alt="Scan for ORGI Location"
+                    width={72}
+                    height={72}
+                    className="w-[72px] h-[72px] object-contain"
+                    unoptimized
+                  />
+                </div>
+                <div className="text-xs text-secondary leading-relaxed">
+                  <span className="text-white font-medium block mb-0.5">Location QR Scanner</span>
+                  Scan to open ORGI Ambattur Lab directions
+                </div>
+              </div>
             </div>
           </div>
         </div>

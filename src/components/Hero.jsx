@@ -135,13 +135,13 @@ const Hero = ({ content }) => {
         {/* Tagline */}
         <div className="hero-tagline flex flex-col md:flex-row items-center md:items-baseline gap-2 md:gap-x-4 mb-8 text-center md:text-left mt-5 md:mt-0">
           <span className="text-white/60 text-xs md:text-sm font-heading tracking-[0.2em] uppercase italic">
-            Precision in Measurement. Confidence in Every Result.
+            NABL Accredited Calibration Lab (CC-2554) • AT LAB / AT SITE
           </span>
         </div>
 
         {/* Description */}
         <p className="hero-desc text-white/55 text-sm sm:text-base md:text-lg font-light leading-relaxed max-w-xl mb-10 text-center md:text-left mx-auto md:mx-0">
-          {content?.heroDescription || 'ORGI Instruments & Sensors provides industrial instrumentation and measurement-related solutions for businesses that depend on dependable equipment, accurate measurements and professional technical support.'}
+          {content?.heroDescription || 'ORGI INSTRUMENTS & SENSORS is an NABL Accredited Calibration Laboratory (CC-2554) in Ambattur, Chennai providing Electro Technical, Mechanical, and Thermal calibration services alongside Thermocouples and Industrial Heating Products.'}
         </p>
 
         {/* Horizontal rule */}
@@ -196,10 +196,10 @@ const Hero = ({ content }) => {
         <div className="hero-stat-container overflow-x-auto md:overflow-visible pb-6 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 touch-pan-x" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
           <div className="flex md:flex-wrap items-start gap-8 md:gap-14 min-w-max md:min-w-0">
             {[
-              { label: 'TEMPERATURE', sub: 'Controllers & Sensors' },
-              { label: 'PRESSURE', sub: 'Gauges & Transmitters' },
-              { label: 'ELECTRICAL MEASUREMENT', sub: 'Meters & Testing' },
-              { label: 'CALIBRATION', sub: 'Reliable Lab Services' },
+              { label: 'ELECTRO TECHNICAL', sub: 'Source & Measure Lab/Site' },
+              { label: 'MECHANICAL LAB', sub: '0–700 BAR & -0.85–10 BAR' },
+              { label: 'THERMAL LAB', sub: '-15°C to 1200°C Calibration' },
+              { label: 'HEATING & SENSORS', sub: 'Thermocouples & 9 Heaters' },
             ].map(({ label, sub }) => (
               <div key={label} className="hero-stat flex flex-col gap-1.5 pr-8 md:pr-0 border-r border-white/10 md:border-r-0 last:border-r-0">
                 <div className="text-[15px] sm:text-base md:text-lg font-heading font-light text-white tracking-tight whitespace-nowrap md:whitespace-normal">
@@ -218,7 +218,7 @@ const Hero = ({ content }) => {
       <div className="hero-bottomstrip relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between px-4 sm:px-6 md:px-8 lg:px-16 pb-10 overflow-hidden gap-4 sm:gap-0">
         {/* Service tags */}
         <div className="flex flex-wrap md:flex-nowrap items-center gap-x-3 gap-y-2 md:gap-5 text-[11px] md:text-xs text-white/40 md:text-white/55 font-heading tracking-[0.15em] md:tracking-[0.18em] uppercase">
-          {['Temperature Calibration', 'Pressure Calibration', 'Electrical Calibration', 'Controllers & Sensors', 'Instrument Testing', 'Technical Support'].map((s) => (
+          {['NABL Lab CC-2554', 'Electro Technical Calibration', 'Mechanical Calibration', 'Thermal Calibration', 'Thermocouples', 'Industrial Heating Products'].map((s) => (
             <span key={s} className="flex items-center">
               {s}
             </span>

@@ -7,20 +7,31 @@ export default function ContentEditor({ initialSettings, saveContentAction }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
 
-  // Parse initial JSON strings into state
-  const [homepage, setHomepage] = useState(initialSettings.find(s => s.key === 'CONTENT_HOMEPAGE')?.value ? JSON.parse(initialSettings.find(s => s.key === 'CONTENT_HOMEPAGE').value) : {
-    heroTitle: 'INDUSTRIAL FABRICATION & ERECTION',
-    heroDescription: 'ORGI delivers industrial fabrication, erection, and mechanical services with a focus on safety and quality.',
-    heroCta: 'REQUEST RFQ',
-    secondaryCta: 'Our Services',
-    aboutHeading: 'WHO WE ARE'
+  const [homepage, setHomepage] = useState(() => {
+    const raw = initialSettings.find(s => s.key === 'CONTENT_HOMEPAGE')?.value;
+    if (raw) {
+      try { return JSON.parse(raw); } catch {}
+    }
+    return {
+      heroTitle: 'ORGI INSTRUMENTS & SENSORS',
+      heroDescription: 'ORGI INSTRUMENTS & SENSORS is an NABL Accredited Calibration Laboratory (CC-2554) in Ambattur, Chennai providing Electro Technical, Mechanical, and Thermal calibration services alongside Thermocouples and Industrial Heating Products.',
+      heroCta: 'REQUEST A QUOTE',
+      secondaryCta: 'EXPLORE OUR SERVICES',
+      aboutHeading: 'WHO WE ARE'
+    };
   });
 
-  const [about, setAbout] = useState(initialSettings.find(s => s.key === 'CONTENT_ABOUT')?.value ? JSON.parse(initialSettings.find(s => s.key === 'CONTENT_ABOUT').value) : {
-    title: 'About ORGI',
-    mission: 'To provide dependable engineering solutions that support industrial growth while maintaining strong safety and quality standards.',
-    vision: 'To be the preferred mechanical and fabrication partner for major industrial sectors across the region.',
-    values: 'Safety, Quality, Integrity, Innovation'
+  const [about, setAbout] = useState(() => {
+    const raw = initialSettings.find(s => s.key === 'CONTENT_ABOUT')?.value;
+    if (raw) {
+      try { return JSON.parse(raw); } catch {}
+    }
+    return {
+      title: 'About ORGI INSTRUMENTS & SENSORS',
+      mission: 'ORGI INSTRUMENTS & SENSORS is an NABL Accredited Calibration Laboratory (CC-2554) in Ambattur, Chennai, specializing in Electro Technical, Mechanical, and Thermal calibration alongside Thermocouples and Industrial Heating Products.',
+      vision: 'Operating from No. 8A, Natarajan Street, Padmavathi Srinivasan Nagar, Ambattur, Chennai – 600053, our laboratory delivers AT LAB and AT SITE calibration services and custom-built industrial heaters and thermocouples.',
+      values: 'Accuracy, NABL Traceability (CC-2554), Competence, Support'
+    };
   });
 
   const [contact, setContact] = useState(() => {
@@ -29,11 +40,11 @@ export default function ContentEditor({ initialSettings, saveContentAction }) {
       try {
         const parsed = JSON.parse(existing);
         return {
-          companyName: parsed.companyName || 'ORGI Instruments & Sensors',
-          phone: parsed.phone || '',
-          email: parsed.email || 'ORGI@gmail.com',
-          address: parsed.address || '',
-          workingHours: parsed.workingHours || 'Mon - Sat: 9:00 AM - 6:00 PM IST',
+          companyName: parsed.companyName || 'ORGI INSTRUMENTS & SENSORS',
+          phone: parsed.phone || '+91 902569124',
+          email: parsed.email || 'orginabllab@gmail.com',
+          address: parsed.address || 'No. 8A, Natarajan Street, Padmavathi Srinivasan Nagar, Ambattur, Chennai – 600053',
+          workingHours: parsed.workingHours || '9:30 AM – 5:30 PM',
           linkedin: parsed.linkedin || '',
           twitter: parsed.twitter || ''
         };
@@ -42,11 +53,11 @@ export default function ContentEditor({ initialSettings, saveContentAction }) {
       }
     }
     return {
-      companyName: 'ORGI Instruments & Sensors',
-      phone: '',
-      email: 'ORGI@gmail.com',
-      address: '',
-      workingHours: 'Mon - Sat: 9:00 AM - 6:00 PM IST',
+      companyName: 'ORGI INSTRUMENTS & SENSORS',
+      phone: '+91 902569124',
+      email: 'orginabllab@gmail.com',
+      address: 'No. 8A, Natarajan Street, Padmavathi Srinivasan Nagar, Ambattur, Chennai – 600053',
+      workingHours: '9:30 AM – 5:30 PM',
       linkedin: '',
       twitter: ''
     };

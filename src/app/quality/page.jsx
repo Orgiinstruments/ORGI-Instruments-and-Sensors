@@ -73,65 +73,59 @@ export default async function QualityPage() {
           </div>
         </div>
 
-        {/* Core Certifications */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-24">
-          <div className="p-8 border border-white/5 bg-white/[0.02]">
-            <div className="flex items-center gap-4 mb-6">
-              <div className="w-12 h-12 border border-white/10 rounded-sm flex items-center justify-center">
-                <Shield size={22} className="text-white/40" />
+        {/* NABL Accredited Disciplines */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-24">
+          <div className="p-7 border border-white/5 bg-white/[0.02]">
+            <div className="flex items-center gap-3 mb-5">
+              <div className="w-10 h-10 border border-white/10 rounded-sm flex items-center justify-center">
+                <Shield size={18} className="text-cyan-400" />
               </div>
               <div>
-                <h2 className="text-xl font-heading font-light text-white">ISO 9001:2015</h2>
-                <p className="text-secondary text-xs font-light">Quality Management System</p>
+                <h2 className="text-lg font-heading font-light text-white">I) Electro Technical Calibration</h2>
+                <p className="text-secondary text-xs font-light">AT LAB/SITE — Source &amp; Measure</p>
               </div>
             </div>
-            <p className="text-white/60 text-sm font-light leading-relaxed mb-6">
-              Our quality management system ensures consistent service delivery, continuous improvement, and customer satisfaction across all industrial operations.
-            </p>
-            <div className="flex flex-col gap-3">
-              {[
-                'Documented quality procedures',
-                'Regular internal audits',
-                'Non-conformance tracking',
-                'Corrective and preventive actions',
-                'Management review processes',
-                'Customer feedback integration'
-              ].map((item, i) => (
-                <div key={i} className="flex items-center gap-3">
-                  <CheckCircle size={14} className="text-white/20 shrink-0" />
-                  <span className="text-secondary text-sm font-light">{item}</span>
-                </div>
-              ))}
+            <div className="flex flex-col gap-2.5 text-xs text-secondary font-light">
+              <div><span className="text-white/80">DC Voltage:</span> 1 mV to 1000 V</div>
+              <div><span className="text-white/80">DC Current:</span> 10 µA to 10 A</div>
+              <div><span className="text-white/80">AC Voltage:</span> 10 mV to 1000 V (Source) / 750 V (Measure)</div>
+              <div><span className="text-white/80">AC Current:</span> 100 µA to 10 A (Source) / 1 mA to 10 A (Measure)</div>
+              <div><span className="text-white/80">Resistance:</span> 1 Ω to 24 MΩ (Source) / 100 MΩ (Measure)</div>
+              <div><span className="text-white/80">Frequency:</span> 10 Hz to 10 kHz</div>
+              <div><span className="text-white/80">Simulation Method:</span> Thermocouples J, K, N, T, R, S (-200°C to 1700°C) &amp; RTD PT-100 (-200°C to 600°C)</div>
             </div>
           </div>
 
-          <div className="p-8 border border-white/5 bg-white/[0.02]">
-            <div className="flex items-center gap-4 mb-6">
-              <div className="w-12 h-12 border border-white/10 rounded-sm flex items-center justify-center">
-                <Shield size={22} className="text-white/40" />
+          <div className="p-7 border border-white/5 bg-white/[0.02]">
+            <div className="flex items-center gap-3 mb-5">
+              <div className="w-10 h-10 border border-white/10 rounded-sm flex items-center justify-center">
+                <Shield size={18} className="text-cyan-400" />
               </div>
               <div>
-                <h2 className="text-xl font-heading font-light text-white">ISO 45001:2018</h2>
-                <p className="text-secondary text-xs font-light">Occupational Health & Safety</p>
+                <h2 className="text-lg font-heading font-light text-white">II) Mechanical Calibration</h2>
+                <p className="text-secondary text-xs font-light">AT LAB/SITE Pressure Calibration</p>
               </div>
             </div>
-            <p className="text-white/60 text-sm font-light leading-relaxed mb-6">
-              Our occupational health and safety management system protects workers and stakeholders through systematic hazard identification, risk assessment, and control.
-            </p>
-            <div className="flex flex-col gap-3">
-              {[
-                'Hazard identification and risk assessment',
-                'Safety training and competency',
-                'Incident investigation and reporting',
-                'Emergency preparedness',
-                'Worker consultation and participation',
-                'Legal compliance monitoring'
-              ].map((item, i) => (
-                <div key={i} className="flex items-center gap-3">
-                  <CheckCircle size={14} className="text-white/20 shrink-0" />
-                  <span className="text-secondary text-sm font-light">{item}</span>
-                </div>
-              ))}
+            <div className="flex flex-col gap-2.5 text-xs text-secondary font-light">
+              <div><span className="text-white/80">Hydraulic Pressure:</span> 0 to 700 BAR</div>
+              <div><span className="text-white/80">Pneumatic Pressure:</span> -0.85 to 10 BAR</div>
+              <div><span className="text-white/80">Instruments Covered:</span> Dial Pressure Gauges, Digital Pressure Gauges, Pressure Indicators, Pressure Transducers, Pressure Transmitters</div>
+            </div>
+          </div>
+
+          <div className="p-7 border border-white/5 bg-white/[0.02]">
+            <div className="flex items-center gap-3 mb-5">
+              <div className="w-10 h-10 border border-white/10 rounded-sm flex items-center justify-center">
+                <Shield size={18} className="text-cyan-400" />
+              </div>
+              <div>
+                <h2 className="text-lg font-heading font-light text-white">III) Thermal Calibration</h2>
+                <p className="text-secondary text-xs font-light">AT LAB/SITE Thermal Calibration</p>
+              </div>
+            </div>
+            <div className="flex flex-col gap-2.5 text-xs text-secondary font-light">
+              <div><span className="text-white/80">Temperature Sensors:</span> -15°C to 1200°C (RTD Sensors, Thermocouples &amp; Thermistors, with or without Indicator / Controller and temperature gauges)</div>
+              <div><span className="text-white/80">Temperature Equipment:</span> 0°C to 1000°C (Temperature Baths, Ovens, Climatic Chambers)</div>
             </div>
           </div>
         </div>

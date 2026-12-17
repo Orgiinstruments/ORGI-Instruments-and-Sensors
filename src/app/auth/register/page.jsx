@@ -1,8 +1,6 @@
 "use client";
 
 import { useState, useRef } from 'react';
-import { useRouter } from 'next/navigation';
-import { signIn } from 'next-auth/react';
 import Link from 'next/link';
 import {
   Lock, Mail, AlertCircle, ArrowRight, Eye, EyeOff,
@@ -82,8 +80,8 @@ function FormInput({ id, label, type = 'text', name, required, placeholder, auto
 }
 
 export default function RegisterPage() {
-  const router = useRouter();
   const [error, setError] = useState('');
+  const [successMsg, setSuccessMsg] = useState('');
   const [loading, setLoading] = useState(false);
   const [showPw, setShowPw] = useState(false);
   const [showPwConfirm, setShowPwConfirm] = useState(false);
@@ -115,7 +113,7 @@ export default function RegisterPage() {
       const res = await fetch('/api/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, password }),
+        body: JSON.stringify({ name, email, password, confirmPassword }),
       });
 
       const data = await res.json();
@@ -126,20 +124,10 @@ export default function RegisterPage() {
         return;
       }
 
-      // Automatically sign in the user after successful registration
-      const signInRes = await signIn('credentials', {
-        redirect: false,
-        email,
-        password,
-      });
-
-      if (signInRes?.error) {
-        setError('Registration successful, but login failed. Please sign in manually.');
-        setLoading(false);
-      } else {
-        router.push('/');
-        router.refresh();
-      }
+      setSuccessMsg(
+        'Your account registration has been submitted successfully. Please verify your email via the link sent to your inbox, and wait for administrator approval before signing in.'
+      );
+      setLoading(false);
     } catch {
       setError('A network error occurred. Please try again.');
       setLoading(false);
@@ -184,12 +172,24 @@ export default function RegisterPage() {
           {/* Header */}
           <div style={{ marginBottom: '32px', textAlign: 'center' }}>
             <h1 style={{ fontSize: '26px', fontWeight: 700, color: WHITE, fontFamily: 'Space Grotesk, Inter, sans-serif', letterSpacing: '-0.03em', marginBottom: '8px' }}>
-              Create a client account
+              Create an account
             </h1>
             <p style={{ fontSize: '14px', color: MUTED, lineHeight: 1.6 }}>
-              Register to access the ORGI client portal and submit service requests, track work orders, and manage your equipment.
+              Verify your email address and await administrator approval before signing in.
             </p>
           </div>
+
+          {/* Success Alert */}
+          {successMsg && (
+            <div style={{ padding: '14px 16px', borderRadius: '6px', marginBottom: '20px', background: 'rgba(16,185,129,0.08)', border: '1px solid rgba(16,185,129,0.3)' }}>
+              <p style={{ fontSize: '13px', color: '#34d399', lineHeight: 1.6 }}>{successMsg}</p>
+              <div style={{ marginTop: '12px' }}>
+                <Link href="/auth/login" style={{ fontSize: '12px', color: WHITE, fontWeight: 600, textDecoration: 'underline' }}>
+                  Return to Sign In
+                </Link>
+              </div>
+            </div>
+          )}
 
           {/* Error Alert */}
           {error && (
@@ -198,14 +198,6 @@ export default function RegisterPage() {
               <p style={{ fontSize: '13px', color: '#ef4444', lineHeight: 1.5 }}>{error}</p>
             </div>
           )}
-
-          {/* Google Sign Up removed */}
-
-          <div style={{ display: 'flex', alignItems: 'center', marginBottom: '20px' }}>
-            <div style={{ flex: 1, height: '1px', background: BORDER }}></div>
-            <span style={{ padding: '0 10px', fontSize: '11px', color: MUTED, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Or</span>
-            <div style={{ flex: 1, height: '1px', background: BORDER }}></div>
-          </div>
 
           <form onSubmit={handleSubmit} noValidate autoComplete="off" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <FormInput

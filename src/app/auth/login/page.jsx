@@ -87,12 +87,10 @@ function LoginFormContent() {
   const searchParams = useSearchParams();
   const [error, setError] = useState(() => {
     const errorParam = searchParams.get('error');
-    if (errorParam === 'OAuthAccountNotLinked') {
-      return 'An account with this email already exists. Please log in with your email and password.';
-    } else if (errorParam === 'CredentialsSignin') {
+    if (errorParam === 'CredentialsSignin') {
       return 'Invalid credentials. Please verify your email and password.';
     } else if (errorParam) {
-      return 'An error occurred during authentication.';
+      return errorParam;
     }
     return '';
   });
@@ -122,9 +120,18 @@ function LoginFormContent() {
         password: fd.get('password'),
       });
       if (res?.error) {
-        setError('Invalid credentials. Please verify your email and password.');
+        setError(res.error === 'CredentialsSignin' ? 'Invalid credentials. Please verify your email and password.' : res.error);
       } else {
-        router.push('/');
+        const sessionRes = await fetch('/api/auth/session', { cache: 'no-store' });
+        const sessionData = sessionRes.ok ? await sessionRes.json() : null;
+        const role = sessionData?.user?.role;
+        if (role === 'ADMIN' || role === 'STAFF') {
+          router.push('/admin/dashboard');
+        } else if (role === 'CUSTOMER') {
+          router.push('/portal');
+        } else {
+          router.push('/');
+        }
         router.refresh();
       }
     } catch {

@@ -18,7 +18,7 @@ export default function GlobalError({ error: _error, reset }) {
           We encountered a technical issue. Please try again or contact us directly.
         </p>
           <p className="text-white/40 text-xs font-light mb-8">
-            Email: ORGI@gmail.com &middot; Response within 24 hours
+            Email: orginabllab@gmail.com &middot; Phone: +91 902569124
           </p>
         <div className="flex flex-col gap-4">
           <button 

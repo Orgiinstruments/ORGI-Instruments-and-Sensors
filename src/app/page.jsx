@@ -10,6 +10,7 @@ import ClientLogos from '../components/ClientLogos';
 import Testimonials from '../components/Testimonials';
 import { db } from '@/lib/db';
 import { DEFAULT_PROJECTS } from '@/data/projectsData';
+import { getAllServices } from '@/data/servicesData';
 
 export const revalidate = 60;
 
@@ -78,19 +79,20 @@ export default async function HomePage() {
     : null;
 
   const displayProjects = projects && projects.length > 0 ? projects : DEFAULT_PROJECTS;
+  const displayServices = services && services.length > 0 ? services : getAllServices();
 
   return (
     <>
       <Hero content={homepageContent} />
       <TrustSection />
-      <Services services={services} />
+      <Services services={displayServices} />
       <EngineeringWorkflow />
       <Industries />
       <ProjectsGallery projects={displayProjects} />
       <Testimonials testimonials={testimonials} />
       <ClientLogos clients={clients} />
       <WhyChooseUs />
-      <ServiceFinder services={services} />
+      <ServiceFinder services={displayServices} />
     </>
   );
 }

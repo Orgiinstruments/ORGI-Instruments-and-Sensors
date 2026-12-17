@@ -3,21 +3,21 @@ import { useRef, useState } from 'react';
 import { useGSAP } from '@gsap/react';
 import { gsap } from '@/lib/gsap';
 import Link from 'next/link';
-import { ArrowRight, Wrench, Gauge, Thermometer, Zap, Clock, ShieldCheck, Settings } from 'lucide-react';
+import { ArrowRight, Gauge, Thermometer, Zap, Settings } from 'lucide-react';
 
 const CATEGORY_MAP = {
-  'Calibration Labs': ['electrical-measurement-calibration', 'temperature-calibration', 'pressure-instrument-calibration'],
-  'Testing & Support': ['instrument-testing-inspection', 'technical-support'],
-  'AMC Contracts': ['amc'],
+  'Electro Technical': ['electro-technical-calibration', 'electrical-measurement-calibration'],
+  'Mechanical': ['mechanical-calibration', 'pressure-instrument-calibration'],
+  'Thermal': ['thermal-calibration', 'temperature-calibration'],
 };
 
 const ICON_MAP = {
+  'electro-technical-calibration': Zap,
+  'mechanical-calibration': Gauge,
+  'thermal-calibration': Thermometer,
   'electrical-measurement-calibration': Zap,
   'temperature-calibration': Thermometer,
   'pressure-instrument-calibration': Gauge,
-  'instrument-testing-inspection': ShieldCheck,
-  'technical-support': Wrench,
-  'amc': Clock,
 };
 
 const getServiceIcon = (slug) => {

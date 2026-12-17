@@ -7,10 +7,21 @@ export const metadata = { title: 'AI Business Assistant | ORGI Admin' };
 export default async function AiAssistantPage({ searchParams }) {
   const params = await searchParams;
   const q = params?.q?.toString() || '';
-  const [liveReport, proposals] = await Promise.all([
-    answerBusinessQuery(q),
-    db.aiProposal.findMany({ take: 10, orderBy: { createdAt: 'desc' } }),
-  ]);
+  let liveReport = {
+    summary: 'Database is currently unreachable. Connect to PostgreSQL / Supabase to run live AI business analysis.',
+    facts: {},
+  };
+  let proposals = [];
+  let dbUnavailable = false;
+
+  try {
+    [liveReport, proposals] = await Promise.all([
+      answerBusinessQuery(q),
+      db.aiProposal.findMany({ take: 10, orderBy: { createdAt: 'desc' } }),
+    ]);
+  } catch {
+    dbUnavailable = true;
+  }
 
   return (
     <div className="space-y-8">
@@ -18,6 +29,12 @@ export default async function AiAssistantPage({ searchParams }) {
         <h1 className="text-2xl font-bold text-admin-heading">ORGI AI Business Assistant</h1>
         <p className="text-admin-muted text-sm mt-1">Queries authorized live ORGI data. AI recommendations require Admin approval in the Approval Centre.</p>
       </div>
+
+      {dbUnavailable && (
+        <div className="p-4 rounded-lg border border-amber-500/30 bg-amber-500/10 text-amber-200 text-sm">
+          Database server is currently unreachable (`aws-0-ap-southeast-2.pooler.supabase.com:5432`). Showing offline fallback state until database connectivity is restored.
+        </div>
+      )}
 
       <form method="GET" className="bg-admin-surface p-6 rounded-lg border border-admin-border flex flex-col sm:flex-row gap-3">
         <input

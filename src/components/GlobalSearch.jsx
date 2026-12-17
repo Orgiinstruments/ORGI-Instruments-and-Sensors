@@ -8,25 +8,15 @@ import { EQUIPMENT_ITEMS } from '@/lib/equipmentData';
 import { DEFAULT_PROJECTS } from '@/data/projectsData';
 
 const STATIC_SEARCH_ITEMS = [
-  // Core Services
-  { type: 'Service', title: 'Industrial Generator Rental', href: '/services/generator-rental', subtitle: 'Base load, temporary, & standby power generation', icon: Cpu },
-  { type: 'Service', title: 'Industrial Generator Spare Parts', href: '/services/generator-spare-parts', subtitle: 'OEM filtration, alternators, AVRs, injectors', icon: Wrench },
-  { type: 'Service', title: 'Hydraulic & Pneumatic System Overhauling', href: '/services/hydraulic-pneumatic-overhauling', subtitle: 'Cylinder honing, pump overhaul, seal replacement', icon: Wrench },
-  { type: 'Service', title: 'Industrial Erection', href: '/services/industrial-erection', subtitle: 'Heavy machine installation, alignment, & rigging', icon: Factory },
-  { type: 'Service', title: 'Industrial Fabrication', href: '/services/industrial-fabrication', subtitle: 'Structural frames, ducting, tanks, skids', icon: Factory },
-  { type: 'Service', title: 'Air Compressor Rental', href: '/services/air-compressor-rental', subtitle: 'Electric & diesel rotary screw compressors', icon: Cpu },
-  { type: 'Service', title: 'Turbocharger Services', href: '/services/turbocharger-services', subtitle: 'Dynamic rotor balancing & cartridge rebuilds', icon: Wrench },
-  { type: 'Service', title: 'AMC — Annual Maintenance Contract', href: '/services/amc', subtitle: 'Preventive schedules, health diagnostics, breakdown SLAs', icon: FileText },
+  // Three NABL Calibration Divisions
+  { type: 'Service', title: 'Electro Technical Calibration', href: '/services/electro-technical-calibration', subtitle: 'AT LAB/SITE Source & Measure — DC/AC Voltage, Current, Resistance, Frequency, Simulation Method', icon: Cpu },
+  { type: 'Service', title: 'Mechanical Calibration', href: '/services/mechanical-calibration', subtitle: 'AT LAB/SITE Hydraulic (0 to 700 BAR) & Pneumatic (-0.85 to 10 BAR) Pressure Calibration', icon: Wrench },
+  { type: 'Service', title: 'Thermal Calibration', href: '/services/thermal-calibration', subtitle: 'AT LAB/SITE Temperature Sensors (-15°C to 1200°C) & Baths, Ovens, Climatic Chambers (0°C to 1000°C)', icon: Cpu },
 
-  // Key Industries
-  { type: 'Industry', title: 'Industrial Manufacturing', href: '/industries/industrial-manufacturing', subtitle: 'Production line installations, foundations, fabrication', icon: Factory },
-  { type: 'Industry', title: 'Power & Energy', href: '/industries/power-energy', subtitle: 'Substations, generation sets, critical backup', icon: Cpu },
-  { type: 'Industry', title: 'Industrial Maintenance', href: '/industries/industrial-maintenance', subtitle: 'Hydraulic overhauls, pneumatic troubleshooting, AMC', icon: Wrench },
-  { type: 'Industry', title: 'Commercial / Temporary Power', href: '/industries/commercial-power', subtitle: 'Shutdown backup, events, infrastructure power', icon: Cpu },
-
-  // Quick Action
-  { type: 'Action', title: 'Request RFQ / Technical Quotation', href: '/contact', subtitle: 'Submit scope and technical specifications to engineering', icon: FileText },
-  { type: 'Action', title: 'Company Capabilities Document', href: '/capabilities', subtitle: 'Explore ORGI Instruments & Sensors technical capabilities', icon: FileText },
+  // Accreditation & Capabilities
+  { type: 'Accreditation', title: 'NABL Accredited Calibration Lab (CC-2554)', href: '/quality', subtitle: 'No. 8A, Natarajan Street, Padmavathi Srinivasan Nagar, Ambattur, Chennai – 600053', icon: CheckCircle2 },
+  { type: 'Action', title: 'Request RFQ / Technical Quotation', href: '/contact', subtitle: 'Contact ORGI at +91 902569124 or orginabllab@gmail.com', icon: FileText },
+  { type: 'Action', title: 'Calibration & Product Capabilities', href: '/capabilities', subtitle: 'Complete NABL calibration lab ranges, thermocouples, and heating products', icon: FileText },
 ];
 
 export default function GlobalSearch({ isOpen, onClose }) {

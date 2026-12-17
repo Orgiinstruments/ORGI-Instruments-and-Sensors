@@ -6,28 +6,28 @@ import { Award, ShieldCheck, Cog, TrendingUp } from 'lucide-react';
 
 const pillars = [
   {
-    icon: Award,
-    label: 'Measurement Accuracy',
-    value: 'Measurement Accuracy',
-    sub: 'Reliable measurement begins with suitable instruments and appropriate calibration practices.',
+    icon: Cog,
+    label: 'Electro Technical Lab',
+    value: 'Electro Technical',
+    sub: 'AT LAB/SITE Source & Measure across DC/AC Voltage, Current, Resistance, Frequency & Simulation Method.',
   },
   {
     icon: ShieldCheck,
-    label: 'Instrumentation Expertise',
-    value: 'Instrumentation Expertise',
-    sub: 'Temperature and pressure measurement products suited to your industrial applications.',
+    label: 'Mechanical Lab',
+    value: 'Mechanical Calibration',
+    sub: 'Hydraulic Pressure (0 to 700 BAR) & Pneumatic Pressure (-0.85 to 10 BAR) for gauges, transducers & transmitters.',
   },
   {
-    icon: Cog,
-    label: 'Electrical Measurement',
-    value: 'Electrical Measurement',
-    sub: 'Essential electrical measurement equipment for testing, monitoring and maintenance.',
+    icon: Award,
+    label: 'Thermal Lab',
+    value: 'Thermal Calibration',
+    sub: 'Temperature calibration (-15°C to 1200°C) for RTDs, Thermocouples & Thermistors; Baths, Ovens & Chambers (0°C to 1000°C).',
   },
   {
     icon: TrendingUp,
-    label: 'Customer Support',
-    value: 'Customer Support',
-    sub: 'Responsive communication and practical assistance from enquiry to technical discussion.',
+    label: 'Heating & Sensors',
+    value: 'Industrial Heating',
+    sub: 'Thermocouples (Types J, K, R, N, S) and 9 industrial heating product lines engineered to customer specifications.',
   },
 ];
 

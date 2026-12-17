@@ -7,12 +7,12 @@ import { Settings, Zap, Wrench, Shield, Clock, Target, Award, CheckCircle, FileC
 import TextReveal from './animations/TextReveal';
 
 const disciplines = [
-  { icon: Target, name: 'Temperature Measurement', desc: 'RTDs, thermocouples, digital temperature controllers, and thermal calibration' },
-  { icon: Settings, name: 'Pressure Instrumentation', desc: 'Analog & digital pressure gauges, transmitters, and pressure calibration' },
-  { icon: Zap, name: 'Electrical Measurement', desc: 'Multimeters, clamp meters, insulation testers, and electrical calibration' },
-  { icon: Wrench, name: 'Instrument Testing', desc: 'Functional diagnostics, signal loop verification, and pre-commissioning checks' },
-  { icon: Shield, name: 'Calibration Services', desc: 'Structured laboratory comparison and documented measurement reporting' },
-  { icon: Clock, name: 'Technical Support', desc: 'Application guidance, sensor selection, and customer-oriented service' },
+  { icon: Zap, name: 'Electro Technical Lab', desc: 'AT LAB/SITE Source & Measure across DC/AC Voltage, Current, Resistance, Frequency & Simulation Method (CC-2554)' },
+  { icon: Settings, name: 'Mechanical Lab', desc: 'AT LAB/SITE Hydraulic Pressure (0 to 700 BAR) & Pneumatic Pressure (-0.85 to 10 BAR) calibration for gauges, indicators & transmitters' },
+  { icon: Target, name: 'Thermal Lab', desc: 'AT LAB/SITE Temperature Sensors (-15°C to 1200°C) and Temperature Baths, Ovens & Climatic Chambers (0°C to 1000°C)' },
+  { icon: Shield, name: 'NABL Accredited (CC-2554)', desc: 'Accredited calibration laboratory operations with traceable measurement verification and reporting' },
+  { icon: Wrench, name: 'Thermocouples', desc: 'Thermocouple sensors in Types J, K, R, N, and S across varied temperature ranges and wire diameters' },
+  { icon: Clock, name: 'Industrial Heating Products', desc: 'Cartridge, Alkaline, Strip, Water/Oil Immersion, Air, Porcelain, Finned Strip, Band, and Nozzle Band Heaters' },
 ];
 
 const values = [
@@ -61,7 +61,7 @@ const About = ({ content }) => {
             delay={0.1}
             className="text-base md:text-lg text-secondary font-light leading-relaxed max-w-3xl mx-auto"
           >
-            {content?.mission || 'ORGI Instruments & Sensors provides industrial instrumentation and measurement-related solutions, supporting businesses with reliable instruments, technical expertise, and calibration services.'}
+            {content?.mission || 'ORGI INSTRUMENTS & SENSORS is an NABL Accredited Calibration Laboratory (CC-2554) in Ambattur, Chennai, specializing in Electro Technical, Mechanical, and Thermal calibration alongside Thermocouples and Industrial Heating Products.'}
           </TextReveal>
         </div>
 
@@ -75,14 +75,14 @@ const About = ({ content }) => {
           <div className="about-animate w-16 h-[1px] bg-gradient-to-r from-transparent via-accent/40 to-transparent mx-auto mb-12" />
           <div className="max-w-3xl mx-auto text-center">
             <p className="about-animate text-secondary text-base md:text-lg font-light leading-relaxed mb-8">
-              {content?.vision || 'Our work covers temperature, pressure, and electrical measurement instrumentation, sensor verification, and structured calibration services to support reliable industrial operations.'}
+              {content?.vision || 'Operating from No. 8A, Natarajan Street, Padmavathi Srinivasan Nagar, Ambattur, Chennai – 600053, our laboratory delivers AT LAB and AT SITE calibration services and custom-built industrial heaters and thermocouples.'}
             </p>
             <div className="about-animate flex items-start gap-4 p-5 bg-white/[0.02] border border-accent/20 rounded-lg text-left shadow-sm shadow-accent/5">
               <div className="w-10 h-10 rounded-full bg-accent/10 border border-accent/25 flex items-center justify-center shrink-0 mt-0.5">
                 <Award size={18} className="text-accent" />
               </div>
               <p className="text-secondary text-sm font-light leading-relaxed">
-                ORGI Instruments &amp; Sensors supports industrial clients with dependable measurement instruments, calibration accuracy, and responsive technical assistance.
+                NABL Accredited Calibration Lab (CC-2554) covering Electro Technical, Mechanical, and Thermal disciplines, complemented by ten thermocouple and industrial heating product lines.
               </p>
             </div>
           </div>

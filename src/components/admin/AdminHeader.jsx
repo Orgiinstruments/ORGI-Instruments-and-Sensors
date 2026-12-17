@@ -313,7 +313,16 @@ export default function AdminHeader({ session, initialNotifications }) {
                   </Link>
                 </div>
                 
-                <div className="p-2 border-t border-admin-border/50 bg-admin-surface/10">
+                <div className="p-2 border-t border-admin-border/50 bg-admin-surface/10 space-y-1">
+                  {session?.user?.email?.toLowerCase() !== 'jkporgi@gmail.com' && (
+                    <Link
+                      href="/auth/delete-account"
+                      onClick={() => setShowUser(false)}
+                      className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-amber-400 hover:bg-amber-500/10 transition-all cursor-pointer"
+                    >
+                      <span>Delete Account</span>
+                    </Link>
+                  )}
                   <Link
                     href="/auth/signout"
                     className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-red-400 hover:bg-red-500/10 hover:text-red-300 transition-all cursor-pointer group"
