@@ -43,9 +43,13 @@ const Footer = ({ contact }) => {
                 </div>
               </div>
             </Link>
-            <p className="text-base sm:text-lg text-white/90 font-light leading-relaxed mb-6">
-              ORGI Instruments &amp; Sensors provides industrial instrumentation and measurement-related solutions, supporting businesses with reliable instruments, technical expertise and calibration services.
+            <p className="text-base sm:text-lg text-white/90 font-light leading-relaxed mb-4">
+              ORGI Instruments &amp; Sensors provides industrial instrumentation, NABL accredited calibration services (CC-2554), thermocouples, and industrial heating products.
             </p>
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/25 text-cyan-300 text-xs font-heading tracking-wider uppercase mb-6">
+              <ShieldCheck size={14} />
+              <span>NABL Accredited Calibration Lab • CC-2554</span>
+            </div>
 
             {/* Contact Points */}
             <div className="flex flex-col gap-3.5 pt-5 mb-6 border-t border-white/10 text-sm">
@@ -55,15 +59,15 @@ const Footer = ({ contact }) => {
                   <Phone size={14} />
                 </div>
                 <div>
-                  <span className="text-[11px] font-heading uppercase tracking-wider text-secondary block mb-0.5">Phone</span>
+                  <span className="text-[11px] font-heading uppercase tracking-wider text-secondary block mb-0.5">Phone &amp; Lab Cell</span>
                   <div className="flex items-center gap-2 flex-wrap text-white/90 font-light">
                     <a href={`tel:${(contact?.phone || '+91 9444386671').replace(/[^0-9+]/g, '')}`} className="hover:text-accent transition-colors">
                       {contact?.phone || '+91 9444386671'}
                     </a>
                     <>
                       <span className="text-white/30">/</span>
-                      <a href={`tel:${(contact?.secondaryPhone || '+91 9364460299').replace(/[^0-9+]/g, '')}`} className="hover:text-accent transition-colors">
-                        {contact?.secondaryPhone || '+91 9364460299'}
+                      <a href={`tel:${(contact?.labCell || '+91 9952063382').replace(/[^0-9+]/g, '')}`} className="hover:text-accent transition-colors">
+                        Lab: {contact?.labCell || '+91 9952063382'}
                       </a>
                     </>
                   </div>

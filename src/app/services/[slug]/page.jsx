@@ -80,13 +80,26 @@ export default async function ServicePage({ params }) {
     }
   }
 
+  const fallbackService = getServiceBySlug(slug);
   if (!service) {
-    service = getServiceBySlug(slug);
+    service = fallbackService;
+  } else if (fallbackService) {
+    service = {
+      ...fallbackService,
+      ...service,
+      calibrationTables: fallbackService.calibrationTables,
+      labDivision: fallbackService.labDivision,
+      accreditation: fallbackService.accreditation,
+      labImage: fallbackService.labImage,
+      instrumentImage: fallbackService.instrumentImage,
+    };
   }
 
   if (!service) {
     notFound();
   }
+
+  const calibrationTables = service.calibrationTables || [];
 
   const capabilities = parseJson(service.capabilities);
   const scopeOfWork = parseJson(service.scopeOfWork);
@@ -183,6 +196,78 @@ export default async function ServicePage({ params }) {
             <p className="text-white/70 text-lg font-light leading-relaxed max-w-4xl">
               {service.content}
             </p>
+            {(service.labImage || service.instrumentImage) && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10">
+                {service.labImage && (
+                  <div className="rounded-xl overflow-hidden border border-white/10 bg-white/[0.02]">
+                    <img
+                      src={service.labImage}
+                      alt={`${service.labDivision || service.title} Facility`}
+                      className="w-full h-64 object-cover"
+                    />
+                    <div className="px-4 py-3 border-t border-white/10 text-xs font-heading tracking-wider uppercase text-white/60">
+                      {service.labDivision || service.title} — Laboratory Setup
+                    </div>
+                  </div>
+                )}
+                {service.instrumentImage && (
+                  <div className="rounded-xl overflow-hidden border border-white/10 bg-white">
+                    <img
+                      src={service.instrumentImage}
+                      alt={`${service.title} Instruments`}
+                      className="w-full h-64 object-contain p-2"
+                    />
+                    <div className="px-4 py-3 border-t border-black/10 bg-black text-xs font-heading tracking-wider uppercase text-white/60">
+                      Supported Instruments &amp; Sensors
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
+      {/* 02B — NABL Calibration Parameters & Ranges */}
+      {calibrationTables.length > 0 && (
+        <section className="py-16 md:py-24 border-b border-white/5">
+          <div className="container mx-auto px-4 sm:px-6 md:px-8 max-w-6xl">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-5 h-[1px] bg-white/30" />
+              <span className="text-white/40 text-[10px] font-heading tracking-[0.3em] uppercase">
+                {service.accreditation || 'NABL Accredited Calibration Scope (CC-2554)'}
+              </span>
+            </div>
+            <h2 className="text-2xl md:text-3xl font-heading font-light text-white mb-10">
+              {service.labDivision ? `${service.labDivision} — Calibration Parameters & Ranges` : 'Calibration Parameters & Ranges'}
+            </h2>
+            <div className="space-y-10">
+              {calibrationTables.map((tbl, tIdx) => (
+                <div key={tIdx} className="overflow-x-auto rounded-xl border border-white/10 bg-white/[0.02]">
+                  <div className="px-5 py-3.5 bg-white/[0.04] border-b border-white/10 text-xs font-heading tracking-[0.2em] uppercase text-cyan-300">
+                    {tbl.heading}
+                  </div>
+                  <table className="w-full text-left border-collapse">
+                    <thead>
+                      <tr className="border-b border-white/10 text-[11px] font-heading uppercase tracking-wider text-white/50">
+                        {tbl.columns.map((col, cIdx) => (
+                          <th key={cIdx} className="py-3 px-4 font-medium">{col}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-white/5 text-sm font-light">
+                      {tbl.rows.map((row, rIdx) => (
+                        <tr key={rIdx} className="hover:bg-white/[0.02] transition-colors">
+                          <td className="py-3.5 px-4 text-white/40 w-16 align-top">{row[0]}</td>
+                          <td className="py-3.5 px-4 text-white/90 align-top">{row[1]}</td>
+                          <td className="py-3.5 px-4 text-cyan-300/90 font-medium align-top whitespace-normal">{row[2]}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
       )}

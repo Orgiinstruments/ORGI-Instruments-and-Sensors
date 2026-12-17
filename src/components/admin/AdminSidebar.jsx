@@ -39,6 +39,7 @@ const navGroups = [
       { href: '/admin/erp', label: 'ERP Dashboard', icon: LayoutDashboard },
       { href: '/admin/erp/suppliers', label: 'Suppliers', icon: Building2 },
       { href: '/admin/erp/requisitions', label: 'Requisitions', icon: ClipboardList },
+      { href: '/admin/erp/rfq', label: 'RFQ & Comparison', icon: FileText },
       { href: '/admin/erp/purchase-orders', label: 'Purchase Orders', icon: FileText },
       { href: '/admin/erp/grn', label: 'Goods Receipts', icon: Wrench },
     ],

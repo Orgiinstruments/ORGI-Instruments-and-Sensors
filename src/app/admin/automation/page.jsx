@@ -41,18 +41,34 @@ export default async function AutomationCentrePage() {
       <div className="bg-admin-surface rounded-lg border border-admin-border p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h2 className="font-semibold text-admin-heading">Scheduled Jobs (Asia/Kolkata)</h2>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <form action={runScheduledJobAction}>
               <input type="hidden" name="jobKey" value="DAILY_LOW_STOCK_CHECK" />
-              <button className="px-3 py-1.5 rounded bg-blue-600 text-white text-xs font-medium">Run Low-Stock Check</button>
+              <button className="px-3 py-1.5 rounded bg-blue-600 text-white text-xs font-medium">Low-Stock &amp; Auto-PR</button>
+            </form>
+            <form action={runScheduledJobAction}>
+              <input type="hidden" name="jobKey" value="DAILY_AMC_RENEWAL_CHECK" />
+              <button className="px-3 py-1.5 rounded bg-cyan-600 text-white text-xs font-medium">AMC Renewals</button>
+            </form>
+            <form action={runScheduledJobAction}>
+              <input type="hidden" name="jobKey" value="DAILY_INVOICE_DUE_CHECK" />
+              <button className="px-3 py-1.5 rounded bg-amber-600 text-white text-xs font-medium">Invoices Due</button>
+            </form>
+            <form action={runScheduledJobAction}>
+              <input type="hidden" name="jobKey" value="DAILY_CRM_FOLLOWUP_CHECK" />
+              <button className="px-3 py-1.5 rounded bg-indigo-600 text-white text-xs font-medium">CRM Follow-Ups</button>
             </form>
             <form action={runScheduledJobAction}>
               <input type="hidden" name="jobKey" value="DAILY_APPROVAL_SUMMARY" />
-              <button className="px-3 py-1.5 rounded bg-emerald-600 text-white text-xs font-medium">Run Approval Summary</button>
+              <button className="px-3 py-1.5 rounded bg-emerald-600 text-white text-xs font-medium">Approval Summary</button>
             </form>
             <form action={runScheduledJobAction}>
               <input type="hidden" name="jobKey" value="AI_DAILY_EXECUTIVE_SUMMARY" />
-              <button className="px-3 py-1.5 rounded bg-purple-600 text-white text-xs font-medium">Run AI Summary</button>
+              <button className="px-3 py-1.5 rounded bg-purple-600 text-white text-xs font-medium">AI Daily Summary</button>
+            </form>
+            <form action={runScheduledJobAction}>
+              <input type="hidden" name="jobKey" value="WEEKLY_EXECUTIVE_REPORT" />
+              <button className="px-3 py-1.5 rounded bg-pink-600 text-white text-xs font-medium">Weekly Executive Report</button>
             </form>
           </div>
         </div>

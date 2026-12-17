@@ -67,23 +67,23 @@ const QualitySafety = () => {
               Quality Assurance
             </span>
             <h2 className="qs-text text-4xl md:text-5xl lg:text-6xl font-heading font-light text-white tracking-tight leading-tight mb-8">
-              Committed to <br/> Quality & Safety
+              NABL Accredited <br/> Calibration Lab
             </h2>
             <p className="qs-text text-lg text-white/90 font-light leading-relaxed mb-6">
-              At ORGI, quality and safety are requirements on every project, not aspirations.
+              ORGI Instruments &amp; Sensors operates an NABL Accredited Calibration Laboratory (CC-2554) in Ambattur, Chennai, delivering AT LAB and AT SITE calibration across Electro Technical, Mechanical, and Thermal disciplines.
             </p>
             <p className="qs-text text-base text-secondary font-light leading-relaxed mb-12">
-              Safety procedures are enforced on all fabrication and field sites. Engineers coordinate with safety officers to ensure work meets specified standards and documented requirements.
+              Every instrument undergoes documented pre-calibration inspection, multi-point reference standard comparison, and structured uncertainty evaluation to ensure confidence in every measurement result.
             </p>
 
             <div className="qs-text flex flex-wrap gap-8 pt-8 border-t border-white/5">
               <div>
-                <div className="text-2xl sm:text-4xl font-heading font-light text-white mb-1">Safety-First</div>
-                <div className="text-xs text-secondary tracking-widest uppercase font-semibold">Workforce Tracked</div>
+                <div className="text-2xl sm:text-4xl font-heading font-light text-white mb-1">CC-2554</div>
+                <div className="text-xs text-secondary tracking-widest uppercase font-semibold">NABL Accreditation</div>
               </div>
               <div className="pl-0 sm:pl-8 border-l-0 sm:border-l border-white/5">
-                <div className="text-2xl sm:text-4xl font-heading font-light text-white mb-1">Zero LTI Target</div>
-                <div className="text-xs text-secondary tracking-widest uppercase font-semibold">Incident-Based</div>
+                <div className="text-2xl sm:text-4xl font-heading font-light text-white mb-1">Lab &amp; Site</div>
+                <div className="text-xs text-secondary tracking-widest uppercase font-semibold">Calibration Coverage</div>
               </div>
             </div>
           </div>

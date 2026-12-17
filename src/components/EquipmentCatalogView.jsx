@@ -3,10 +3,11 @@ import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { 
   Zap, 
-  Wind, 
-  Droplets, 
-  Settings, 
-  Hammer, 
+  Thermometer,
+  Gauge,
+  Flame,
+  Sliders,
+  Settings,
   Search, 
   ChevronRight, 
   ArrowRight, 
@@ -18,11 +19,11 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import { EQUIPMENT_CATEGORIES, EQUIPMENT_ITEMS } from '@/lib/equipmentData';
 
 const CATEGORY_ICONS = {
-  'power-generation': Zap,
-  'compressed-air': Wind,
-  'hydraulics-pneumatics': Droplets,
-  'turbochargers': Settings,
-  'machinery-rigging': Hammer,
+  'temperature-control': Sliders,
+  'temperature-sensors': Thermometer,
+  'pressure-instruments': Gauge,
+  'electrical-measurement': Zap,
+  'industrial-heating': Flame,
 };
 
 export default function EquipmentCatalogView() {
@@ -61,7 +62,7 @@ export default function EquipmentCatalogView() {
               <span className="text-white/40 italic font-serif">& Technical Systems</span>
             </h1>
             <p className="text-base sm:text-lg text-secondary font-light leading-relaxed max-w-2xl">
-              Explore equipment types, certified capacity ranges, and verified brand families deployed, serviced, and overhauled by ORGI across Tamil Nadu and South India.
+              Explore ORGI Instruments &amp; Sensors products — temperature controllers, thermocouples &amp; RTDs, pressure gauges &amp; transmitters, electrical measurement instruments, and industrial heating products.
             </p>
           </div>
 
@@ -69,14 +70,14 @@ export default function EquipmentCatalogView() {
           <div className="mt-10 flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between">
             {/* Search Input */}
             <div className="relative w-full md:max-w-md">
-              <label htmlFor="equipment-search" className="sr-only">Search equipment catalog</label>
+              <label htmlFor="equipment-search" className="sr-only">Search products and heaters</label>
               <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-white/40 pointer-events-none" />
               <input
                 id="equipment-search"
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search generators, compressors, cylinders, HPUs..."
+                placeholder="Search thermocouples, cartridge, band, strip, pressure..."
                 className="w-full bg-white/[0.03] border border-white/10 rounded-xl pl-11 pr-10 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white/40 focus:ring-1 focus:ring-white/40 transition-all"
               />
               {searchQuery && (
@@ -150,6 +151,16 @@ export default function EquipmentCatalogView() {
                         </span>
                       </div>
 
+                      {item.image && (
+                        <div className="mb-4 rounded-lg overflow-hidden bg-white border border-white/10">
+                          <img
+                            src={item.image}
+                            alt={item.title}
+                            className="w-full h-40 object-contain p-2"
+                          />
+                        </div>
+                      )}
+
                       {/* Title & Range */}
                       <h2 className="text-xl font-heading font-light text-white mb-1.5 group-hover:text-white transition-colors">
                         <Link href={`/equipment/${item.slug}`} className="hover:underline">
@@ -219,13 +230,13 @@ export default function EquipmentCatalogView() {
       <section className="py-16 md:py-20 border-t border-white/5">
         <div className="container mx-auto px-4 sm:px-6 md:px-8 max-w-4xl text-center">
           <span className="text-white/40 text-[11px] font-heading tracking-[0.3em] uppercase block mb-3">
-            Custom Industrial Engineering
+            ORGI Instruments &amp; Sensors
           </span>
           <h2 className="text-2xl md:text-3xl font-heading font-light text-white mb-4">
-            Need Specific Machinery, Deployment, or Sizing?
+            Need Custom Heaters, Sensors, or NABL Calibration?
           </h2>
           <p className="text-secondary font-light max-w-xl mx-auto mb-8 text-sm md:text-base leading-relaxed">
-            Our engineering team assesses capacity requirements, site power draws, and operational constraints to deploy or service the right industrial machinery.
+            Share your temperature, pressure, electrical, or industrial heating specifications and our Chennai team will respond with tailored technical support.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link

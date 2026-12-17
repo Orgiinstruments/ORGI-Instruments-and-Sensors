@@ -3,24 +3,21 @@ import { useRef, useState } from 'react';
 import { useGSAP } from '@gsap/react';
 import { gsap } from '@/lib/gsap';
 import Link from 'next/link';
-import { ArrowRight, Wrench, Hammer, Droplets, Zap, Clock, Battery, Wind, Settings } from 'lucide-react';
+import { ArrowRight, Wrench, Gauge, Thermometer, Zap, Clock, ShieldCheck, Settings } from 'lucide-react';
 
 const CATEGORY_MAP = {
-  'Engineering': ['industrial-fabrication', 'industrial-erection'],
-  'Maintenance': ['hydraulic-pneumatic-overhauling', 'turbocharger-services', 'amc'],
-  'Power': ['generator-spare-parts', 'generator-rental'],
-  'Equipment': ['air-compressor-rental'],
+  'Calibration Labs': ['electrical-measurement-calibration', 'temperature-calibration', 'pressure-instrument-calibration'],
+  'Testing & Support': ['instrument-testing-inspection', 'technical-support'],
+  'AMC Contracts': ['amc'],
 };
 
 const ICON_MAP = {
-  'industrial-erection': Hammer,
-  'industrial-fabrication': Wrench,
-  'hydraulic-pneumatic-overhauling': Droplets,
-  'generator-spare-parts': Zap,
+  'electrical-measurement-calibration': Zap,
+  'temperature-calibration': Thermometer,
+  'pressure-instrument-calibration': Gauge,
+  'instrument-testing-inspection': ShieldCheck,
+  'technical-support': Wrench,
   'amc': Clock,
-  'generator-rental': Battery,
-  'air-compressor-rental': Wind,
-  'turbocharger-services': Settings,
 };
 
 const getServiceIcon = (slug) => {

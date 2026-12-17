@@ -284,18 +284,15 @@ const Contact = ({
                     </div>
                     <div>
                       <h4 className="text-xs font-heading font-medium text-secondary uppercase tracking-widest mb-1.5">
-                        PHONE NUMBER
+                        PHONE &amp; LAB CELL
                       </h4>
                       <div className="flex flex-col gap-1 text-sm font-light">
                         <a href={`tel:${(content?.phone || '+91 9444386671').replace(/[^0-9+]/g, '')}`} className="text-white/90 hover:text-white transition-colors">
-                          {content?.phone || '+91 9444386671'}
+                          Phone: {content?.phone || '+91 9444386671'}
                         </a>
-                        <>
-                          <span className="text-white/30">/</span>
-                          <a href={`tel:${(content?.secondaryPhone || '+91 9364460299').replace(/[^0-9+]/g, '')}`} className="text-white/90 hover:text-white transition-colors">
-                            {content?.secondaryPhone || '+91 9364460299'}
-                          </a>
-                        </>
+                        <a href={`tel:${(content?.labCell || '+91 9952063382').replace(/[^0-9+]/g, '')}`} className="text-white/90 hover:text-white transition-colors">
+                          Lab Cell: {content?.labCell || '+91 9952063382'}
+                        </a>
                       </div>
                     </div>
                   </div>
@@ -310,10 +307,10 @@ const Contact = ({
                         EMAIL
                       </h4>
                       <a
-                        href={`mailto:${content?.email || 'ORGI@gmail.com'}`}
+                        href={`mailto:${content?.email || 'orginabllab@gmail.com'}`}
                         className="text-white/90 text-sm font-light hover:text-white transition-colors break-all"
                       >
-                        {content?.email || 'ORGI@gmail.com'}
+                        {content?.email || 'orginabllab@gmail.com'}
                       </a>
                     </div>
                   </div>

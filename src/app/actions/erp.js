@@ -501,6 +501,111 @@ export async function recordSupplierPayment(formData) {
   return { success: true };
 }
 
+// ── 9. RFQ & SUPPLIER QUOTATION COMPARISON (ADMIN SELECTION ONLY) ────────────
+export async function createRfqAction(formData) {
+  const user = await requireErpSession(false);
+  const title = formData.get('title')?.toString().trim();
+  const requisitionId = formData.get('requisitionId')?.toString() || null;
+  if (!title) throw new Error('RFQ title is required.');
+
+  const rfqNumber = `RFQ-${Date.now().toString().slice(-6)}`;
+  const rfq = await db.rfq.create({
+    data: {
+      rfqNumber,
+      title,
+      requisitionId,
+      notes: formData.get('notes')?.toString().trim() || null,
+      status: 'OPEN',
+      createdById: user.id,
+    },
+  });
+
+  await publishBusinessEvent({
+    eventName: 'RFQ_CREATED',
+    module: 'PROCUREMENT',
+    actorId: user.id,
+    entityType: 'Rfq',
+    entityId: rfq.id,
+    summary: `RFQ ${rfqNumber} (${title}) created and ready for supplier quotes.`,
+  });
+
+  revalidatePath('/admin/erp/rfq');
+  return { success: true, rfq };
+}
+
+export async function recordSupplierQuotationAction(formData) {
+  const user = await requireErpSession(false);
+  const rfqId = formData.get('rfqId')?.toString();
+  const supplierId = formData.get('supplierId')?.toString();
+  const quotationNumber = formData.get('quotationNumber')?.toString().trim();
+  const subtotal = Number(formData.get('subtotal') || 0);
+  const taxAmount = Number(formData.get('taxAmount') || 0);
+  const freightCharges = Number(formData.get('freightCharges') || 0);
+  const deliveryDays = Number(formData.get('deliveryDays') || 7);
+
+  if (!rfqId || !supplierId || !quotationNumber || subtotal <= 0) {
+    throw new Error('RFQ, supplier, quotation number, and positive subtotal are required.');
+  }
+
+  const grandTotal = addMoney(subtotal, taxAmount, freightCharges);
+  const quote = await db.supplierQuotation.create({
+    data: {
+      rfqId,
+      supplierId,
+      quotationNumber,
+      deliveryDays,
+      paymentTerms: formData.get('paymentTerms')?.toString().trim() || 'Net 30',
+      warranty: formData.get('warranty')?.toString().trim() || null,
+      freightCharges,
+      subtotal,
+      taxAmount,
+      grandTotal,
+      isSelected: false,
+    },
+  });
+
+  await publishBusinessEvent({
+    eventName: 'SUPPLIER_QUOTATION_RECORDED',
+    module: 'PROCUREMENT',
+    actorId: user.id,
+    entityType: 'SupplierQuotation',
+    entityId: quote.id,
+    summary: `Supplier Quotation ${quotationNumber} recorded (Landed Total: ₹${grandTotal}, Delivery: ${deliveryDays}d).`,
+  });
+
+  revalidatePath('/admin/erp/rfq');
+  return { success: true, quote };
+}
+
+export async function selectWinningQuotationAction(formData) {
+  const admin = await requireErpSession(true);
+  const quoteId = formData.get('quoteId')?.toString();
+  const rfqId = formData.get('rfqId')?.toString();
+  const selectionNotes = formData.get('selectionNotes')?.toString().trim() || 'Approved by Admin after comparison';
+  if (!quoteId || !rfqId) throw new Error('Quotation and RFQ IDs are required.');
+
+  await db.$transaction(async (tx) => {
+    await tx.supplierQuotation.updateMany({ where: { rfqId }, data: { isSelected: false } });
+    await tx.supplierQuotation.update({
+      where: { id: quoteId },
+      data: { isSelected: true, selectionNotes },
+    });
+    await tx.rfq.update({ where: { id: rfqId }, data: { status: 'AWARDED' } });
+  });
+
+  await publishBusinessEvent({
+    eventName: 'SUPPLIER_QUOTATION_AWARDED',
+    module: 'PROCUREMENT',
+    actorId: admin.id,
+    entityType: 'Rfq',
+    entityId: rfqId,
+    summary: `Admin approved & awarded Supplier Quotation ${quoteId} for RFQ ${rfqId}.`,
+  });
+
+  revalidatePath('/admin/erp/rfq');
+  return { success: true };
+}
+
 // ── 8. DOUBLE-ENTRY JOURNAL ENTRIES ──────────────────────────────────────────
 export async function createJournalEntry({ narration, lines }) {
   const user = await requireErpSession(true);

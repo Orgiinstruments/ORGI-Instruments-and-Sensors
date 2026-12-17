@@ -36,6 +36,7 @@ const breadcrumbMap = {
   '/admin/erp': 'Enterprise ERP',
   '/admin/erp/suppliers': 'ERP Suppliers',
   '/admin/erp/requisitions': 'Purchase Requisitions',
+  '/admin/erp/rfq': 'RFQ & Comparison',
   '/admin/erp/purchase-orders': 'Purchase Orders',
   '/admin/erp/grn': 'Goods Receipts',
   '/admin/erp/inventory': 'ERP Inventory',

@@ -19,7 +19,14 @@ async function handleCron(req) {
 
   const now = new Date();
   const lockUntil = new Date(now.getTime() + 5 * 60000);
-  const jobKeys = ['DAILY_LOW_STOCK_CHECK', 'DAILY_APPROVAL_SUMMARY', 'AI_DAILY_EXECUTIVE_SUMMARY'];
+  const jobKeys = [
+    'DAILY_LOW_STOCK_CHECK',
+    'DAILY_AMC_RENEWAL_CHECK',
+    'DAILY_INVOICE_DUE_CHECK',
+    'DAILY_CRM_FOLLOWUP_CHECK',
+    'DAILY_APPROVAL_SUMMARY',
+    'AI_DAILY_EXECUTIVE_SUMMARY',
+  ];
   const executedJobs = [];
 
   for (const jobKey of jobKeys) {

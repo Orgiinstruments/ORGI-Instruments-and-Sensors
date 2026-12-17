@@ -44,21 +44,19 @@ export async function generateMetadata({ params }) {
 }
 
 const SERVICE_TITLES = {
-  'generator-rental': 'Industrial Generator Rental',
-  'generator-spare-parts': 'Industrial Generator Spare Parts',
-  'amc': 'Annual Maintenance Contract (AMC)',
-  'industrial-erection': 'Industrial Erection',
-  'industrial-fabrication': 'Industrial Fabrication',
-  'hydraulic-pneumatic-overhauling': 'Hydraulic & Pneumatic System Overhauling',
-  'air-compressor-rental': 'Air Compressor Rental',
-  'turbocharger-services': 'Turbocharger Services',
+  'electrical-measurement-calibration': 'Electrical Measurement Calibration',
+  'temperature-calibration': 'Temperature Calibration',
+  'pressure-instrument-calibration': 'Pressure Instrument Calibration',
+  'instrument-testing-inspection': 'Instrument Testing & Inspection',
+  'technical-support': 'Technical Support & Field Service',
+  'amc': 'Annual Calibration Contracts (AMC)',
 };
 
 const INDUSTRY_TITLES = {
   'industrial-manufacturing': 'Industrial Manufacturing',
-  'power-energy': 'Power & Energy',
-  'industrial-maintenance': 'Industrial Maintenance',
-  'commercial-power': 'Commercial / Temporary Power',
+  'engineering': 'Engineering',
+  'process-industries': 'Process Industries',
+  'electrical-instrumentation': 'Electrical & Instrumentation',
 };
 
 export default async function EquipmentDetailPage({ params }) {
@@ -132,6 +130,20 @@ export default async function EquipmentDetailPage({ params }) {
             
             {/* Left Column (2 Cols): Overview, Applications, Technical Parameters */}
             <div className="lg:col-span-2 space-y-12">
+              {(item.galleryImages?.length > 0 || item.image) && (
+                <div className={`grid gap-4 ${item.galleryImages?.length > 1 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'}`}>
+                  {(item.galleryImages?.length > 0 ? item.galleryImages : [item.image]).map((imgSrc, idx) => (
+                    <div key={idx} className="rounded-xl overflow-hidden bg-white border border-white/10">
+                      <img
+                        src={imgSrc}
+                        alt={`${item.title} ${idx + 1}`}
+                        className="w-full h-56 object-contain p-3"
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
+
               {/* Overview */}
               <div>
                 <h2 className="text-xl font-heading text-white font-light tracking-tight mb-4 flex items-center gap-2.5">

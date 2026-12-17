@@ -53,13 +53,13 @@ export default async function QualityPage() {
           />
           <div className="flex-1 text-center sm:text-left">
             <span className="text-xs font-heading uppercase tracking-widest text-cyan-400 block mb-2">
-              Quality &amp; Technical Competence
+              NABL Accredited Calibration Lab
             </span>
             <h2 className="text-xl sm:text-2xl font-heading font-medium text-white mb-2">
-              Certificate Reference: CC-2554
+              Accreditation Number: CC-2554
             </h2>
             <p className="text-secondary text-sm font-light leading-relaxed mb-4">
-              ORGI maintains a focus on quality and technical competence in its measurement-related activities. Please contact our team for information about applicable service scope, available documentation and certification details.
+              ORGI Instruments &amp; Sensors provides NABL accredited calibration services (AT LAB / AT SITE) across Electro Technical, Mechanical (Hydraulic &amp; Pneumatic Pressure), and Thermal (Temperature Sensors, Baths, Ovens &amp; Climatic Chambers) disciplines at No. 8A, Natarajan Street, Padmavathi Srinivasan Nagar, Ambattur, Chennai – 600053.
             </p>
             <a
               href="/certificates/Certificate_CC-2554.pdf"

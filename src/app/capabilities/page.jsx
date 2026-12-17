@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Wrench, Hammer, Droplets, Zap, Clock, Wind, ChevronRight } from 'lucide-react';
+import { Zap, Gauge, Thermometer, Flame, ChevronRight } from 'lucide-react';
 import { db } from '@/lib/db';
 import { getAllServices } from '@/data/servicesData';
 
@@ -7,10 +7,10 @@ export const revalidate = 60;
 
 export const metadata = {
   title: 'Capabilities | ORGI Instruments & Sensors',
-  description: 'Technical capability matrix across fabrication, erection, maintenance, power, hydraulic, and rental services at ORGI.',
+  description: 'NABL Accredited Calibration Lab (CC-2554) capabilities across Electro Technical, Mechanical, and Thermal calibration, thermocouples, and industrial heating products.',
   openGraph: {
     title: 'Capabilities | ORGI Instruments & Sensors',
-    description: 'Technical capability matrix across fabrication, erection, maintenance, power, hydraulic, and rental services at ORGI.',
+    description: 'NABL Accredited Calibration Lab (CC-2554) capabilities across Electro Technical, Mechanical, and Thermal calibration, thermocouples, and industrial heating products.',
     url: 'https://ORGIpvtltd.com/capabilities',
     images: [{ url: '/images/hero-bg.png', width: 1200, height: 630, alt: 'ORGI Capabilities' }],
     type: 'website',
@@ -22,69 +22,47 @@ export const metadata = {
 
 const CAPABILITY_MATRIX = [
   {
-    icon: Hammer,
-    service: 'Erection',
-    slug: 'industrial-erection',
-    sections: [
-      { heading: 'Equipment', items: ['Mobile cranes 25T-200T', 'Hydraulic jacking systems', 'Laser alignment instruments', 'Grouting equipment'] },
-      { heading: 'Lifting', items: ['Critical lift planning', 'Rigging engineering', 'Multi-crane lifts', 'Heavy transport coordination'] },
-      { heading: 'Alignment', items: ['Laser shaft alignment', 'Dial indicator methods', 'Precision leveling', 'Thermal growth compensation'] },
-      { heading: 'Commissioning', items: ['Pre-commissioning checks', 'Dry/wet testing', 'Performance validation', 'Handover documentation'] },
-    ]
-  },
-  {
-    icon: Wrench,
-    service: 'Fabrication',
-    slug: 'industrial-fabrication',
-    sections: [
-      { heading: 'Materials', items: ['Mild steel', 'Stainless steel (304/316)', 'Aluminum', 'Alloy steels'] },
-      { heading: 'Processes', items: ['CNC plasma/gas cutting', 'Plate rolling (up to 50mm)', 'MIG/TIG/SAW welding', 'Shot blasting & painting'] },
-      { heading: 'Equipment', items: ['CNC cutting tables', 'Press brakes', 'Overhead cranes 10T-30T', 'Welding stations'] },
-      { heading: 'Inspection', items: ['Dimensional inspection', 'Weld testing (NDT)', 'Material traceability', 'Test certificates'] },
-    ]
-  },
-  {
-    icon: Clock,
-    service: 'Maintenance',
-    slug: 'amc',
-    sections: [
-      { heading: 'Preventive', items: ['Scheduled maintenance visits', 'Oil & filter replacement', 'Belt & hose inspection', 'Electrical checks'] },
-      { heading: 'Breakdown', items: ['Emergency response', 'Fault diagnosis', 'Component replacement', 'System restoration'] },
-      { heading: 'AMC', items: ['Customizable contracts', '4-12 visits/year', 'Priority support', 'Detailed reporting'] },
-      { heading: 'Overhauling', items: ['Engine rebuilds', 'Alternator servicing', 'Control panel upgrades', 'Performance testing'] },
-    ]
-  },
-  {
     icon: Zap,
-    service: 'Power',
-    slug: 'generator-rental',
+    service: 'Electro Technical Lab (AT LAB/SITE)',
+    slug: 'electrical-measurement-calibration',
     sections: [
-      { heading: 'Generators', items: ['20 kVA - 500 kVA range', 'Silent canopy options', 'Parallel operation', 'ATS integration'] },
-      { heading: 'Fuel', items: ['Fuel supply management', 'Consumption monitoring', 'Storage solutions', 'Environmental compliance'] },
-      { heading: 'Monitoring', items: ['24/7 remote monitoring', 'Load management', 'Performance reporting', 'Alert systems'] },
-      { heading: 'Support', items: ['Installation & commissioning', 'Maintenance during rental', '24/7 breakdown support', 'Pickup & de-installation'] },
+      { heading: 'Source Ranges', items: ['DC Voltage: 1 mV to 1000 V', 'DC Current: 10 µA to 10 A', 'AC Voltage: 10 mV to 1000 V', 'AC Current: 100 µA to 10 A', 'Resistance: 1 Ω to 24 MΩ', 'Frequency: 10 Hz to 10 kHz'] },
+      { heading: 'Measure Ranges', items: ['DC Voltage: 1 mV to 1000 V', 'DC Current: 10 µA to 10 A', 'AC Voltage: 10 mV to 750 V', 'AC Current: 1 mA to 10 A', 'Resistance: 1 Ω to 100 MΩ', 'Frequency: 10 Hz to 10 kHz'] },
+      { heading: 'Simulation Method', items: ['Indicators, Controllers & Recorders', 'Thermocouple types J, K, N, T, R, S', 'RTD (PT-100)'] },
+      { heading: 'Simulation Ranges', items: ['Thermocouples: -200°C to 1700°C', 'RTD (PT-100): -200°C to 600°C', 'NABL CC-2554 Accredited Lab'] },
     ]
   },
   {
-    icon: Droplets,
-    service: 'Hydraulic',
-    slug: 'hydraulic-pneumatic-overhauling',
+    icon: Gauge,
+    service: 'Mechanical Lab (AT LAB/SITE)',
+    slug: 'pressure-instrument-calibration',
     sections: [
-      { heading: 'Diagnostics', items: ['Pressure testing', 'Oil analysis', 'Leak detection', 'Thermal imaging'] },
-      { heading: 'Repair', items: ['Cylinder resealing', 'Pump/motor rebuilds', 'Valve servicing', 'Hose replacement'] },
-      { heading: 'Testing', items: ['Test benches up to 700 bar', 'System flushing', 'Performance validation', 'Flow testing'] },
-      { heading: 'Documentation', items: ['Test reports', 'Oil analysis reports', 'Component certificates', 'As-maintained records'] },
+      { heading: 'Hydraulic Pressure', items: ['Range: 0 to 700 BAR', 'AT LAB / AT SITE calibration'] },
+      { heading: 'Pneumatic Pressure', items: ['Range: -0.85 to 10 BAR', 'AT LAB / AT SITE calibration'] },
+      { heading: 'Gauges & Indicators', items: ['Dial Pressure Gauges', 'Digital Pressure Gauges', 'Pressure Indicators'] },
+      { heading: 'Sensors & Transmitters', items: ['Pressure Transducers', 'Pressure Transmitters'] },
     ]
   },
   {
-    icon: Wind,
-    service: 'Compressor',
-    slug: 'air-compressor-rental',
+    icon: Thermometer,
+    service: 'Thermal Lab (AT LAB/SITE)',
+    slug: 'temperature-calibration',
     sections: [
-      { heading: 'Units', items: ['Rotary screw: 50-1000 CFM', 'Reciprocating: 25-200 CFM', 'Silent canopy options', 'Variable speed drive'] },
-      { heading: 'Air Treatment', items: ['Refrigerated dryers', 'Desiccant dryers', 'Inline filtration', 'Air receivers'] },
-      { heading: 'Rental', items: ['Flexible rental terms', 'Maintenance included', 'Performance monitoring', 'Upgrade options'] },
-      { heading: 'Support', items: ['Installation & piping', 'Scheduled maintenance', 'Emergency support', 'Oil & filter changes'] },
+      { heading: 'Temperature Range', items: ['-15°C to 1200°C', 'With or without Indicator / Controller', 'Temperature Gauges'] },
+      { heading: 'Sensors Covered', items: ['RTD Sensors', 'Thermocouples', 'Thermistors'] },
+      { heading: 'Temperature Equipment', items: ['Temperature Baths', 'Ovens', 'Climatic Chambers'] },
+      { heading: 'Equipment Range', items: ['0°C to 1000°C', 'AT LAB / AT SITE calibration'] },
+    ]
+  },
+  {
+    icon: Flame,
+    service: 'Thermocouples & Industrial Heating Products',
+    slug: 'temperature-calibration',
+    sections: [
+      { heading: 'Thermocouples', items: ['Types J, K, R, N, and S', 'Wire diameter dependent max temp'] },
+      { heading: 'Immersion & Tank Heaters', items: ['Cartridge Heaters', 'Alkaline Heaters', 'Water / Oil Immersion Heaters'] },
+      { heading: 'Air & Surface Heaters', items: ['Strip Heaters', 'Finned Strip Heaters', 'Air Heaters', 'Porcelain Heaters'] },
+      { heading: 'Moulding & Nozzle Heaters', items: ['Band Heaters (up to 250°C)', 'Mica Nozzle Band Heaters', 'Plastic-Proof & Leaf-Proof Nozzle Band Heaters'] },
     ]
   },
 ];
