@@ -3,6 +3,7 @@ import { db } from '@/lib/db';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 import { revalidatePath } from 'next/cache';
+import { publishBusinessEvent } from '@/lib/automation/eventBus';
 
 export async function addInquiryNote(formData) {
   const session = await getServerSession(authOptions);
@@ -57,6 +58,15 @@ export async function updateInquiryStatus(formData) {
       userId: session.user.id,
       details: `Changed status to ${status}.`
     }
+  });
+
+  await publishBusinessEvent({
+    eventName: 'INQUIRY_STATUS_UPDATED',
+    module: 'CRM',
+    actorId: session.user.id,
+    entityType: 'INQUIRY',
+    entityId: inquiryId,
+    summary: `Inquiry status updated to ${status} by ${session.user.name || session.user.email}.`,
   });
 
   revalidatePath(`/admin/inquiries/${inquiryId}`);

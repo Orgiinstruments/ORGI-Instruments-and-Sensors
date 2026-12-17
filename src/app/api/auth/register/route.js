@@ -3,6 +3,7 @@ import { db } from '@/lib/db';
 import bcrypt from 'bcryptjs';
 import { checkRateLimit } from '@/lib/rateLimit';
 import { logger } from '@/lib/logger';
+import { publishBusinessEvent } from '@/lib/automation/eventBus';
 
 export async function POST(req) {
   try {
@@ -43,13 +44,23 @@ export async function POST(req) {
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    const user = await db.user.create({
+    const newUser = await db.user.create({
       data: {
         name,
         email,
         password: hashedPassword,
         role: 'PENDING', // Requires owner approval before login
       },
+    });
+
+    await publishBusinessEvent({
+      eventName: 'STAFF_REGISTRATION_PENDING',
+      module: 'AUTH',
+      actorId: newUser.id,
+      entityType: 'User',
+      entityId: newUser.id,
+      severity: 'WARNING',
+      summary: `New staff account registration awaiting Admin approval: ${name} (${email}).`,
     });
 
     const { sendVerificationEmail } = await import('@/lib/email');

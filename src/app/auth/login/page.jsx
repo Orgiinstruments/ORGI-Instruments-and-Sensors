@@ -100,7 +100,6 @@ function LoginFormContent() {
   const [loading, setLoading] = useState(false);
   const [showPw, setShowPw] = useState(false);
   const [ready, setReady] = useState(false);
-  const [googleLoading, setGoogleLoading] = useState(false);
 
   useEffect(() => {
     const t = requestAnimationFrame(() => setReady(true));
@@ -240,13 +239,13 @@ function LoginFormContent() {
             color: BG,
             background: loading ? '#d4d4d4' : WHITE,
             border: 'none', borderRadius: '6px',
-            cursor: (loading || googleLoading) ? 'not-allowed' : 'pointer',
+            cursor: loading ? 'not-allowed' : 'pointer',
             transition: 'background 0.15s ease, box-shadow 0.15s ease',
             letterSpacing: '-0.01em',
             minHeight: '44px',
           }}
-          onMouseEnter={e => { if (!loading && !googleLoading) e.currentTarget.style.background = '#e8e8e8'; }}
-          onMouseLeave={e => { if (!loading && !googleLoading) e.currentTarget.style.background = WHITE; }}
+          onMouseEnter={e => { if (!loading) e.currentTarget.style.background = '#e8e8e8'; }}
+          onMouseLeave={e => { if (!loading) e.currentTarget.style.background = WHITE; }}
         >
           {loading ? (
             <>

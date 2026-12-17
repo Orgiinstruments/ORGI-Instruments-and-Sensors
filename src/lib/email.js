@@ -80,8 +80,8 @@ export const sendAdminInquiryNotification = async (inquiryData) => {
     referenceNumber: escapeHtml(inquiryData.referenceNumber),
   };
   const mailOptions = {
-    from: `"ORGI Website" <${process.env.SMTP_USER}>`,
-    to: process.env.SMTP_USER,
+    from: process.env.EMAIL_FROM || `"ORGI Website" <${process.env.SMTP_USER}>`,
+    to: 'jkporgi@gmail.com',
     subject: `New Service Request — ${safe.referenceNumber}`,
     html: `
       <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #333;">
@@ -117,14 +117,14 @@ export const sendAdminInquiryNotification = async (inquiryData) => {
 export const sendCustomerInquiryConfirmation = async (customerEmail, customerName, referenceNumber) => {
   const safeName = escapeHtml(customerName);
   const mailOptions = {
-    from: `"ORGI Instruments & Sensors" <${process.env.SMTP_USER}>`,
+    from: process.env.EMAIL_FROM || `"ORGI Instruments & Sensors" <${process.env.SMTP_USER}>`,
     to: customerEmail,
-    subject: `Your inquiry has been received — ${referenceNumber}`,
+    subject: `Your enquiry has been received — ${referenceNumber}`,
     html: `
       <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #333;">
-        <div style="background-color: #0a0a0a; padding: 32px; text-align: center;">
-          <h1 style="color: #fff; font-size: 20px; font-weight: 300; letter-spacing: 3px; margin: 0;">ORGI</h1>
-          <p style="color: #888; font-size: 11px; letter-spacing: 2px; margin: 4px 0 0;">INDUSTRIAL SOLUTIONS</p>
+        <div style="background-color: #0a1628; padding: 32px; text-align: center;">
+          <h1 style="color: #fff; font-size: 20px; font-weight: 400; letter-spacing: 3px; margin: 0;">ORGI</h1>
+          <p style="color: #38bdf8; font-size: 11px; letter-spacing: 2px; margin: 4px 0 0;">INSTRUMENTS &amp; SENSORS</p>
         </div>
 
         <div style="padding: 32px;">
@@ -150,16 +150,16 @@ export const sendCustomerInquiryConfirmation = async (customerEmail, customerNam
           </ol>
 
           <p style="font-size: 14px; line-height: 1.7; margin: 0 0 24px;">
-            For urgent requirements, you can reach us directly at <a href="mailto:ORGI@gmail.com" style="color: #000;">ORGI@gmail.com</a>.
+            For urgent requirements, you can reach us directly at <a href="mailto:orginabllab@gmail.com" style="color: #000;">orginabllab@gmail.com</a>.
           </p>
 
           <p style="font-size: 14px; margin: 0;">Best Regards,</p>
-          <p style="font-size: 14px; font-weight: 600; margin: 4px 0 0;">The ORGI Team</p>
+          <p style="font-size: 14px; font-weight: 600; margin: 4px 0 0;">ORGI Instruments &amp; Sensors</p>
         </div>
 
         <div style="background-color: #f9f9f9; padding: 16px; text-align: center;">
           <p style="font-size: 11px; color: #888; margin: 0;">
-            ORGI Instruments & Sensors &middot; ORGIpvtltd.com
+            ORGI Instruments &amp; Sensors &middot; Ambattur, Chennai
           </p>
         </div>
       </div>

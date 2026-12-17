@@ -616,3 +616,687 @@ model Payment {
 
   createdAt DateTime @default(now())
 }
+
+
+// ============================================================================
+// ORGI ENTERPRISE ERP — PROCUREMENT, INVENTORY, SUPPLIERS, AP & ACCOUNTING
+// ============================================================================
+
+model Supplier {
+  id            String   @id @default(cuid())
+  code          String   @unique
+  name          String
+  contactPerson String?
+  email         String?
+  phone         String?
+  address       String?
+  state         String?
+  gstin         String?  @unique
+  pan           String?
+  msmeNumber    String?
+  category      String?
+  paymentTerms  String   @default("Net 30")
+  creditDays    Int      @default(30)
+  status        String   @default("ACTIVE") // ACTIVE, INACTIVE
+  notes         String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  bankAccounts       SupplierBankAccount[]
+  preferredItems     ErpItem[]             @relation("PreferredSupplier")
+  quotations         SupplierQuotation[]
+  purchaseOrders     PurchaseOrder[]
+  goodsReceipts      GoodsReceipt[]
+  purchaseInvoices   PurchaseInvoice[]
+  paymentRequests    PaymentRequest[]
+  supplierPayments   SupplierPayment[]
+  creditNotes        SupplierCreditNote[]
+
+  @@index([status])
+  @@index([name])
+}
+
+model SupplierBankAccount {
+  id            String   @id @default(cuid())
+  supplierId    String
+  supplier      Supplier @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+  bankName      String
+  accountHolder String
+  accountNumber String
+  ifscCode      String
+  branch        String?
+  isPrimary     Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([supplierId])
+}
+
+model ErpItem {
+  id                  String    @id @default(cuid())
+  code                String    @unique
+  sku                 String?   @unique
+  name                String
+  description         String?
+  category            String    // RAW_MATERIAL, COMPONENT, INSTRUMENT, SENSOR, FINISHED_PRODUCT, SPARE_PART, CONSUMABLE, TOOL, EQUIPMENT, FIXED_ASSET
+  manufacturer        String?
+  brand               String?
+  model               String?
+  partNumber          String?
+  barcode             String?
+  uom                 String    @default("NOS")
+  purchaseUom         String?
+  conversionFactor    Decimal   @default(1) @db.Decimal(14, 4)
+  hsnSac              String?
+  gstRate             Decimal   @default(18) @db.Decimal(5, 2)
+  minStock            Decimal   @default(0) @db.Decimal(14, 4)
+  maxStock            Decimal?  @db.Decimal(14, 4)
+  reorderLevel        Decimal   @default(0) @db.Decimal(14, 4)
+  purchasePrice       Decimal   @default(0) @db.Decimal(14, 2)
+  valuationMethod     String    @default("WEIGHTED_AVG") // WEIGHTED_AVG, FIFO, SPECIFIC
+  trackBatch          Boolean   @default(false)
+  trackSerial         Boolean   @default(false)
+  preferredSupplierId String?
+  preferredSupplier   Supplier? @relation("PreferredSupplier", fields: [preferredSupplierId], references: [id])
+  isActive            Boolean   @default(true)
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  warehouseStocks   WarehouseStock[]
+  stockMovements    ErpStockMovement[]
+  requisitionItems  PurchaseRequisitionItem[]
+  quotationItems    SupplierQuotationItem[]
+  poItems           PurchaseOrderItem[]
+  grnItems          GoodsReceiptItem[]
+  invoiceItems      PurchaseInvoiceItem[]
+
+  @@index([category])
+  @@index([isActive])
+}
+
+model Warehouse {
+  id        String   @id @default(cuid())
+  code      String   @unique
+  name      String
+  address   String?
+  isDefault Boolean  @default(false)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  stocks        WarehouseStock[]
+  movements     ErpStockMovement[]
+  goodsReceipts GoodsReceipt[]
+}
+
+model WarehouseStock {
+  id          String    @id @default(cuid())
+  warehouseId String
+  warehouse   Warehouse @relation(fields: [warehouseId], references: [id], onDelete: Cascade)
+  itemId      String
+  item        ErpItem   @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  quantity    Decimal   @default(0) @db.Decimal(14, 4)
+  reservedQty Decimal   @default(0) @db.Decimal(14, 4)
+  avgCost     Decimal   @default(0) @db.Decimal(14, 2)
+  rack        String?
+  bin         String?
+  updatedAt   DateTime  @updatedAt
+
+  @@unique([warehouseId, itemId])
+  @@index([itemId])
+}
+
+model ErpStockMovement {
+  id            String    @id @default(cuid())
+  warehouseId   String
+  warehouse     Warehouse @relation(fields: [warehouseId], references: [id])
+  itemId        String
+  item          ErpItem   @relation(fields: [itemId], references: [id])
+  type          String    // GRN_RECEIPT, ISSUE, TRANSFER_IN, TRANSFER_OUT, ADJUSTMENT_IN, ADJUSTMENT_OUT, RETURN
+  quantity      Decimal   @db.Decimal(14, 4)
+  unitCost      Decimal   @default(0) @db.Decimal(14, 2)
+  referenceType String?   // GRN, WORK_ORDER, ADJUSTMENT, TRANSFER
+  referenceId   String?
+  batchNumber   String?
+  serialNumber  String?
+  notes         String?
+  createdById   String?
+  createdAt     DateTime  @default(now())
+
+  @@index([warehouseId])
+  @@index([itemId])
+  @@index([createdAt])
+}
+
+model PurchaseRequisition {
+  id               String   @id @default(cuid())
+  prNumber         String   @unique
+  requestedById    String
+  department       String?
+  priority         String   @default("NORMAL") // LOW, NORMAL, HIGH, URGENT
+  requiredDate     DateTime?
+  deliveryLocation String?
+  justification    String?
+  status           String   @default("DRAFT") // DRAFT, SUBMITTED, PENDING_APPROVAL, APPROVED, REJECTED, RETURNED_FOR_REVISION, CONVERTED_TO_PO, CANCELLED
+  totalEstimated   Decimal  @default(0) @db.Decimal(14, 2)
+  rejectionReason  String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  items          PurchaseRequisitionItem[]
+  rfqs           Rfq[]
+  purchaseOrders PurchaseOrder[]
+
+  @@index([status])
+  @@index([requestedById])
+}
+
+model PurchaseRequisitionItem {
+  id             String              @id @default(cuid())
+  requisitionId  String
+  requisition    PurchaseRequisition @relation(fields: [requisitionId], references: [id], onDelete: Cascade)
+  itemId         String
+  item           ErpItem             @relation(fields: [itemId], references: [id])
+  quantity       Decimal             @db.Decimal(14, 4)
+  uom            String
+  estimatedPrice Decimal             @default(0) @db.Decimal(14, 2)
+  notes          String?
+
+  @@index([requisitionId])
+}
+
+model Rfq {
+  id            String               @id @default(cuid())
+  rfqNumber     String               @unique
+  requisitionId String?
+  requisition   PurchaseRequisition? @relation(fields: [requisitionId], references: [id])
+  title         String
+  dueDate       DateTime?
+  status        String               @default("OPEN") // OPEN, CLOSED, AWARDED
+  notes         String?
+  createdById   String
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+
+  quotations SupplierQuotation[]
+}
+
+model SupplierQuotation {
+  id               String   @id @default(cuid())
+  rfqId            String?
+  rfq              Rfq?     @relation(fields: [rfqId], references: [id])
+  supplierId       String
+  supplier         Supplier @relation(fields: [supplierId], references: [id])
+  quotationNumber  String
+  validUntil       DateTime?
+  deliveryDays     Int?
+  paymentTerms     String?
+  warranty         String?
+  freightCharges   Decimal  @default(0) @db.Decimal(14, 2)
+  otherCharges     Decimal  @default(0) @db.Decimal(14, 2)
+  subtotal         Decimal  @default(0) @db.Decimal(14, 2)
+  taxAmount        Decimal  @default(0) @db.Decimal(14, 2)
+  grandTotal       Decimal  @default(0) @db.Decimal(14, 2)
+  isSelected       Boolean  @default(false)
+  selectionNotes   String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  items SupplierQuotationItem[]
+
+  @@index([rfqId])
+  @@index([supplierId])
+}
+
+model SupplierQuotationItem {
+  id                  String            @id @default(cuid())
+  supplierQuotationId String
+  supplierQuotation   SupplierQuotation @relation(fields: [supplierQuotationId], references: [id], onDelete: Cascade)
+  itemId              String
+  item                ErpItem           @relation(fields: [itemId], references: [id])
+  quantity            Decimal           @db.Decimal(14, 4)
+  unitPrice           Decimal           @db.Decimal(14, 2)
+  discountPct         Decimal           @default(0) @db.Decimal(5, 2)
+  gstRate             Decimal           @default(18) @db.Decimal(5, 2)
+  lineTotal           Decimal           @db.Decimal(14, 2)
+}
+
+model PurchaseOrder {
+  id              String               @id @default(cuid())
+  poNumber        String               @unique
+  supplierId      String
+  supplier        Supplier             @relation(fields: [supplierId], references: [id])
+  requisitionId   String?
+  requisition     PurchaseRequisition? @relation(fields: [requisitionId], references: [id])
+  status          String               @default("DRAFT") // DRAFT, SUBMITTED, PENDING_APPROVAL, APPROVED, REJECTED, SENT, PARTIALLY_RECEIVED, FULLY_RECEIVED, CLOSED, CANCELLED
+  orderDate       DateTime             @default(now())
+  expectedDate    DateTime?
+  deliveryAddress String?
+  paymentTerms    String?
+  termsConditions String?
+  subtotal        Decimal              @default(0) @db.Decimal(14, 2)
+  discountTotal   Decimal              @default(0) @db.Decimal(14, 2)
+  taxTotal        Decimal              @default(0) @db.Decimal(14, 2)
+  freightCharges  Decimal              @default(0) @db.Decimal(14, 2)
+  otherCharges    Decimal              @default(0) @db.Decimal(14, 2)
+  grandTotal      Decimal              @default(0) @db.Decimal(14, 2)
+  createdById     String
+  approvedById    String?
+  approvedAt      DateTime?
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+
+  items            PurchaseOrderItem[]
+  revisions        PurchaseOrderRevision[]
+  goodsReceipts    GoodsReceipt[]
+  purchaseInvoices PurchaseInvoice[]
+
+  @@index([supplierId])
+  @@index([status])
+}
+
+model PurchaseOrderItem {
+  id              String        @id @default(cuid())
+  purchaseOrderId String
+  purchaseOrder   PurchaseOrder @relation(fields: [purchaseOrderId], references: [id], onDelete: Cascade)
+  itemId          String
+  item            ErpItem       @relation(fields: [itemId], references: [id])
+  quantity        Decimal       @db.Decimal(14, 4)
+  receivedQty     Decimal       @default(0) @db.Decimal(14, 4)
+  unitPrice       Decimal       @db.Decimal(14, 2)
+  discountPct     Decimal       @default(0) @db.Decimal(5, 2)
+  gstRate         Decimal       @default(18) @db.Decimal(5, 2)
+  taxAmount       Decimal       @default(0) @db.Decimal(14, 2)
+  lineTotal       Decimal       @db.Decimal(14, 2)
+}
+
+model PurchaseOrderRevision {
+  id              String        @id @default(cuid())
+  purchaseOrderId String
+  purchaseOrder   PurchaseOrder @relation(fields: [purchaseOrderId], references: [id], onDelete: Cascade)
+  revisionNumber  Int
+  reason          String
+  previousTotal   Decimal       @db.Decimal(14, 2)
+  newTotal        Decimal       @db.Decimal(14, 2)
+  changedById     String
+  createdAt       DateTime      @default(now())
+}
+
+model ApprovalPolicy {
+  id              String   @id @default(cuid())
+  category        String   @unique // REQUISITION, PURCHASE_ORDER, PURCHASE_INVOICE, PAYMENT_REQUEST, EXPENSE
+  mode            String   @default("AMOUNT_BASED") // AMOUNT_BASED, FIXED_SEQUENTIAL, MANUAL_ASSIGNMENT
+  minAmount       Decimal  @default(0) @db.Decimal(14, 2)
+  maxAmount       Decimal? @db.Decimal(14, 2)
+  allowSelfApprove Boolean @default(false)
+  isActive        Boolean  @default(true)
+  updatedAt       DateTime @updatedAt
+}
+
+model ApprovalRequest {
+  id            String    @id @default(cuid())
+  category      String    // REQUISITION, PURCHASE_ORDER, PAYMENT_REQUEST, EXPENSE
+  resourceId    String
+  mode          String
+  amount        Decimal   @db.Decimal(14, 2)
+  requestedById String
+  assignedToId  String?
+  status        String    @default("PENDING") // PENDING, APPROVED, REJECTED, RETURNED_FOR_CORRECTION, CANCELLED, EXECUTED, FAILED
+  revision      Int       @default(1)
+  snapshotJson  String?
+  snapshotHash  String?
+  expiresAt     DateTime?
+  executedAt    DateTime?
+  executionKey  String?   @unique
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  decisions ApprovalDecision[]
+
+  @@index([category, resourceId])
+  @@index([status])
+}
+
+model ApprovalDecision {
+  id                String          @id @default(cuid())
+  approvalRequestId String
+  approvalRequest   ApprovalRequest @relation(fields: [approvalRequestId], references: [id], onDelete: Cascade)
+  decidedById       String
+  decision          String          // APPROVED, REJECTED
+  comments          String?
+  decidedAt         DateTime        @default(now())
+}
+
+model GoodsReceipt {
+  id               String        @id @default(cuid())
+  grnNumber        String        @unique
+  purchaseOrderId  String
+  purchaseOrder    PurchaseOrder @relation(fields: [purchaseOrderId], references: [id])
+  supplierId       String
+  supplier         Supplier      @relation(fields: [supplierId], references: [id])
+  warehouseId      String
+  warehouse        Warehouse     @relation(fields: [warehouseId], references: [id])
+  challanNumber    String?
+  invoiceRef       String?
+  receiptDate      DateTime      @default(now())
+  inspectionStatus String        @default("PENDING") // PENDING, PASSED, PARTIAL, FAILED
+  inspectionNotes  String?
+  receivedById     String
+  createdAt        DateTime      @default(now())
+
+  items            GoodsReceiptItem[]
+  purchaseInvoices PurchaseInvoice[]
+
+  @@index([purchaseOrderId])
+  @@index([supplierId])
+}
+
+model GoodsReceiptItem {
+  id             String       @id @default(cuid())
+  goodsReceiptId String
+  goodsReceipt   GoodsReceipt @relation(fields: [goodsReceiptId], references: [id], onDelete: Cascade)
+  itemId         String
+  item           ErpItem      @relation(fields: [itemId], references: [id])
+  orderedQty     Decimal      @db.Decimal(14, 4)
+  receivedQty    Decimal      @db.Decimal(14, 4)
+  acceptedQty    Decimal      @db.Decimal(14, 4)
+  rejectedQty    Decimal      @default(0) @db.Decimal(14, 4)
+  rejectionReason String?
+  batchNumber    String?
+  serialNumber   String?
+}
+
+model PurchaseInvoice {
+  id                String         @id @default(cuid())
+  internalNumber    String         @unique
+  supplierInvoiceNo String
+  supplierId        String
+  supplier          Supplier       @relation(fields: [supplierId], references: [id])
+  purchaseOrderId   String?
+  purchaseOrder     PurchaseOrder? @relation(fields: [purchaseOrderId], references: [id])
+  goodsReceiptId    String?
+  goodsReceipt      GoodsReceipt?  @relation(fields: [goodsReceiptId], references: [id])
+  invoiceDate       DateTime
+  dueDate           DateTime
+  placeOfSupply     String?
+  reverseCharge     Boolean        @default(false)
+  subtotal          Decimal        @db.Decimal(14, 2)
+  discountTotal     Decimal        @default(0) @db.Decimal(14, 2)
+  taxableValue      Decimal        @db.Decimal(14, 2)
+  cgstAmount        Decimal        @default(0) @db.Decimal(14, 2)
+  sgstAmount        Decimal        @default(0) @db.Decimal(14, 2)
+  igstAmount        Decimal        @default(0) @db.Decimal(14, 2)
+  cessAmount        Decimal        @default(0) @db.Decimal(14, 2)
+  freightCharges    Decimal        @default(0) @db.Decimal(14, 2)
+  roundOff          Decimal        @default(0) @db.Decimal(14, 2)
+  grandTotal        Decimal        @db.Decimal(14, 2)
+  paidAmount        Decimal        @default(0) @db.Decimal(14, 2)
+  outstandingAmount Decimal        @db.Decimal(14, 2)
+  matchingStatus    String         @default("UNMATCHED") // UNMATCHED, TWO_WAY_MATCHED, THREE_WAY_MATCHED, MISMATCH
+  status            String         @default("DRAFT") // DRAFT, VERIFIED, PARTIALLY_PAID, PAID, CANCELLED
+  createdById       String
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+
+  items       PurchaseInvoiceItem[]
+  allocations PaymentAllocation[]
+  creditNotes SupplierCreditNote[]
+
+  @@unique([supplierId, supplierInvoiceNo])
+  @@index([status])
+  @@index([dueDate])
+}
+
+model PurchaseInvoiceItem {
+  id                String          @id @default(cuid())
+  purchaseInvoiceId String
+  purchaseInvoice   PurchaseInvoice @relation(fields: [purchaseInvoiceId], references: [id], onDelete: Cascade)
+  itemId            String
+  item              ErpItem         @relation(fields: [itemId], references: [id])
+  quantity          Decimal         @db.Decimal(14, 4)
+  unitPrice         Decimal         @db.Decimal(14, 2)
+  gstRate           Decimal         @default(18) @db.Decimal(5, 2)
+  taxAmount         Decimal         @default(0) @db.Decimal(14, 2)
+  lineTotal         Decimal         @db.Decimal(14, 2)
+}
+
+model SupplierCreditNote {
+  id                String           @id @default(cuid())
+  creditNoteNumber  String           @unique
+  supplierId        String
+  supplier          Supplier         @relation(fields: [supplierId], references: [id])
+  purchaseInvoiceId String?
+  purchaseInvoice   PurchaseInvoice? @relation(fields: [purchaseInvoiceId], references: [id])
+  amount            Decimal          @db.Decimal(14, 2)
+  reason            String
+  issueDate         DateTime         @default(now())
+  createdAt         DateTime         @default(now())
+}
+
+model PaymentRequest {
+  id            String   @id @default(cuid())
+  requestNumber String   @unique
+  supplierId    String
+  supplier      Supplier @relation(fields: [supplierId], references: [id])
+  amount        Decimal  @db.Decimal(14, 2)
+  paymentMethod String   // BANK_TRANSFER, NEFT, RTGS, IMPS, UPI, CHEQUE, CASH
+  dueDate       DateTime?
+  notes         String?
+  status        String   @default("PENDING_APPROVAL") // PENDING_APPROVAL, APPROVED, REJECTED, PAID
+  requestedById String
+  approvedById  String?
+  approvedAt    DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  payments SupplierPayment[]
+
+  @@index([supplierId])
+  @@index([status])
+}
+
+model SupplierPayment {
+  id               String          @id @default(cuid())
+  paymentNumber    String          @unique
+  paymentRequestId String?
+  paymentRequest   PaymentRequest? @relation(fields: [paymentRequestId], references: [id])
+  supplierId       String
+  supplier         Supplier        @relation(fields: [supplierId], references: [id])
+  amount           Decimal         @db.Decimal(14, 2)
+  paymentDate      DateTime        @default(now())
+  method           String          // BANK_TRANSFER, NEFT, RTGS, IMPS, UPI, CHEQUE, CASH
+  referenceNumber  String?
+  status           String          @default("COMPLETED") // COMPLETED, REVERSED, FAILED
+  notes            String?
+  recordedById     String
+  createdAt        DateTime        @default(now())
+
+  allocations PaymentAllocation[]
+
+  @@index([supplierId])
+}
+
+model PaymentAllocation {
+  id                String          @id @default(cuid())
+  supplierPaymentId String
+  supplierPayment   SupplierPayment @relation(fields: [supplierPaymentId], references: [id], onDelete: Cascade)
+  purchaseInvoiceId String
+  purchaseInvoice   PurchaseInvoice @relation(fields: [purchaseInvoiceId], references: [id])
+  amount            Decimal         @db.Decimal(14, 2)
+  createdAt         DateTime        @default(now())
+
+  @@index([purchaseInvoiceId])
+}
+
+model Expense {
+  id            String   @id @default(cuid())
+  expenseNumber String   @unique
+  category      String
+  payee         String
+  expenseDate   DateTime
+  amount        Decimal  @db.Decimal(14, 2)
+  gstAmount     Decimal  @default(0) @db.Decimal(14, 2)
+  costCenter    String?
+  paymentMethod String
+  description   String?
+  status        String   @default("PENDING_APPROVAL") // PENDING_APPROVAL, APPROVED, REJECTED, POSTED
+  submittedById String
+  approvedById  String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model ChartOfAccount {
+  id        String   @id @default(cuid())
+  code      String   @unique
+  name      String
+  type      String   // ASSET, LIABILITY, EQUITY, INCOME, EXPENSE
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  journalLines JournalLine[]
+}
+
+model JournalEntry {
+  id          String   @id @default(cuid())
+  entryNumber String   @unique
+  postingDate DateTime @default(now())
+  reference   String?
+  sourceType  String?  // PURCHASE_INVOICE, SUPPLIER_PAYMENT, EXPENSE, MANUAL, REVERSAL
+  sourceId    String?
+  narration   String
+  status      String   @default("POSTED") // POSTED, REVERSED
+  createdById String
+  postedById  String?
+  createdAt   DateTime @default(now())
+
+  lines JournalLine[]
+
+  @@index([postingDate])
+  @@index([sourceType, sourceId])
+}
+
+model JournalLine {
+  id             String         @id @default(cuid())
+  journalEntryId String
+  journalEntry   JournalEntry   @relation(fields: [journalEntryId], references: [id], onDelete: Cascade)
+  accountId      String
+  account        ChartOfAccount @relation(fields: [accountId], references: [id])
+  debit          Decimal        @default(0) @db.Decimal(14, 2)
+  credit         Decimal        @default(0) @db.Decimal(14, 2)
+  description    String?
+
+  @@index([accountId])
+}
+
+
+// ============================================================================
+// ORGI ENTERPRISE — GOVERNANCE, EVENT OUTBOX, AUTOMATION & AI ASSISTANT
+// ============================================================================
+
+model BusinessEvent {
+  id            String   @id @default(cuid())
+  eventName     String
+  module        String   // AUTH, CRM, PROCUREMENT, INVENTORY, FINANCE, SERVICE, SYSTEM, AI
+  actorId       String?
+  entityType    String
+  entityId      String
+  severity      String   @default("INFO") // INFO, WARNING, CRITICAL
+  summary       String
+  metadata      String?  // JSON safe metadata
+  correlationId String?
+  createdAt     DateTime @default(now())
+
+  @@index([module])
+  @@index([createdAt])
+}
+
+model EmailDelivery {
+  id                 String    @id @default(cuid())
+  recipient          String
+  subject            String
+  bodyText           String
+  provider           String    @default("RESEND") // RESEND, SMTP
+  providerMessageId  String?   @unique
+  deliveryStatus     String?   // ACCEPTED, DELIVERED, BOUNCED, COMPLAINED
+  lastWebhookEventId String?   @unique
+  status             String    @default("QUEUED") // QUEUED, SENT, FAILED, RETRYING
+  attempts           Int       @default(0)
+  idempotencyKey     String    @unique
+  lastError          String?
+  sentAt             DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  @@index([status])
+}
+
+model AutomationRule {
+  id               String   @id @default(cuid())
+  name             String
+  description      String?
+  module           String   // PROCUREMENT, INVENTORY, FINANCE, CRM, SERVICE
+  triggerType      String   // EVENT_TRIGGERED, SCHEDULED, CONDITION_BASED, THRESHOLD_BASED
+  triggerEvent     String
+  conditionJson    String?
+  actionType       String   // NOTIFY_ADMIN, PREPARE_REQUISITION, CREATE_REMINDER, PREPARE_REPORT
+  requiresApproval Boolean  @default(true)
+  isActive         Boolean  @default(true)
+  lastRunAt        DateTime?
+  createdById      String
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  executions AutomationExecution[]
+}
+
+model AutomationExecution {
+  id                  String         @id @default(cuid())
+  ruleId              String
+  rule                AutomationRule @relation(fields: [ruleId], references: [id], onDelete: Cascade)
+  triggerSource       String
+  conditionsEvaluated String?
+  dataUsed            String?
+  proposedAction      String
+  approvalRequestId   String?
+  status              String         @default("PENDING_APPROVAL") // PENDING_APPROVAL, EXECUTED, FAILED, SKIPPED
+  failureReason       String?
+  correlationId       String?
+  executedAt          DateTime       @default(now())
+
+  @@index([ruleId])
+  @@index([status])
+}
+
+model ScheduledJob {
+  id             String    @id @default(cuid())
+  jobKey         String    @unique
+  name           String
+  cronExpression String
+  timezone       String    @default("Asia/Kolkata")
+  isActive       Boolean   @default(true)
+  nextRunAt      DateTime?
+  lockedUntil    DateTime?
+  lastRunAt      DateTime?
+  lastStatus     String?   // SUCCESS, FAILED
+  lastSummary    String?
+  updatedAt      DateTime  @updatedAt
+}
+
+model AiProposal {
+  id                String   @id @default(cuid())
+  title             String
+  category          String   // PROCUREMENT, INVENTORY, FINANCE, CRM, SERVICE
+  prompt            String
+  analysis          String
+  recommendedAction String
+  dataPeriod        String   @default("Current Live Database")
+  approvalRequestId String?
+  status            String   @default("PENDING_APPROVAL") // PENDING_APPROVAL, APPROVED, REJECTED
+  requestedById     String
+  decidedById       String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([status])
+}

@@ -2,11 +2,16 @@
 import { db } from "@/lib/db";
 import { checkRateLimit } from "@/lib/rateLimit";
 import { headers } from "next/headers";
+import { publishBusinessEvent } from "@/lib/automation/eventBus";
 
 const VALID_SERVICES = [
-  'Industrial Erection', 'Industrial Fabrication', 'Hydraulic & Pneumatic System Overhauling',
-  'Industrial Generator Spare Parts', 'AMC — Annual Maintenance Contract',
-  'Industrial Generator Rental', 'Air Compressor Rental', 'Turbocharger Services', 'Other'
+  'Electrical Measurement Calibration',
+  'Temperature Calibration',
+  'Pressure Instrument Calibration',
+  'Instrument Testing & Inspection',
+  'Technical Support & Field Service',
+  'Annual Calibration Contracts (AMC)',
+  'Other'
 ];
 
 export async function submitInquiry(formData) {
@@ -55,13 +60,13 @@ export async function submitInquiry(formData) {
     const currentYear = new Date().getFullYear();
     const count = await db.inquiry.count();
     let refSeq = count + 1;
-    let referenceNumber = `MEC-REQ-${currentYear}-${String(refSeq).padStart(4, '0')}`;
+    let referenceNumber = `ORGI-REQ-${currentYear}-${String(refSeq).padStart(4, '0')}`;
     while (await db.inquiry.findUnique({ where: { referenceNumber } })) {
       refSeq++;
-      referenceNumber = `MEC-REQ-${currentYear}-${String(refSeq).padStart(4, '0')}`;
+      referenceNumber = `ORGI-REQ-${currentYear}-${String(refSeq).padStart(4, '0')}`;
     }
 
-    await db.inquiry.create({
+    const inquiry = await db.inquiry.create({
       data: {
         referenceNumber,
         name: name.trim(),
@@ -72,6 +77,14 @@ export async function submitInquiry(formData) {
         message: message.trim(),
         status: 'NEW'
       }
+    });
+
+    await publishBusinessEvent({
+      eventName: 'INQUIRY_CREATED',
+      module: 'CRM',
+      entityType: 'INQUIRY',
+      entityId: inquiry.id,
+      summary: `New enquiry ${referenceNumber} submitted by ${name.trim()} for ${service || 'General Instrumentation'}.`,
     });
 
     return { success: true, referenceNumber };

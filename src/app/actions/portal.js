@@ -6,6 +6,7 @@ import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { revalidatePath } from "next/cache";
 
 import { assertPermission } from '@/lib/permissions';
+import { publishBusinessEvent } from '@/lib/automation/eventBus';
 
 /**
  * Helper: Strictly authenticate and retrieve the customer record linked to the session.
@@ -75,7 +76,7 @@ export async function createCustomerServiceRequestAction(formData) {
 
   const currentYear = new Date().getFullYear();
   const count = await db.inquiry.count();
-  const referenceNumber = `MEC-SR-${currentYear}-${String(count + 1).padStart(4, "0")}`;
+  const referenceNumber = `ORGI-SR-${currentYear}-${String(count + 1).padStart(4, "0")}`;
 
   const fullMessage = `${description}${equipmentInfo ? `\n\nRegistered Equipment Details:${equipmentInfo}` : ""}\n\nClient Requested Priority: ${finalPriority}`;
 
@@ -99,7 +100,7 @@ export async function createCustomerServiceRequestAction(formData) {
     // 2. Find administrative users to notify
     const admins = await tx.user.findMany({
       where: {
-        role: { in: ["SUPER_ADMIN", "ADMIN", "MANAGER"] },
+        role: { in: ["ADMIN"] },
       },
       select: { id: true },
     });
@@ -130,6 +131,16 @@ export async function createCustomerServiceRequestAction(formData) {
     });
 
     return inquiry;
+  });
+
+  await publishBusinessEvent({
+    eventName: "PORTAL_SERVICE_REQUEST_CREATED",
+    module: "SERVICE",
+    actorId: customer.userId,
+    entityType: "INQUIRY",
+    entityId: serviceRequest.id,
+    severity: finalPriority === "URGENT" ? "CRITICAL" : "INFO",
+    summary: `${customer.companyName || customer.contactPerson} submitted ${finalPriority} priority service request ${serviceRequest.referenceNumber} (${category}).`,
   });
 
   revalidatePath("/portal");

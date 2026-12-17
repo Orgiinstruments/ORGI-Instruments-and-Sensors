@@ -85,7 +85,6 @@ export default function RegisterPage() {
   const router = useRouter();
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const [googleLoading, setGoogleLoading] = useState(false);
   const [showPw, setShowPw] = useState(false);
   const [showPwConfirm, setShowPwConfirm] = useState(false);
 
@@ -237,11 +236,11 @@ export default function RegisterPage() {
             </FormInput>
 
             <button
-              type="submit" disabled={loading || googleLoading}
+              type="submit" disabled={loading}
               style={{
                 marginTop: '4px', width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
                 padding: '14px 20px', fontSize: '16px', fontWeight: 600, color: BG, background: loading ? '#d4d4d4' : WHITE,
-                border: 'none', borderRadius: '6px', cursor: (loading || googleLoading) ? 'not-allowed' : 'pointer', minHeight: '44px',
+                border: 'none', borderRadius: '6px', cursor: loading ? 'not-allowed' : 'pointer', minHeight: '44px',
               }}
             >
               {loading ? 'Creating account...' : 'Create Account'}

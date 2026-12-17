@@ -7,44 +7,32 @@ import { useGSAP } from '@gsap/react';
 import { gsap } from '@/lib/gsap';
 
 const SERVICE_FIELDS = {
-  'Industrial Generator Rental': [
-    { key: 'powerRequirement', label: 'Power Requirement (kVA)', type: 'text', placeholder: 'e.g. 250 kVA' },
-    { key: 'duration', label: 'Rental Duration', type: 'text', placeholder: 'e.g. 3 months' },
-    { key: 'siteType', label: 'Site Type', type: 'select', options: ['Indoor', 'Outdoor', 'Temporary Site', 'Remote Location'] },
+  'Electrical Measurement Calibration': [
+    { key: 'instrumentType', label: 'Instrument Type', type: 'text', placeholder: 'e.g. Digital Multimeter, Clamp Meter, Insulation Tester' },
+    { key: 'quantity', label: 'Quantity', type: 'text', placeholder: 'e.g. 5 units' },
+    { key: 'serviceLocation', label: 'Service Location', type: 'select', options: ['ORGI Ambattur Lab', 'Customer Site'] },
   ],
-  'Industrial Generator Spare Parts': [
-    { key: 'generatorMake', label: 'Generator Make / Model', type: 'text', placeholder: 'e.g. Cummins C500D5' },
-    { key: 'partDescription', label: 'Part Description', type: 'text', placeholder: 'e.g. Alternator bearing, AVR, control panel' },
-    { key: 'urgency', label: 'Urgency', type: 'select', options: ['Standard', 'Urgent (48h)', 'Critical (Same day)'] },
+  'Temperature Calibration': [
+    { key: 'sensorType', label: 'Sensor / Controller Type', type: 'text', placeholder: 'e.g. RTD Pt100, Thermocouple Type K, PID Controller' },
+    { key: 'tempRange', label: 'Temperature Range', type: 'text', placeholder: 'e.g. 0°C to 400°C' },
+    { key: 'quantity', label: 'Quantity', type: 'text', placeholder: 'e.g. 10 sensors' },
   ],
-  'Hydraulic & Pneumatic System Overhauling': [
-    { key: 'systemType', label: 'System Type', type: 'select', options: ['Hydraulic', 'Pneumatic', 'Both'] },
-    { key: 'cylinderCount', label: 'Number of Cylinders / Actuators', type: 'text', placeholder: 'e.g. 4 cylinders' },
-    { key: 'systemPressure', label: 'System Pressure (bar)', type: 'text', placeholder: 'e.g. 210 bar' },
+  'Pressure Instrument Calibration': [
+    { key: 'gaugeType', label: 'Instrument Type', type: 'text', placeholder: 'e.g. Analog Gauge, Digital Gauge, Pressure Transmitter' },
+    { key: 'pressureRange', label: 'Pressure Range', type: 'text', placeholder: 'e.g. 0 to 10 bar / 0 to 100 kg/cm²' },
+    { key: 'quantity', label: 'Quantity', type: 'text', placeholder: 'e.g. 8 gauges' },
   ],
-  'Industrial Erection': [
-    { key: 'equipmentType', label: 'Equipment Type', type: 'text', placeholder: 'e.g. Press machine, CNC, Conveyor' },
-    { key: 'equipmentWeight', label: 'Equipment Weight (tons)', type: 'text', placeholder: 'e.g. 5 tons' },
-    { key: 'craneAccess', label: 'Crane Access Available?', type: 'select', options: ['Yes', 'No', 'Needs arrangement'] },
+  'Instrument Testing & Inspection': [
+    { key: 'signalType', label: 'Signal / Output Type', type: 'select', options: ['4–20 mA', '0–10 V', 'Relay / Switch', 'Other'] },
+    { key: 'instrumentModel', label: 'Make / Model', type: 'text', placeholder: 'e.g. Model & serial if available' },
   ],
-  'Industrial Fabrication': [
-    { key: 'materialType', label: 'Material Type', type: 'text', placeholder: 'e.g. Mild Steel, Stainless Steel' },
-    { key: 'quantity', label: 'Quantity / Weight', type: 'text', placeholder: 'e.g. 50 units, 2 tons' },
-    { key: 'drawingAvailable', label: 'Drawing Available?', type: 'select', options: ['Yes', 'No', 'Need design support'] },
+  'Technical Support & Field Service': [
+    { key: 'application', label: 'Application / Process', type: 'text', placeholder: 'e.g. Furnace temperature control, hydraulic pressure loop' },
+    { key: 'urgency', label: 'Urgency', type: 'select', options: ['Standard', 'Urgent', 'Scheduled Visit'] },
   ],
-  'AMC — Annual Maintenance Contract': [
-    { key: 'machineCount', label: 'Number of Machines / Systems', type: 'text', placeholder: 'e.g. 3 generators, 5 hydraulic units' },
-    { key: 'serviceFrequency', label: 'Service Frequency', type: 'select', options: ['Monthly', 'Quarterly', 'Half-yearly', 'As needed'] },
-  ],
-  'Air Compressor Rental': [
-    { key: 'cfmRequirement', label: 'CFM Requirement', type: 'text', placeholder: 'e.g. 500 CFM' },
-    { key: 'duration', label: 'Rental Duration', type: 'text', placeholder: 'e.g. 2 months' },
-    { key: 'application', label: 'Application', type: 'text', placeholder: 'e.g. Sandblasting, Pneumatic tools' },
-  ],
-  'Turbocharger Services': [
-    { key: 'turboMake', label: 'Turbo Make / Model', type: 'text', placeholder: 'e.g. Holset HX35, Garrett' },
-    { key: 'engineType', label: 'Engine / Generator Make', type: 'text', placeholder: 'e.g. Cummins 6BT, Kirloskar' },
-    { key: 'issueDescription', label: 'Issue Description', type: 'text', placeholder: 'e.g. Oil leak, excessive smoke, low boost' },
+  'Annual Calibration Contracts (AMC)': [
+    { key: 'instrumentCount', label: 'Approximate Instrument Count', type: 'text', placeholder: 'e.g. 50 instruments across temperature & pressure' },
+    { key: 'frequency', label: 'Preferred Calibration Cycle', type: 'select', options: ['Half-Yearly', 'Annual', 'Quarterly'] },
   ],
 };
 
@@ -63,7 +51,7 @@ const Contact = ({
     email: '',
     phone: '',
     projectLocation: '',
-    serviceRequired: initialService || (services.length > 0 ? services[0].title : 'Industrial Erection'),
+    serviceRequired: initialService || (services.length > 0 ? services[0].title : 'Electrical Measurement Calibration'),
     projectDescription: initialDescription || '',
     expectedTimeline: '',
     preferredContactMethod: 'Email',
@@ -180,7 +168,7 @@ const Contact = ({
           email: '',
           phone: '',
           projectLocation: '',
-          serviceRequired: initialService || (services.length > 0 ? services[0].title : 'Industrial Erection'),
+          serviceRequired: initialService || (services.length > 0 ? services[0].title : 'Electrical Measurement Calibration'),
           projectDescription: '',
           expectedTimeline: '',
           preferredContactMethod: 'Email',
@@ -603,14 +591,12 @@ const Contact = ({
                       ))
                     ) : (
                       <>
-                        <option value="Industrial Erection" style={{ backgroundColor: '#1e293b', color: '#fff' }}>Industrial Erection</option>
-                        <option value="Industrial Fabrication" style={{ backgroundColor: '#1e293b', color: '#fff' }}>Industrial Fabrication</option>
-                        <option value="Hydraulic & Pneumatic System Overhauling" style={{ backgroundColor: '#1e293b', color: '#fff' }}>Hydraulic & Pneumatic System Overhauling</option>
-                        <option value="Industrial Generator Spare Parts" style={{ backgroundColor: '#1e293b', color: '#fff' }}>Industrial Generator Spare Parts</option>
-                        <option value="AMC — Annual Maintenance Contract" style={{ backgroundColor: '#1e293b', color: '#fff' }}>AMC — Annual Maintenance Contract</option>
-                        <option value="Industrial Generator Rental" style={{ backgroundColor: '#1e293b', color: '#fff' }}>Industrial Generator Rental</option>
-                        <option value="Air Compressor Rental" style={{ backgroundColor: '#1e293b', color: '#fff' }}>Air Compressor Rental</option>
-                        <option value="Turbocharger Services" style={{ backgroundColor: '#1e293b', color: '#fff' }}>Turbocharger Services</option>
+                        <option value="Electrical Measurement Calibration" style={{ backgroundColor: '#1e293b', color: '#fff' }}>Electrical Measurement Calibration</option>
+                        <option value="Temperature Calibration" style={{ backgroundColor: '#1e293b', color: '#fff' }}>Temperature Calibration</option>
+                        <option value="Pressure Instrument Calibration" style={{ backgroundColor: '#1e293b', color: '#fff' }}>Pressure Instrument Calibration</option>
+                        <option value="Instrument Testing & Inspection" style={{ backgroundColor: '#1e293b', color: '#fff' }}>Instrument Testing &amp; Inspection</option>
+                        <option value="Technical Support & Field Service" style={{ backgroundColor: '#1e293b', color: '#fff' }}>Technical Support &amp; Field Service</option>
+                        <option value="Annual Calibration Contracts (AMC)" style={{ backgroundColor: '#1e293b', color: '#fff' }}>Annual Calibration Contracts (AMC)</option>
                       </>
                     )}
                     <option value="Other" style={{ backgroundColor: '#1e293b', color: '#fff' }}>Other Solutions</option>

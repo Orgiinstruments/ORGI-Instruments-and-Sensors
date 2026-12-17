@@ -25,6 +25,34 @@ const navGroups = [
     ],
   },
   {
+    label: 'Governance & AI',
+    items: [
+      { href: '/admin/approvals', label: 'Approval Centre', icon: Shield },
+      { href: '/admin/automation', label: 'Automation & Jobs', icon: Zap },
+      { href: '/admin/ai-assistant', label: 'AI Assistant', icon: Activity },
+      { href: '/admin/notifications', label: 'Notifications & Outbox', icon: MessageSquare },
+    ],
+  },
+  {
+    label: 'ERP — Procurement',
+    items: [
+      { href: '/admin/erp', label: 'ERP Dashboard', icon: LayoutDashboard },
+      { href: '/admin/erp/suppliers', label: 'Suppliers', icon: Building2 },
+      { href: '/admin/erp/requisitions', label: 'Requisitions', icon: ClipboardList },
+      { href: '/admin/erp/purchase-orders', label: 'Purchase Orders', icon: FileText },
+      { href: '/admin/erp/grn', label: 'Goods Receipts', icon: Wrench },
+    ],
+  },
+  {
+    label: 'ERP — Inventory & Finance',
+    items: [
+      { href: '/admin/erp/inventory', label: 'Item Master & Stock', icon: Briefcase },
+      { href: '/admin/erp/invoices', label: 'Purchase Invoices', icon: Banknote },
+      { href: '/admin/erp/payments', label: 'Supplier Payments', icon: Banknote },
+      { href: '/admin/erp/accounting', label: 'Accounting & GL', icon: Activity },
+    ],
+  },
+  {
     label: 'Operations',
     items: [
       { href: '/admin/work-orders', label: 'Work Orders', icon: Wrench },

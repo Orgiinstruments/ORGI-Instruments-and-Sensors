@@ -46,7 +46,23 @@ const DROPDOWN_MENUS = {
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [showPortalModal, setShowPortalModal] = useState(false);
+  const logoClickRef = useRef({ count: 0, timer: null });
   const [activeDropdown, setActiveDropdown] = useState(null);
+
+  const handleLogoClick = useCallback((e) => {
+    logoClickRef.current.count += 1;
+    if (logoClickRef.current.timer) clearTimeout(logoClickRef.current.timer);
+    if (logoClickRef.current.count >= 5) {
+      e.preventDefault();
+      logoClickRef.current.count = 0;
+      setShowPortalModal(true);
+      return;
+    }
+    logoClickRef.current.timer = setTimeout(() => {
+      logoClickRef.current.count = 0;
+    }, 1500);
+  }, []);
   const dropdownTimeoutRef = useRef(null);
   const pathname = usePathname();
   const { data: session } = useSession();
@@ -190,7 +206,7 @@ const Navbar = () => {
         <div className="flex items-center justify-between w-full relative z-10">
           <Link
             href="/"
-            onClick={() => isOpen && toggleMenu()}
+            onClick={handleLogoClick}
             className={`flex items-center relative z-[101] -ml-2 sm:-ml-3 md:-ml-4 transition-opacity duration-300 ${isOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
           >
             {/* Official ORGI Logo */}
@@ -436,6 +452,54 @@ const Navbar = () => {
 
       {/* Global Search Modal */}
       <GlobalSearch key={isSearchOpen ? 'open' : 'closed'} isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+
+      {/* Hidden Admin / Staff Portal Modal (5x logo click) */}
+      {showPortalModal && (
+        <div
+          className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+          onClick={() => setShowPortalModal(false)}
+        >
+          <div
+            className="w-full max-w-sm rounded-2xl bg-[#0a1628] border border-white/15 p-6 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between mb-4">
+              <span className="font-heading text-xs uppercase tracking-[0.2em] text-cyan-400">
+                ORGI Internal Access
+              </span>
+              <button
+                type="button"
+                onClick={() => setShowPortalModal(false)}
+                className="text-white/50 hover:text-white transition-colors"
+                aria-label="Close"
+              >
+                <X size={18} />
+              </button>
+            </div>
+            <h3 className="font-heading text-lg font-medium text-white mb-5">
+              Select Portal
+            </h3>
+            <div className="flex flex-col gap-3">
+              <Link
+                href="/admin/login"
+                onClick={() => setShowPortalModal(false)}
+                className="flex items-center justify-between px-4 py-3 rounded-xl bg-white text-black font-heading text-xs font-semibold uppercase tracking-wider hover:bg-cyan-400 transition-colors"
+              >
+                <span>Admin Login</span>
+                <ArrowRight size={15} />
+              </Link>
+              <Link
+                href="/staff/login"
+                onClick={() => setShowPortalModal(false)}
+                className="flex items-center justify-between px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-white font-heading text-xs font-semibold uppercase tracking-wider hover:bg-white/20 transition-colors"
+              >
+                <span>Staff Login</span>
+                <ArrowRight size={15} />
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 };

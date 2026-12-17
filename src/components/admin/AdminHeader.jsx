@@ -29,6 +29,19 @@ const breadcrumbMap = {
   '/admin/users': 'Users',
   '/admin/activity': 'Activity Log',
   '/admin/settings': 'Settings',
+  '/admin/approvals': 'Approval Centre',
+  '/admin/automation': 'Automation & Jobs',
+  '/admin/ai-assistant': 'AI Business Assistant',
+  '/admin/notifications': 'Notifications & Outbox',
+  '/admin/erp': 'Enterprise ERP',
+  '/admin/erp/suppliers': 'ERP Suppliers',
+  '/admin/erp/requisitions': 'Purchase Requisitions',
+  '/admin/erp/purchase-orders': 'Purchase Orders',
+  '/admin/erp/grn': 'Goods Receipts',
+  '/admin/erp/inventory': 'ERP Inventory',
+  '/admin/erp/invoices': 'Purchase Invoices',
+  '/admin/erp/payments': 'Supplier Payments',
+  '/admin/erp/accounting': 'Accounting & GL',
 };
 
 function useLiveTime() {
@@ -46,12 +59,61 @@ export default function AdminHeader({ session, initialNotifications }) {
   const [showNotifs, setShowNotifs] = useState(false);
   const [showUser, setShowUser] = useState(false);
   const [notifications, setNotifications] = useState(initialNotifications ?? []);
+  const [liveToast, setLiveToast] = useState(null);
+  const lastSeenIdRef = useRef(initialNotifications?.[0]?.id || null);
   const notifRef = useRef(null);
   const userRef = useRef(null);
   const pathname = usePathname();
   const time = useLiveTime();
 
   const unreadCount = notifications.filter(n => !n.read).length;
+
+  const getNotifHref = (notif) => {
+    if (notif.entityType === 'INQUIRY' && notif.entityId) return `/admin/inquiries/${notif.entityId}`;
+    if (['PurchaseRequisition', 'PurchaseOrder', 'PaymentRequest', 'AiProposal', 'User'].includes(notif.entityType)) {
+      return '/admin/approvals';
+    }
+    if (notif.entityType === 'GoodsReceipt') return '/admin/erp/grn';
+    if (notif.entityType === 'PurchaseInvoice') return '/admin/erp/invoices';
+    if (notif.entityType === 'SupplierPayment') return '/admin/erp/payments';
+    if (notif.entityType === 'AutomationRule' || notif.entityType === 'ApprovalCentre') return '/admin/automation';
+    return '/admin/notifications';
+  };
+
+  // Real-time instant notification polling (every 5 seconds + on window focus)
+  useEffect(() => {
+    let active = true;
+    const fetchLatest = async () => {
+      try {
+        const res = await fetch('/api/admin/notifications', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!active || !Array.isArray(data.notifications)) return;
+        setNotifications(data.notifications);
+
+        const newest = data.notifications[0];
+        if (newest && !newest.read && newest.id !== lastSeenIdRef.current) {
+          lastSeenIdRef.current = newest.id;
+          setLiveToast(newest);
+          setTimeout(() => {
+            setLiveToast((prev) => (prev?.id === newest.id ? null : prev));
+          }, 7000);
+        } else if (newest && !lastSeenIdRef.current) {
+          lastSeenIdRef.current = newest.id;
+        }
+      } catch {
+        // Ignore transient network errors
+      }
+    };
+
+    const interval = setInterval(fetchLatest, 5000);
+    window.addEventListener('focus', fetchLatest);
+    return () => {
+      active = false;
+      clearInterval(interval);
+      window.removeEventListener('focus', fetchLatest);
+    };
+  }, []);
 
   // Get page title from path
   const getPageTitle = () => {
@@ -156,7 +218,7 @@ export default function AdminHeader({ session, initialNotifications }) {
                         <span className="w-1.5 h-1.5 rounded-full bg-admin-accent mt-1.5 flex-shrink-0" />
                       )}
                       <Link
-                        href={notif.entityType === 'INQUIRY' ? `/admin/inquiries/${notif.entityId}` : '#'}
+                        href={getNotifHref(notif)}
                         className="flex-1 min-w-0"
                         onClick={() => { if (!notif.read) markAsRead(notif.id); setShowNotifs(false); }}
                       >
@@ -264,6 +326,30 @@ export default function AdminHeader({ session, initialNotifications }) {
               </div>
           </div>
       </div>
+
+      {/* Live Real-Time Toast Notification */}
+      {liveToast && (
+        <div className="fixed bottom-5 right-5 z-50 max-w-sm w-full bg-admin-elevated border border-admin-accent/50 rounded-2xl shadow-2xl p-4 flex items-start gap-3 animate-in fade-in slide-in-from-bottom-4">
+          <div className="w-8 h-8 rounded-lg bg-admin-accent/15 flex items-center justify-center text-admin-accent shrink-0">
+            <Bell size={16} />
+          </div>
+          <Link
+            href={getNotifHref(liveToast)}
+            onClick={() => { markAsRead(liveToast.id); setLiveToast(null); }}
+            className="flex-1 min-w-0"
+          >
+            <p className="text-xs font-semibold text-admin-heading truncate">{liveToast.title}</p>
+            <p className="text-[11px] text-admin-muted mt-0.5 line-clamp-2">{liveToast.message}</p>
+          </Link>
+          <button
+            onClick={() => setLiveToast(null)}
+            className="text-admin-muted hover:text-admin-heading text-xs px-1"
+            aria-label="Dismiss notification"
+          >
+            ✕
+          </button>
+        </div>
+      )}
     </header>
   );
 }

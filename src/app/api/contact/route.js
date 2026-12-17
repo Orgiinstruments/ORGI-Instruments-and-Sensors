@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { checkRateLimit } from '@/lib/rateLimit';
 import { logger } from '@/lib/logger';
+import { publishBusinessEvent } from '@/lib/automation/eventBus';
 
 export async function POST(req) {
   try {
@@ -55,9 +56,13 @@ export async function POST(req) {
 
     // Validate service against allowlist
     const VALID_SERVICES = [
-      'Industrial Erection', 'Industrial Fabrication', 'Hydraulic & Pneumatic System Overhauling',
-      'Industrial Generator Spare Parts', 'AMC — Annual Maintenance Contract',
-      'Industrial Generator Rental', 'Air Compressor Rental', 'Turbocharger Services', 'Other'
+      'Electrical Measurement Calibration',
+      'Temperature Calibration',
+      'Pressure Instrument Calibration',
+      'Instrument Testing & Inspection',
+      'Technical Support & Field Service',
+      'Annual Calibration Contracts (AMC)',
+      'Other'
     ];
     if (service && !VALID_SERVICES.includes(service)) {
       return NextResponse.json({ success: false, message: 'Invalid service selection.' }, { status: 400 });
@@ -95,13 +100,13 @@ export async function POST(req) {
     }
 
     // Generate Reference Number with random suffix to prevent enumeration
-    // Example: MEC-REQ-2026-A3F7
+    // Example: ORGI-REQ-2026-A3F7
     const currentYear = new Date().getFullYear();
     const randomSuffix = Math.random().toString(36).substring(2, 6).toUpperCase();
-    let referenceNumber = `MEC-REQ-${currentYear}-${randomSuffix}`;
+    let referenceNumber = `ORGI-REQ-${currentYear}-${randomSuffix}`;
     while (await db.inquiry.findUnique({ where: { referenceNumber } })) {
       const retrySuffix = Math.random().toString(36).substring(2, 6).toUpperCase();
-      referenceNumber = `MEC-REQ-${currentYear}-${retrySuffix}`;
+      referenceNumber = `ORGI-REQ-${currentYear}-${retrySuffix}`;
     }
 
     const newInquiry = await db.inquiry.create({
@@ -131,38 +136,20 @@ export async function POST(req) {
       }
     });
 
-    // Create Notification for SUPER_ADMINs and ADMINs
-    const admins = await db.user.findMany({
-      where: { role: { in: ['SUPER_ADMIN', 'ADMIN'] } },
-      select: { id: true }
+    await publishBusinessEvent({
+      eventName: 'INQUIRY_CREATED',
+      module: 'CRM',
+      entityType: 'INQUIRY',
+      entityId: newInquiry.id,
+      summary: `New inquiry ${referenceNumber} from ${name} (${company || 'Individual'}) for ${service || 'General Instrumentation'}.`,
     });
 
-    if (admins.length > 0) {
-      await db.notification.createMany({
-        data: admins.map(admin => ({
-          userId: admin.id,
-          type: 'INQUIRY_CREATED',
-          title: 'New Service Request',
-          message: `New inquiry received from ${name} (${company || 'Individual'}).`,
-          entityType: 'INQUIRY',
-          entityId: newInquiry.id,
-        }))
-      });
-    }
-
-    // Import email functions dynamically to avoid edge runtime issues if applicable,
-    // or just import at the top. Since it's a Node API route, we can import it.
-    const { sendAdminInquiryNotification, sendCustomerInquiryConfirmation } = await import('@/lib/email');
-    
+    // Send customer auto-reply
+    const { sendCustomerInquiryConfirmation } = await import('@/lib/email');
     try {
-      // 1. Send internal notification to admin
-      await sendAdminInquiryNotification(newInquiry);
-      
-      // 2. Send auto-reply to the customer
       await sendCustomerInquiryConfirmation(email, name, referenceNumber);
     } catch (emailError) {
-      logger.error('Failed to send inquiry emails', emailError, { referenceNumber });
-      // We don't fail the request if the email fails, since the DB record is already saved
+      logger.error('Failed to send customer inquiry confirmation', emailError, { referenceNumber });
     }
 
     return NextResponse.json({ success: true, message: 'Inquiry received', referenceNumber });

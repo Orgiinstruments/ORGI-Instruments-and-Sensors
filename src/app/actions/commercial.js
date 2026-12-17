@@ -6,6 +6,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 
 import { assertPermission } from "@/lib/permissions";
+import { publishBusinessEvent } from "@/lib/automation/eventBus";
 
 
 /**
@@ -182,6 +183,15 @@ export async function createQuotationAction(formData) {
     return quote;
   });
 
+  await publishBusinessEvent({
+    eventName: "QUOTATION_CREATED",
+    module: "CRM",
+    actorId: user.id,
+    entityType: "QUOTATION",
+    entityId: quotation.id,
+    summary: `Quotation ${quotation.quotationNumber} created for ${companyName || customerName} (₹${quotation.grandTotal}).`,
+  });
+
   revalidatePath("/admin/quotations");
   if (inquiryId) revalidatePath(`/admin/inquiries/${inquiryId}`);
 
@@ -250,6 +260,15 @@ export async function updateQuotationStatusAction(quotationId, newStatus) {
         details: `Updated quotation ${quotation.quotationNumber} status from ${quotation.status} to ${newStatus}`,
       },
     });
+  });
+
+  await publishBusinessEvent({
+    eventName: "QUOTATION_STATUS_UPDATED",
+    module: "CRM",
+    actorId: user.id,
+    entityType: "QUOTATION",
+    entityId: quotation.id,
+    summary: `Quotation ${quotation.quotationNumber} status updated from ${quotation.status} to ${newStatus}.`,
   });
 
   revalidatePath(`/admin/quotations/${quotationId}`);
@@ -372,6 +391,15 @@ export async function convertQuotationToWorkOrderAction(quotationId) {
     });
 
     return wo;
+  });
+
+  await publishBusinessEvent({
+    eventName: "WORK_ORDER_CREATED",
+    module: "SERVICE",
+    actorId: user.id,
+    entityType: "WORK_ORDER",
+    entityId: workOrder.id,
+    summary: `Work Order ${workOrder.workOrderNumber} created from quotation.`,
   });
 
   revalidatePath(`/admin/quotations/${quotationId}`);
@@ -513,7 +541,7 @@ export async function generateInvoiceAction({
   // Sequential Invoice Number MEC-INV-YYYY-XXXX
   const currentYear = new Date().getFullYear();
   const invoiceCount = await db.invoice.count();
-  const invoiceNumber = `MEC-INV-${currentYear}-${String(invoiceCount + 1).padStart(4, "0")}`;
+  const invoiceNumber = `ORGI-INV-${currentYear}-${String(invoiceCount + 1).padStart(4, "0")}`;
 
   const invoice = await db.$transaction(async (tx) => {
     const inv = await tx.invoice.create({
@@ -553,6 +581,15 @@ export async function generateInvoiceAction({
     });
 
     return inv;
+  });
+
+  await publishBusinessEvent({
+    eventName: "CUSTOMER_INVOICE_GENERATED",
+    module: "FINANCE",
+    actorId: user.id,
+    entityType: "INVOICE",
+    entityId: invoice.id,
+    summary: `Customer Invoice ${invoice.invoiceNumber} generated for ₹${invoice.grandTotal}.`,
   });
 
   if (workOrderId) revalidatePath(`/admin/work-orders/${workOrderId}`);
@@ -678,6 +715,15 @@ export async function recordInvoicePaymentAction({
       newStatus,
       invoiceNumber: invoice.invoiceNumber,
     };
+  });
+
+  await publishBusinessEvent({
+    eventName: "CUSTOMER_PAYMENT_RECORDED",
+    module: "FINANCE",
+    actorId: user.id,
+    entityType: "INVOICE",
+    entityId: invoiceId,
+    summary: `Customer payment of ₹${numAmount} recorded on invoice ${result.invoiceNumber}. Status: ${result.newStatus}.`,
   });
 
   revalidatePath(`/admin/billing/${invoiceId}`);
