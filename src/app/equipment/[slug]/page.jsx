@@ -28,16 +28,17 @@ export async function generateMetadata({ params }) {
     return { title: 'Equipment Not Found | ORGI' };
   }
 
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://orgiinstrumentsandsensors.vercel.app';
   return {
-    title: `${item.title} (${item.capacityRange}) | ORGI Equipment`,
+    title: `${item.title} (${item.capacityRange}) | ORGI INSTRUMENTS & SENSORS`,
     description: item.shortDescription,
     alternates: {
-      canonical: `https://ORGIpvtltd.com/equipment/${slug}`,
+      canonical: `${siteUrl}/equipment/${slug}`,
     },
     openGraph: {
-      title: `${item.title} | ORGI Instruments & Sensors`,
+      title: `${item.title} | ORGI INSTRUMENTS & SENSORS`,
       description: item.shortDescription,
-      url: `https://ORGIpvtltd.com/equipment/${slug}`,
+      url: `${siteUrl}/equipment/${slug}`,
       type: 'website',
     },
   };

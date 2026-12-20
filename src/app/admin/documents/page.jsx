@@ -12,17 +12,22 @@ export default async function AdminDocumentsPage() {
   const session = await getServerSession(authOptions);
   if (!session) redirect('/admin/login');
 
-  const documents = await db.document.findMany({
-    orderBy: { createdAt: 'desc' },
-    include: {
-      user: {
-        select: { name: true, email: true }
-      },
-      inquiry: {
-        select: { name: true, company: true }
+  let documents;
+  try {
+    documents = await db.document.findMany({
+      orderBy: { createdAt: 'desc' },
+      include: {
+        user: {
+          select: { name: true, email: true }
+        },
+        inquiry: {
+          select: { name: true, company: true }
+        }
       }
-    }
-  });
+    });
+  } catch {
+    documents = [];
+  }
 
   return (
     <div>

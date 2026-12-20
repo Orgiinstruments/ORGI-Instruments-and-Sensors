@@ -37,11 +37,12 @@ export async function generateMetadata({ params }) {
 
   if (!project) return { title: 'Project Not Found | ORGI' };
 
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://orgiinstrumentsandsensors.vercel.app';
   return {
-    title: `${project.title} | ORGI Instruments & Sensors`,
+    title: `${project.title} | ORGI INSTRUMENTS & SENSORS`,
     description: project.description,
     alternates: {
-      canonical: `https://ORGIpvtltd.com/projects/${slug}`,
+      canonical: `${siteUrl}/projects/${slug}`,
     },
     openGraph: {
       title: project.title,

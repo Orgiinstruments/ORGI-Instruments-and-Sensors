@@ -35,46 +35,27 @@ export async function GET(req) {
 
     const whereCreated = dateFilter ? { createdAt: dateFilter } : undefined;
 
-    const [
-      users,
-      customers,
-      inquiries,
-      quotations,
-      workOrders,
-      invoices,
-      payments,
-      erpSuppliers,
-      purchaseRequisitions,
-      purchaseOrders,
-      goodsReceipts,
-      purchaseInvoices,
-      supplierPayments,
-      erpItems,
-      media,
-      documents,
-      settings,
-    ] = await Promise.all([
-      db.user.findMany({
-        where: whereCreated,
-        select: { id: true, name: true, email: true, role: true, emailVerified: true, createdAt: true },
-      }),
-      db.customer.findMany({ where: whereCreated }),
-      db.inquiry.findMany({ where: whereCreated }),
-      db.quotation.findMany({ where: whereCreated, include: { items: true } }),
-      db.workOrder.findMany({ where: whereCreated }),
-      db.invoice.findMany({ where: whereCreated, include: { items: true } }),
-      db.payment.findMany({ where: whereCreated }),
-      db.erpSupplier.findMany({ where: whereCreated }),
-      db.purchaseRequisition.findMany({ where: whereCreated, include: { items: true } }),
-      db.purchaseOrder.findMany({ where: whereCreated, include: { items: true } }),
-      db.goodsReceipt.findMany({ where: whereCreated, include: { items: true } }),
-      db.purchaseInvoice.findMany({ where: whereCreated }),
-      db.supplierPayment.findMany({ where: whereCreated }),
-      db.erpItem.findMany(),
-      db.media.findMany({ where: whereCreated }),
-      db.document.findMany({ where: whereCreated }),
-      db.setting.findMany(),
-    ]);
+    // Fetch sequentially to stay well within Supabase pooler connection limits
+    const users = await db.user.findMany({
+      where: whereCreated,
+      select: { id: true, name: true, email: true, role: true, emailVerified: true, createdAt: true },
+    });
+    const customers = await db.customer.findMany({ where: whereCreated });
+    const inquiries = await db.inquiry.findMany({ where: whereCreated });
+    const quotations = await db.quotation.findMany({ where: whereCreated, include: { items: true } });
+    const workOrders = await db.workOrder.findMany({ where: whereCreated });
+    const invoices = await db.invoice.findMany({ where: whereCreated, include: { items: true } });
+    const payments = await db.payment.findMany({ where: whereCreated });
+    const suppliers = await db.supplier.findMany({ where: whereCreated });
+    const purchaseRequisitions = await db.purchaseRequisition.findMany({ where: whereCreated, include: { items: true } });
+    const purchaseOrders = await db.purchaseOrder.findMany({ where: whereCreated, include: { items: true } });
+    const goodsReceipts = await db.goodsReceipt.findMany({ where: whereCreated, include: { items: true } });
+    const purchaseInvoices = await db.purchaseInvoice.findMany({ where: whereCreated });
+    const supplierPayments = await db.supplierPayment.findMany({ where: whereCreated });
+    const erpItems = await db.erpItem.findMany();
+    const media = await db.media.findMany({ where: whereCreated });
+    const documents = await db.document.findMany({ where: whereCreated });
+    const settings = await db.setting.findMany();
 
     const payload = {
       exportedAt: new Date().toISOString(),
@@ -88,7 +69,7 @@ export async function GET(req) {
         workOrders: workOrders.length,
         invoices: invoices.length,
         payments: payments.length,
-        erpSuppliers: erpSuppliers.length,
+        suppliers: suppliers.length,
         purchaseRequisitions: purchaseRequisitions.length,
         purchaseOrders: purchaseOrders.length,
         goodsReceipts: goodsReceipts.length,
@@ -107,7 +88,7 @@ export async function GET(req) {
         workOrders,
         invoices,
         payments,
-        erpSuppliers,
+        suppliers,
         purchaseRequisitions,
         purchaseOrders,
         goodsReceipts,

@@ -32,7 +32,6 @@ export async function GET() {
     'NEXTAUTH_SECRET',
     'NEXTAUTH_URL',
     'SMTP_USER',
-    'GOOGLE_CLIENT_ID',
   ];
   const missingVars = requiredVars.filter((k) => !process.env[k]);
   if (missingVars.length > 0) {

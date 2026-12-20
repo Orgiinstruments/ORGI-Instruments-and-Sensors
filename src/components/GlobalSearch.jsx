@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useMemo } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Search, X, ArrowRight, Sparkles, Wrench, Factory, Cpu, FileText, CheckCircle2 } from 'lucide-react';
+import { Search, X, ArrowRight, Sparkles, Wrench, Cpu, FileText, CheckCircle2 } from 'lucide-react';
 import { EQUIPMENT_ITEMS } from '@/lib/equipmentData';
 import { DEFAULT_PROJECTS } from '@/data/projectsData';
 

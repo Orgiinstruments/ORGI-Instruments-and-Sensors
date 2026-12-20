@@ -37,7 +37,7 @@ export async function POST(req) {
       isPrivate: false,
     });
 
-    await db.media.create({
+    const media = await db.media.create({
       data: {
         filename,
         url: uploaded.url,
@@ -53,6 +53,7 @@ export async function POST(req) {
       url: uploaded.url,
       provider: uploaded.provider,
       monthFolder: uploaded.monthFolder,
+      media,
     });
   } catch (error) {
     console.error('Error uploading file:', error);

@@ -5,18 +5,20 @@ import { getAllServices } from '@/data/servicesData';
 
 export const revalidate = 60;
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://orgiinstrumentsandsensors.vercel.app';
+
 export const metadata = {
   title: 'Contact Us | ORGI Instruments & Sensors',
   description: 'Request a quotation or technical consultation from ORGI Instruments & Sensors. Phone, email, WhatsApp, and online RFQ form available.',
   openGraph: {
     title: 'Contact Us | ORGI Instruments & Sensors',
     description: 'Request a quotation or technical consultation from ORGI Instruments & Sensors. Phone, email, WhatsApp, and online RFQ form available.',
-    url: 'https://ORGIpvtltd.com/contact',
+    url: `${siteUrl}/contact`,
     images: [{ url: '/images/hero-bg.png', width: 1200, height: 630, alt: 'Contact ORGI' }],
     type: 'website',
   },
   alternates: {
-    canonical: 'https://ORGIpvtltd.com/contact',
+    canonical: `${siteUrl}/contact`,
   },
 };
 

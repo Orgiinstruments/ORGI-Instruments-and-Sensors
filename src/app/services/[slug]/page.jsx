@@ -115,8 +115,8 @@ export default async function ServicePage({ params }) {
     description: service.description,
     provider: {
       '@type': 'Organization',
-      name: 'ORGI Instruments & Sensors',
-      url: 'https://ORGIpvtltd.com',
+      name: 'ORGI INSTRUMENTS & SENSORS',
+      url: process.env.NEXT_PUBLIC_SITE_URL || 'https://orgiinstrumentsandsensors.vercel.app',
     },
     areaServed: 'IN',
     serviceType: service.title,

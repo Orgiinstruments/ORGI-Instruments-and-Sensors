@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { HardDrive, Cloud, Download, Database } from 'lucide-react';
+import Link from 'next/link';
+import { HardDrive, Cloud, Download, Database, ExternalLink } from 'lucide-react';
 
 export default function BackupAndStoragePanel({ storageStatus }) {
   const now = new Date();
@@ -16,7 +17,7 @@ export default function BackupAndStoragePanel({ storageStatus }) {
       </h2>
       <p className="text-xs text-admin-muted mt-3 mb-5 leading-relaxed">
         Structured records are stored in Supabase PostgreSQL. Uploaded files are organized by month (`YYYY-MM`) into{' '}
-        <strong>{storageStatus.googleDriveAccount}</strong>&apos;s 15 GB Google Drive (primary) with Supabase Storage fallback.
+        <strong>{storageStatus.googleDriveAccount}</strong>&apos;s 5 TB Google Drive (primary) with Supabase Storage fallback.
         Download monthly archives to your local hard disk to keep cloud storage free.
       </p>
 
@@ -32,11 +33,19 @@ export default function BackupAndStoragePanel({ storageStatus }) {
         <div className="p-3.5 rounded-md border border-admin-border bg-admin-elevated">
           <div className="flex items-center gap-2 font-semibold text-admin-heading mb-1">
             <Cloud size={14} className="text-blue-400" />
-            Google Drive (15 GB)
+            Google Drive (5 TB)
           </div>
-          <span className={storageStatus.googleDriveConfigured ? 'text-emerald-400 font-medium' : 'text-amber-400 font-medium'}>
+          <span className={storageStatus.googleDriveConfigured ? 'text-emerald-400 font-medium block' : 'text-amber-400 font-medium block'}>
             {storageStatus.googleDriveConfigured ? 'Connected (jkporgi@gmail.com)' : 'Awaiting OAuth Env Keys'}
           </span>
+          <a
+            href="https://drive.google.com/drive/my-drive"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 text-[11px] text-blue-400 hover:underline mt-2"
+          >
+            Open Google Drive <ExternalLink size={11} />
+          </a>
         </div>
 
         <div className="p-3.5 rounded-md border border-admin-border bg-admin-elevated">
@@ -44,10 +53,33 @@ export default function BackupAndStoragePanel({ storageStatus }) {
             <HardDrive size={14} className="text-cyan-400" />
             Supabase Storage
           </div>
-          <span className={storageStatus.supabaseStorageConfigured ? 'text-emerald-400 font-medium' : 'text-amber-400 font-medium'}>
-            {storageStatus.supabaseStorageConfigured ? 'Connected (Bucket Fallback)' : 'Not Configured'}
+          <span className={storageStatus.supabaseStorageConfigured ? 'text-emerald-400 font-medium block' : 'text-amber-400 font-medium block'}>
+            {storageStatus.supabaseStorageConfigured ? 'Connected (orgi-media / orgi-documents)' : 'Not Configured'}
           </span>
+          <a
+            href="https://supabase.com/dashboard/project/shjlvaakamvleieugyyr/storage/buckets"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 text-[11px] text-cyan-400 hover:underline mt-2"
+          >
+            Open Supabase Buckets <ExternalLink size={11} />
+          </a>
         </div>
+      </div>
+
+      <div className="flex flex-wrap gap-3 mb-6">
+        <Link
+          href="/admin/media"
+          className="px-3.5 py-2 rounded-md border border-admin-border bg-admin-elevated text-xs font-medium text-admin-heading hover:border-blue-500 inline-flex items-center gap-1.5"
+        >
+          Open Media Library <ExternalLink size={12} />
+        </Link>
+        <Link
+          href="/admin/documents"
+          className="px-3.5 py-2 rounded-md border border-admin-border bg-admin-elevated text-xs font-medium text-admin-heading hover:border-blue-500 inline-flex items-center gap-1.5"
+        >
+          Open Document Vault <ExternalLink size={12} />
+        </Link>
       </div>
 
       <div className="flex flex-col sm:flex-row sm:items-end gap-4 pt-4 border-t border-admin-border">

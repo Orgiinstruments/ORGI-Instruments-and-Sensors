@@ -6,9 +6,14 @@ export const metadata = {
 };
 
 export default async function AdminMediaPage() {
-  const mediaFiles = await db.media.findMany({
-    orderBy: { createdAt: 'desc' }
-  });
+  let mediaFiles;
+  try {
+    mediaFiles = await db.media.findMany({
+      orderBy: { createdAt: 'desc' }
+    });
+  } catch {
+    mediaFiles = [];
+  }
 
   return (
     <div>

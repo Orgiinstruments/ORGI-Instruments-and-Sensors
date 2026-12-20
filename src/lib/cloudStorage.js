@@ -55,6 +55,24 @@ async function getOrCreateDriveSubfolder(drive, parentId, folderName) {
   return created.data.id;
 }
 
+async function resolveDriveRootFolder(drive, configuredFolderId) {
+  if (configuredFolderId) {
+    try {
+      const existing = await drive.files.get({
+        fileId: configuredFolderId,
+        fields: 'id, trashed',
+      });
+      if (existing?.data?.id && !existing.data.trashed) {
+        return existing.data.id;
+      }
+    } catch {
+      // With drive.file scope, manually created folders may not be visible to this app.
+      // Fall through to an app-owned ORGI-ERP-Files folder.
+    }
+  }
+  return getOrCreateDriveSubfolder(drive, null, 'ORGI-ERP-Files');
+}
+
 export async function uploadToGoogleDrive({ buffer, filename, mimeType, isPrivate = false }) {
   const oauth2Client = new google.auth.OAuth2(
     process.env.GOOGLE_DRIVE_CLIENT_ID,
@@ -65,7 +83,7 @@ export async function uploadToGoogleDrive({ buffer, filename, mimeType, isPrivat
   });
 
   const drive = google.drive({ version: 'v3', auth: oauth2Client });
-  const rootFolderId = process.env.GOOGLE_DRIVE_FOLDER_ID || null;
+  const rootFolderId = await resolveDriveRootFolder(drive, process.env.GOOGLE_DRIVE_FOLDER_ID || null);
   const monthFolder = getMonthFolderName();
   const targetFolderId = await getOrCreateDriveSubfolder(drive, rootFolderId, monthFolder);
 

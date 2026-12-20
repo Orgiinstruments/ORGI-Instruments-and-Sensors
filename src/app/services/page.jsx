@@ -6,17 +6,19 @@ import { getAllServices } from '@/data/servicesData';
 
 export const revalidate = 60;
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://orgiinstrumentsandsensors.vercel.app';
+
 export const metadata = {
-  title: 'Our Services | ORGI Instruments & Sensors',
-  description: 'Explore ORGI Instruments & Sensors services — electrical measurement calibration, temperature calibration, pressure instrument calibration, instrument testing, and technical support.',
+  title: 'Calibration Services (CC-2554) | ORGI INSTRUMENTS & SENSORS',
+  description: 'NABL Accredited Calibration Laboratory (CC-2554) offering Electro Technical Calibration, Mechanical Calibration, and Thermal Calibration AT LAB/SITE.',
   openGraph: {
-    title: 'Our Services | ORGI Instruments & Sensors',
-    description: 'Explore ORGI Instruments & Sensors services — electrical, temperature, and pressure calibration, instrument testing, and technical support.',
-    images: [{ url: '/images/hero-bg.png', width: 1200, height: 630, alt: 'ORGI Instruments & Sensors Services' }],
+    title: 'Calibration Services (CC-2554) | ORGI INSTRUMENTS & SENSORS',
+    description: 'Electro Technical, Mechanical, and Thermal Calibration services AT LAB/SITE (CC-2554).',
+    images: [{ url: '/images/hero-bg.png', width: 1200, height: 630, alt: 'ORGI INSTRUMENTS & SENSORS Calibration Services' }],
     type: 'website',
   },
   alternates: {
-    canonical: 'https://ORGIpvtltd.com/services',
+    canonical: `${siteUrl}/services`,
   },
 };
 

@@ -5,18 +5,20 @@ import { getAllServices } from '@/data/servicesData';
 
 export const revalidate = 60;
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://orgiinstrumentsandsensors.vercel.app';
+
 export const metadata = {
   title: 'Capabilities | ORGI Instruments & Sensors',
   description: 'NABL Accredited Calibration Lab (CC-2554) capabilities across Electro Technical, Mechanical, and Thermal calibration, thermocouples, and industrial heating products.',
   openGraph: {
     title: 'Capabilities | ORGI Instruments & Sensors',
     description: 'NABL Accredited Calibration Lab (CC-2554) capabilities across Electro Technical, Mechanical, and Thermal calibration, thermocouples, and industrial heating products.',
-    url: 'https://ORGIpvtltd.com/capabilities',
+    url: `${siteUrl}/capabilities`,
     images: [{ url: '/images/hero-bg.png', width: 1200, height: 630, alt: 'ORGI Capabilities' }],
     type: 'website',
   },
   alternates: {
-    canonical: 'https://ORGIpvtltd.com/capabilities',
+    canonical: `${siteUrl}/capabilities`,
   },
 };
 
@@ -24,7 +26,7 @@ const CAPABILITY_MATRIX = [
   {
     icon: Zap,
     service: 'Electro Technical Lab (AT LAB/SITE)',
-    slug: 'electrical-measurement-calibration',
+    slug: 'electro-technical-calibration',
     sections: [
       { heading: 'Source Ranges', items: ['DC Voltage: 1 mV to 1000 V', 'DC Current: 10 µA to 10 A', 'AC Voltage: 10 mV to 1000 V', 'AC Current: 100 µA to 10 A', 'Resistance: 1 Ω to 24 MΩ', 'Frequency: 10 Hz to 10 kHz'] },
       { heading: 'Measure Ranges', items: ['DC Voltage: 1 mV to 1000 V', 'DC Current: 10 µA to 10 A', 'AC Voltage: 10 mV to 750 V', 'AC Current: 1 mA to 10 A', 'Resistance: 1 Ω to 100 MΩ', 'Frequency: 10 Hz to 10 kHz'] },
@@ -35,7 +37,7 @@ const CAPABILITY_MATRIX = [
   {
     icon: Gauge,
     service: 'Mechanical Lab (AT LAB/SITE)',
-    slug: 'pressure-instrument-calibration',
+    slug: 'mechanical-calibration',
     sections: [
       { heading: 'Hydraulic Pressure', items: ['Range: 0 to 700 BAR', 'AT LAB / AT SITE calibration'] },
       { heading: 'Pneumatic Pressure', items: ['Range: -0.85 to 10 BAR', 'AT LAB / AT SITE calibration'] },
@@ -46,7 +48,7 @@ const CAPABILITY_MATRIX = [
   {
     icon: Thermometer,
     service: 'Thermal Lab (AT LAB/SITE)',
-    slug: 'temperature-calibration',
+    slug: 'thermal-calibration',
     sections: [
       { heading: 'Temperature Range', items: ['-15°C to 1200°C', 'With or without Indicator / Controller', 'Temperature Gauges'] },
       { heading: 'Sensors Covered', items: ['RTD Sensors', 'Thermocouples', 'Thermistors'] },
@@ -57,7 +59,7 @@ const CAPABILITY_MATRIX = [
   {
     icon: Flame,
     service: 'Thermocouples & Industrial Heating Products',
-    slug: 'temperature-calibration',
+    slug: 'thermal-calibration',
     sections: [
       { heading: 'Thermocouples', items: ['Types J, K, R, N, and S', 'Wire diameter dependent max temp'] },
       { heading: 'Immersion & Tank Heaters', items: ['Cartridge Heaters', 'Alkaline Heaters', 'Water / Oil Immersion Heaters'] },

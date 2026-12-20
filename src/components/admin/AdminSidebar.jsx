@@ -72,7 +72,12 @@ const navGroups = [
   {
     label: 'Content & Media',
     items: [
+      { href: '/admin/content', label: 'Global Content', icon: FileText },
       { href: '/admin/services', label: 'Services Config', icon: Zap },
+      { href: '/admin/industries', label: 'Industries', icon: Building2 },
+      { href: '/admin/certifications', label: 'Certifications', icon: Shield },
+      { href: '/admin/media', label: 'Media Library', icon: Briefcase },
+      { href: '/admin/documents', label: 'Document Vault', icon: ClipboardList },
       { href: '/admin/testimonials', label: 'Testimonials', icon: MessageSquare },
     ],
     adminOnly: true,
@@ -91,7 +96,7 @@ export default function AdminSidebar({ user }) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
-  const role = user?.role || 'VIEWER';
+  const role = user?.role || 'STAFF';
   const isAdmin = role === 'SUPER_ADMIN' || role === 'ADMIN';
 
   const [prevPathname, setPrevPathname] = useState(pathname);

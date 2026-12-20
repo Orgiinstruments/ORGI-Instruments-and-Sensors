@@ -2,11 +2,8 @@
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { 
-  Zap, 
   Thermometer,
-  Gauge,
   Flame,
-  Sliders,
   Settings,
   Search, 
   ChevronRight, 

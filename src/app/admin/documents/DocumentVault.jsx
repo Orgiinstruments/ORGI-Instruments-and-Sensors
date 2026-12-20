@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from 'react';
-import { Upload, Trash2, FileText, Download, Shield } from 'lucide-react';
+import { Upload, Trash2, FileText, ExternalLink, Shield, Cloud, HardDrive } from 'lucide-react';
+import { getStorageInfo, getAdminFileOpenUrl } from '@/lib/storageMeta';
 
 export default function DocumentVault({ initialDocuments }) {
   const [documents, setDocuments] = useState(initialDocuments);
@@ -32,11 +33,13 @@ export default function DocumentVault({ initialDocuments }) {
       });
 
       if (!res.ok) throw new Error('Upload failed');
-      
+
       const data = await res.json();
-      setDocuments([data.document, ...documents]);
+      if (data.document) {
+        setDocuments([data.document, ...documents]);
+      }
     } catch {
-      setUploadError('Document upload is restricted in the current storage configuration.');
+      setUploadError('Document upload failed. Please check cloud storage configuration.');
     } finally {
       setIsUploading(false);
     }
@@ -49,25 +52,27 @@ export default function DocumentVault({ initialDocuments }) {
 
   return (
     <div className="bg-admin-surface/[0.02] border border-white/5 p-8 rounded-lg">
-      <div className="flex justify-between items-center mb-8 border-b border-white/10 pb-4">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-8 border-b border-white/10 pb-4">
         <div>
           <h2 className="text-xl font-heading font-light text-white flex items-center gap-2">
             <Shield size={20} className="text-accent" /> Document Vault
           </h2>
-          <p className="text-secondary text-sm mt-1">Private storage for NDAs, compliance certificates, and client files.</p>
+          <p className="text-secondary text-sm mt-1">
+            Private cloud storage with exact location tracking (Google Drive, Supabase Storage, or Local Disk) and direct links.
+          </p>
         </div>
         <div>
           <input
             type="file"
             id="file-upload"
             className="hidden"
-            accept=".pdf,.doc,.docx,.xls,.xlsx"
+            accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.webp"
             onChange={handleUpload}
             disabled={isUploading}
           />
-          <label 
+          <label
             htmlFor="file-upload"
-            className={`flex items-center gap-2 bg-accent text-white px-4 py-2 rounded-lg text-sm font-heading tracking-widest uppercase hover:bg-admin-surface hover:text-admin-heading transition-colors cursor-pointer ${isUploading ? 'opacity-50 cursor-wait' : ''}`}
+            className={`inline-flex items-center gap-2 bg-accent text-white px-4 py-2 rounded-lg text-sm font-heading tracking-widest uppercase hover:bg-admin-surface hover:text-admin-heading transition-colors cursor-pointer ${isUploading ? 'opacity-50 cursor-wait' : ''}`}
           >
             <Upload size={16} /> {isUploading ? 'Uploading...' : 'Upload Secure File'}
           </label>
@@ -91,6 +96,7 @@ export default function DocumentVault({ initialDocuments }) {
             <thead>
               <tr className="border-b border-white/10 text-secondary text-xs uppercase tracking-widest font-heading">
                 <th className="pb-4 font-normal">Document</th>
+                <th className="pb-4 font-normal">Storage Location</th>
                 <th className="pb-4 font-normal">Category</th>
                 <th className="pb-4 font-normal">Size</th>
                 <th className="pb-4 font-normal">Date</th>
@@ -98,52 +104,68 @@ export default function DocumentVault({ initialDocuments }) {
               </tr>
             </thead>
             <tbody>
-              {documents.map((doc) => (
-                <tr key={doc.id} className="border-b border-white/5 hover:bg-admin-surface/[0.02] transition-colors">
-                  <td className="py-4">
-                    <div className="flex items-center gap-4">
-                      <div className="w-10 h-10 rounded bg-admin-surface/5 flex items-center justify-center border border-white/10">
-                        <FileText size={18} className="text-accent" />
+              {documents.map((doc) => {
+                const storage = getStorageInfo(doc.key, doc.url);
+                const openHref = getAdminFileOpenUrl('document', doc.id);
+
+                return (
+                  <tr key={doc.id} className="border-b border-white/5 hover:bg-admin-surface/[0.02] transition-colors">
+                    <td className="py-4 pr-4">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded bg-admin-surface/5 flex items-center justify-center border border-white/10 shrink-0">
+                          <FileText size={18} className="text-accent" />
+                        </div>
+                        <div className="min-w-0">
+                          <div className="text-white font-medium text-sm truncate max-w-[220px]" title={doc.filename}>
+                            {doc.filename}
+                          </div>
+                          {doc.inquiry && (
+                            <div className="text-xs text-secondary mt-0.5">Client: {doc.inquiry.name}</div>
+                          )}
+                        </div>
                       </div>
-                      <div>
-                        <div className="text-white font-medium text-sm">{doc.filename}</div>
-                        {doc.inquiry && (
-                          <div className="text-xs text-secondary mt-1">Client: {doc.inquiry.name}</div>
-                        )}
+                    </td>
+                    <td className="py-4 pr-4">
+                      <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border text-[10px] font-medium ${storage.badgeClass}`}>
+                        {storage.provider === 'local' ? <HardDrive size={11} /> : <Cloud size={11} />}
+                        {storage.label}
+                      </span>
+                      <div className="text-[10px] text-secondary mt-1 truncate max-w-[200px]" title={storage.location}>
+                        {storage.location}
                       </div>
-                    </div>
-                  </td>
-                  <td className="py-4 text-sm text-secondary">
-                    <span className="px-2 py-1 bg-admin-surface/5 border border-white/10 rounded-full text-[10px] uppercase tracking-widest font-heading">
-                      {doc.category}
-                    </span>
-                  </td>
-                  <td className="py-4 text-sm text-secondary">
-                    {(doc.size / 1024).toFixed(1)} KB
-                  </td>
-                  <td className="py-4 text-sm text-secondary">
-                    {new Date(doc.createdAt).toLocaleDateString()}
-                  </td>
-                  <td className="py-4 text-right">
-                    <div className="flex items-center justify-end gap-3">
-                      <a 
-                        href={doc.url} 
-                        target="_blank" 
-                        rel="noreferrer"
-                        className="text-secondary hover:text-white transition-colors flex items-center gap-2 text-xs uppercase tracking-widest font-heading"
-                      >
-                        <Download size={14} /> Download
-                      </a>
-                      <button 
-                        onClick={() => handleDelete(doc.id)}
-                        className="text-red-400 hover:text-red-300 transition-colors flex items-center gap-2 text-xs uppercase tracking-widest font-heading ml-4"
-                      >
-                        <Trash2 size={14} /> Delete
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
+                    </td>
+                    <td className="py-4 pr-4 text-sm text-secondary">
+                      <span className="px-2 py-1 bg-admin-surface/5 border border-white/10 rounded-full text-[10px] uppercase tracking-widest font-heading">
+                        {doc.category}
+                      </span>
+                    </td>
+                    <td className="py-4 pr-4 text-sm text-secondary whitespace-nowrap">
+                      {(doc.size / 1024).toFixed(1)} KB
+                    </td>
+                    <td className="py-4 pr-4 text-sm text-secondary whitespace-nowrap">
+                      {new Date(doc.createdAt).toLocaleDateString()}
+                    </td>
+                    <td className="py-4 text-right whitespace-nowrap">
+                      <div className="flex items-center justify-end gap-3">
+                        <a
+                          href={openHref}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-blue-400 hover:text-blue-300 transition-colors inline-flex items-center gap-1.5 text-xs uppercase tracking-widest font-heading"
+                        >
+                          <ExternalLink size={14} /> Open File
+                        </a>
+                        <button
+                          onClick={() => handleDelete(doc.id)}
+                          className="text-red-400 hover:text-red-300 transition-colors inline-flex items-center gap-1.5 text-xs uppercase tracking-widest font-heading ml-2"
+                        >
+                          <Trash2 size={14} /> Delete
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>

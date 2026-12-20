@@ -1,0 +1,20 @@
+name: Supabase Keep-Alive
+
+on:
+  schedule:
+    # Runs every 2 days at 04:00 UTC (09:30 AM IST) — well within Supabase's 7-day free-tier pause window
+    - cron: '0 4 */2 * *'
+  workflow_dispatch:
+
+jobs:
+  ping-supabase:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping ORGI Health Endpoint (triggers DB SELECT 1)
+        run: |
+          RESPONSE=$(curl -sS -w "\n%{http_code}" "https://orgiinstrumentsandsensors.vercel.app/api/health")
+          BODY=$(echo "$RESPONSE" | sed '$d')
+          CODE=$(echo "$RESPONSE" | tail -n1)
+          echo "HTTP Status: $CODE"
+          echo "Body: $BODY"
+          test "$CODE" -eq 200 -o "$CODE" -eq 503

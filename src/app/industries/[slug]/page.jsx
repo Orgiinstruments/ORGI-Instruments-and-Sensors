@@ -92,11 +92,12 @@ export async function generateMetadata({ params }) {
 
   if (!industry) return { title: 'Industry Not Found' };
 
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://orgiinstrumentsandsensors.vercel.app';
   return {
-    title: `${industry.title} | ORGI Instruments & Sensors`,
+    title: `${industry.title} | ORGI INSTRUMENTS & SENSORS`,
     description: industry.description,
     alternates: {
-      canonical: `https://ORGIpvtltd.com/industries/${slug}`,
+      canonical: `${siteUrl}/industries/${slug}`,
     },
     openGraph: {
       title: `${industry.title} | ORGI`,

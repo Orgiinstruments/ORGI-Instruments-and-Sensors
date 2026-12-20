@@ -5,18 +5,20 @@ import { DEFAULT_PROJECTS } from '@/data/projectsData';
 
 export const revalidate = 60;
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://orgiinstrumentsandsensors.vercel.app';
+
 export const metadata = {
-  title: 'Projects | ORGI Instruments & Sensors',
-  description: 'View ORGI project portfolio — industrial fabrication, erection, maintenance, power, and hydraulic projects across Tamil Nadu and South India.',
+  title: 'Projects & Capabilities | ORGI INSTRUMENTS & SENSORS',
+  description: 'ORGI INSTRUMENTS & SENSORS — NABL Accredited Calibration Laboratory (CC-2554) capabilities across Electro Technical, Mechanical, and Thermal Calibration, Thermocouples, and Industrial Heating Products.',
   openGraph: {
-    title: 'Projects | ORGI Instruments & Sensors',
-    description: 'View ORGI project portfolio — industrial fabrication, erection, maintenance, power, and hydraulic projects across Tamil Nadu and South India.',
-    url: 'https://ORGIpvtltd.com/projects',
-    images: [{ url: '/images/hero-bg.png', width: 1200, height: 630, alt: 'ORGI Projects' }],
+    title: 'Projects & Capabilities | ORGI INSTRUMENTS & SENSORS',
+    description: 'NABL Accredited Calibration Laboratory (CC-2554) capabilities across Electro Technical, Mechanical, and Thermal Calibration.',
+    url: `${siteUrl}/projects`,
+    images: [{ url: '/images/hero-bg.png', width: 1200, height: 630, alt: 'ORGI Projects & Capabilities' }],
     type: 'website',
   },
   alternates: {
-    canonical: 'https://ORGIpvtltd.com/projects',
+    canonical: `${siteUrl}/projects`,
   },
 };
 
