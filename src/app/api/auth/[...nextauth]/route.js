@@ -3,7 +3,7 @@ import CredentialsProvider from "next-auth/providers/credentials";
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import { db } from "@/lib/db";
 import bcrypt from "bcryptjs";
-import { checkRateLimit } from "@/lib/rateLimit";
+import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 import { logger } from "@/lib/logger";
 
 export const authOptions = {
@@ -138,10 +138,10 @@ export const GET = async (req, ctx) => {
 };
 
 export const POST = async (req, ctx) => {
-  const ip = req.headers.get('x-forwarded-for') || req.ip || '127.0.0.1';
+  const ip = getClientIp(req);
   
-  // Rate limit: 10 requests per 5 minutes for Auth API
-  if (!checkRateLimit(ip, 10, 5 * 60 * 1000)) {
+  // Rate limit: 30 requests per 1 minute for Auth API
+  if (!checkRateLimit(`auth:${ip}`, 30, 60 * 1000)) {
     logger.warn('Rate limit exceeded on Auth API', { ip });
     return new Response(JSON.stringify({ error: 'Too many requests. Please try again later.' }), { 
       status: 429,

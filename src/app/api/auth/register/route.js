@@ -1,16 +1,16 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import bcrypt from 'bcryptjs';
-import { checkRateLimit } from '@/lib/rateLimit';
+import { checkRateLimit, getClientIp } from '@/lib/rateLimit';
 import { logger } from '@/lib/logger';
 import { publishBusinessEvent } from '@/lib/automation/eventBus';
 
 export async function POST(req) {
   try {
-    const ip = req.headers.get('x-forwarded-for') || req.ip || '127.0.0.1';
+    const ip = getClientIp(req);
     
-    // Rate limit: 3 requests per 10 minutes for Registration API
-    if (!checkRateLimit(ip, 3, 10 * 60 * 1000)) {
+    // Rate limit: 15 requests per 1 minute for Registration API
+    if (!checkRateLimit(`register:${ip}`, 15, 60 * 1000)) {
       logger.warn('Rate limit exceeded on Registration API', { ip });
       return NextResponse.json({ message: 'Too many requests. Please try again later.' }, { status: 429 });
     }

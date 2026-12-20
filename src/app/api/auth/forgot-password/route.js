@@ -2,15 +2,15 @@ import { NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { randomUUID } from 'crypto';
 import { sendPasswordResetEmail } from '@/lib/email';
-import { checkRateLimit } from '@/lib/rateLimit';
+import { checkRateLimit, getClientIp } from '@/lib/rateLimit';
 import { logger } from '@/lib/logger';
 
 export async function POST(req) {
   try {
-    const ip = req.headers.get('x-forwarded-for') || req.ip || '127.0.0.1';
+    const ip = getClientIp(req);
     
-    // Rate limit: 3 requests per 15 minutes for Forgot Password API
-    if (!checkRateLimit(ip, 3, 15 * 60 * 1000)) {
+    // Rate limit: 10 requests per 1 minute for Forgot Password API
+    if (!checkRateLimit(`forgot:${ip}`, 10, 60 * 1000)) {
       logger.warn('Rate limit exceeded on Forgot Password API', { ip });
       return NextResponse.json({ message: 'Too many requests. Please try again later.' }, { status: 429 });
     }

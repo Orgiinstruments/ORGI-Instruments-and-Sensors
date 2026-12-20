@@ -8,30 +8,43 @@ function evictExpired() {
   const now = Date.now();
   if (now - lastCleanup < CLEANUP_INTERVAL_MS) return;
   lastCleanup = now;
-  for (const [ip, record] of rateLimitCache) {
-    if (now > record.resetTime) rateLimitCache.delete(ip);
+  for (const [key, record] of rateLimitCache) {
+    if (now > record.resetTime) rateLimitCache.delete(key);
   }
 }
 
 /**
- * Checks if a given IP has exceeded its rate limit.
- * @param {string} ip - The IP address of the client.
+ * Extracts the client IP address safely behind Vercel/reverse proxies.
+ */
+export function getClientIp(req) {
+  const forwarded = req?.headers?.get?.('x-forwarded-for');
+  if (forwarded) {
+    const first = forwarded.split(',')[0]?.trim();
+    if (first) return first;
+  }
+  return req?.headers?.get?.('x-real-ip') || req?.ip || '127.0.0.1';
+}
+
+/**
+ * Checks if a given key (e.g. `auth:1.2.3.4`) has exceeded its rate limit.
+ * @param {string} key - Namespaced rate limit key or IP address.
  * @param {number} maxRequests - Maximum allowed requests in the time window.
  * @param {number} windowMs - The time window in milliseconds.
- * @returns {boolean} - Returns true if the request is allowed, false if rate limited.
+ * @returns {boolean} - Returns true if allowed, false if rate limited.
  */
-export function checkRateLimit(ip, maxRequests = 5, windowMs = 60 * 1000) {
+export function checkRateLimit(key, maxRequests = 5, windowMs = 60 * 1000) {
   evictExpired();
   const now = Date.now();
+  const bucketKey = String(key || 'anonymous');
 
-  if (!rateLimitCache.has(ip)) {
-    rateLimitCache.set(ip, { count: 1, resetTime: now + windowMs });
+  if (!rateLimitCache.has(bucketKey)) {
+    rateLimitCache.set(bucketKey, { count: 1, resetTime: now + windowMs });
     return true;
   }
 
-  const record = rateLimitCache.get(ip);
+  const record = rateLimitCache.get(bucketKey);
   if (now > record.resetTime) {
-    rateLimitCache.set(ip, { count: 1, resetTime: now + windowMs });
+    rateLimitCache.set(bucketKey, { count: 1, resetTime: now + windowMs });
     return true;
   }
 

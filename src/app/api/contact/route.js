@@ -1,14 +1,14 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/lib/db';
-import { checkRateLimit } from '@/lib/rateLimit';
+import { checkRateLimit, getClientIp } from '@/lib/rateLimit';
 import { logger } from '@/lib/logger';
 import { publishBusinessEvent } from '@/lib/automation/eventBus';
 
 export async function POST(req) {
   try {
-    const ip = req.headers.get('x-forwarded-for') || req.ip || '127.0.0.1';
-    // Rate limit: 5 requests per 1 minute for contact API
-    if (!checkRateLimit(ip, 5, 60 * 1000)) {
+    const ip = getClientIp(req);
+    // Rate limit: 15 requests per 1 minute for contact API
+    if (!checkRateLimit(`contact:${ip}`, 15, 60 * 1000)) {
       logger.warn('Rate limit exceeded on Contact API', { ip });
       return NextResponse.json({ success: false, message: 'Too many requests. Please try again later.' }, { status: 429 });
     }
