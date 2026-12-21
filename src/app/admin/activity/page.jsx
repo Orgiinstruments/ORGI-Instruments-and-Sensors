@@ -11,8 +11,8 @@ export const metadata = {
 export default async function AdminActivityPage() {
   const session = await getServerSession(authOptions);
   
-  if (!session || (session.user.role !== 'SUPER_ADMIN' && session.user.role !== 'ADMIN')) {
-    redirect('/admin/dashboard');
+  if (!session || session.user.role !== 'ADMIN' || session.user.email?.toLowerCase() !== 'jkporgi@gmail.com') {
+    redirect('/admin/login');
   }
 
   const logs = await db.activityLog.findMany({

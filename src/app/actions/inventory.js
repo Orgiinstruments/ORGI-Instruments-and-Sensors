@@ -42,7 +42,7 @@ async function checkAndAlertLowStock(tx, part, newQuantity) {
 
     if (!existingNotification) {
       const admins = await tx.user.findMany({
-        where: { role: { in: ["SUPER_ADMIN", "ADMIN", "MANAGER"] } },
+        where: { role: { in: ["ADMIN"] } },
         select: { id: true }
       });
 

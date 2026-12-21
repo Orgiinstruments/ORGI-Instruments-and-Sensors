@@ -97,7 +97,7 @@ export default function AdminSidebar({ user }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
   const role = user?.role || 'STAFF';
-  const isAdmin = role === 'SUPER_ADMIN' || role === 'ADMIN';
+  const isAdmin = role === 'ADMIN' && user?.email?.toLowerCase() === 'jkporgi@gmail.com';
 
   const [prevPathname, setPrevPathname] = useState(pathname);
   if (prevPathname !== pathname) {

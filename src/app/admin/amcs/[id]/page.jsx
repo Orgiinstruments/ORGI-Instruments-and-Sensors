@@ -45,7 +45,7 @@ export default async function (props) {
   });
 
   const technicians = await db.user.findMany({
-    where: { role: { in: ['TECHNICIAN', 'STAFF', 'ADMIN', 'SUPER_ADMIN'] } },
+    where: { role: { in: ['STAFF', 'ADMIN'] } },
     select: { id: true, name: true, email: true },
     orderBy: { name: 'asc' }
   });

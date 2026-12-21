@@ -15,7 +15,7 @@ export const metadata = {
 async function updateSettings(formData) {
   'use server';
   const session = await getServerSession(authOptions);
-  if (!session || (session.user.role !== 'SUPER_ADMIN' && session.user.role !== 'ADMIN')) {
+  if (!session || session.user.role !== 'ADMIN' || session.user.email?.toLowerCase() !== 'jkporgi@gmail.com') {
     throw new Error('Unauthorized');
   }
 
@@ -85,8 +85,8 @@ async function updateSettings(formData) {
 export default async function AdminSettingsPage() {
   const session = await getServerSession(authOptions);
   
-  if (!session || (session.user.role !== 'SUPER_ADMIN' && session.user.role !== 'ADMIN')) {
-    redirect('/admin/dashboard');
+  if (!session || session.user.role !== 'ADMIN' || session.user.email?.toLowerCase() !== 'jkporgi@gmail.com') {
+    redirect('/admin/login');
   }
 
   const company = await getCompanyProfile();

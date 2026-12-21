@@ -15,7 +15,7 @@ export default async function StaffLayout({ children }) {
   const session = await getServerSession(authOptions);
 
   if (!session?.user) {
-    redirect('/auth/login?callbackUrl=/staff/dashboard');
+    redirect('/staff/login?callbackUrl=/staff/dashboard');
   }
 
   if (session.user.role === 'CUSTOMER') {

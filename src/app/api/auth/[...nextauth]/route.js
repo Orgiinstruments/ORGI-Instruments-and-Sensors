@@ -68,9 +68,11 @@ export const authOptions = {
         const effectiveRole =
           email === "jkporgi@gmail.com"
             ? "ADMIN"
-            : ["ADMIN", "SUPER_ADMIN", "STAFF"].includes(user.role)
+            : ["ADMIN", "STAFF"].includes(user.role)
               ? "STAFF"
-              : user.role;
+              : user.role === "CUSTOMER"
+                ? "CUSTOMER"
+                : "STAFF";
 
         if (effectiveRole === "CUSTOMER" && !user.emailVerified) {
           throw new Error("Please verify your email address before signing in.");
@@ -114,9 +116,11 @@ export const authOptions = {
         const effectiveRole =
           normalizedEmail === 'jkporgi@gmail.com'
             ? 'ADMIN'
-            : ['ADMIN', 'SUPER_ADMIN', 'STAFF'].includes(dbUser.role)
+            : ['ADMIN', 'STAFF'].includes(dbUser.role)
               ? 'STAFF'
-              : dbUser.role;
+              : dbUser.role === 'CUSTOMER'
+                ? 'CUSTOMER'
+                : 'STAFF';
 
         token.revoked = false;
         token.role = effectiveRole;

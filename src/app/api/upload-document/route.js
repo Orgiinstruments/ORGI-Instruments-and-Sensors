@@ -7,7 +7,7 @@ import { uploadFileWithCloudSplit } from '@/lib/cloudStorage';
 export async function POST(req) {
   try {
     const session = await getServerSession(authOptions);
-    if (!session || !['SUPER_ADMIN', 'ADMIN', 'STAFF'].includes(session.user.role)) {
+    if (!session || !['ADMIN', 'STAFF'].includes(session.user.role)) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 

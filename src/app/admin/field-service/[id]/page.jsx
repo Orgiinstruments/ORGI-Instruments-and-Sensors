@@ -31,7 +31,7 @@ export default async function ServiceVisitDetailPage(props) {
   if (!visit) notFound();
 
   const isAssignedTechnician = visit.technicianId === user.id;
-  const isAdminOrManager = ['SUPER_ADMIN', 'ADMIN', 'MANAGER'].includes(user.role);
+  const isAdminOrManager = user.role === 'ADMIN';
 
   // If user is TECHNICIAN and not assigned to this visit, forbid
   if (user.role === 'TECHNICIAN' && !isAssignedTechnician && !isAdminOrManager) {

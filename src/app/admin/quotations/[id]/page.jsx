@@ -19,7 +19,7 @@ async function createRevision(formData) {
   const session = await getServerSession(authOptions);
 
   // Auth check — only admin/manager can create revisions
-  if (!session || !['SUPER_ADMIN', 'ADMIN', 'MANAGER'].includes(session.user.role)) {
+  if (!session || session.user.role !== 'ADMIN') {
     throw new Error('Unauthorized');
   }
 

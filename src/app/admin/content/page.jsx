@@ -12,7 +12,7 @@ export const metadata = {
 async function saveContentAction(formData) {
   'use server';
   const session = await getServerSession(authOptions);
-  if (!session || (session.user.role !== 'SUPER_ADMIN' && session.user.role !== 'ADMIN')) {
+  if (!session || session.user.role !== 'ADMIN' || session.user.email?.toLowerCase() !== 'jkporgi@gmail.com') {
     throw new Error('Unauthorized');
   }
 
@@ -71,8 +71,8 @@ async function saveContentAction(formData) {
 
 export default async function AdminContentPage() {
   const session = await getServerSession(authOptions);
-  if (!session || (session.user.role !== 'SUPER_ADMIN' && session.user.role !== 'ADMIN')) {
-    redirect('/admin/dashboard');
+  if (!session || session.user.role !== 'ADMIN' || session.user.email?.toLowerCase() !== 'jkporgi@gmail.com') {
+    redirect('/admin/login');
   }
 
   let settings;

@@ -227,7 +227,7 @@ export async function startServiceVisit(visitId) {
   if (!visit) throw new Error("Visit not found.");
 
   // Allow assigned technician or staff
-  if (visit.technicianId && visit.technicianId !== user.id && !["SUPER_ADMIN", "ADMIN", "MANAGER"].includes(user.role)) {
+  if (visit.technicianId && visit.technicianId !== user.id && user.role !== "ADMIN") {
     throw new Error("Forbidden: You are not assigned to this visit.");
   }
 
@@ -269,7 +269,7 @@ export async function completeServiceVisit(formData) {
 
   if (!visit) throw new Error("Visit not found.");
 
-  if (visit.technicianId && visit.technicianId !== user.id && !["SUPER_ADMIN", "ADMIN", "MANAGER"].includes(user.role)) {
+  if (visit.technicianId && visit.technicianId !== user.id && user.role !== "ADMIN") {
     throw new Error("Forbidden: You are not assigned to this visit.");
   }
 
@@ -352,7 +352,7 @@ export async function checkAMCRenewals() {
   });
 
   const admins = await db.user.findMany({
-    where: { role: { in: ["SUPER_ADMIN", "ADMIN", "MANAGER"] } },
+    where: { role: { in: ["ADMIN"] } },
     select: { id: true }
   });
 

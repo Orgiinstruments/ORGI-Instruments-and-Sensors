@@ -14,42 +14,34 @@ export default withAuth(
     const requestHeaders = new Headers(req.headers);
     requestHeaders.set("x-pathname", pathname);
 
-    // Logged-in redirect guards on login / registration pages
-    if (pathname === "/admin/login" && activeToken) {
-      return NextResponse.redirect(
-        new URL(isOwnerAdmin ? "/admin/dashboard" : activeToken.role === "CUSTOMER" ? "/portal" : "/staff/dashboard", req.url)
-      );
-    }
-
-    if ((pathname === "/staff/login" || pathname === "/auth/register") && activeToken) {
-      return NextResponse.redirect(
-        new URL(isOwnerAdmin ? "/admin/dashboard" : activeToken.role === "CUSTOMER" ? "/portal" : "/staff/dashboard", req.url)
-      );
-    }
-
-    if (pathname === "/auth/login" && activeToken) {
-      return NextResponse.redirect(
-        new URL(isOwnerAdmin ? "/admin/dashboard" : activeToken.role === "CUSTOMER" ? "/portal" : "/staff/dashboard", req.url)
-      );
+    // ALWAYS allow /staff/login, /admin/login, /auth/login, and /auth/register to open directly
+    // so switching between Admin and Staff portals never bounces unexpectedly.
+    if (
+      pathname === "/admin/login" ||
+      pathname === "/staff/login" ||
+      pathname === "/auth/login" ||
+      pathname === "/auth/register"
+    ) {
+      return NextResponse.next({ request: { headers: requestHeaders } });
     }
 
     const isApiRoute = pathname.startsWith("/api/");
 
-    // Protect /staff routes (allow /staff/login publicly)
-    if (pathname.startsWith("/staff") && pathname !== "/staff/login") {
+    // Protect /staff/* routes (except /staff/login handled above)
+    if (pathname.startsWith("/staff")) {
       if (!activeToken) {
         return NextResponse.redirect(new URL("/staff/login?callbackUrl=/staff/dashboard", req.url));
       }
       if (activeToken.role === "CUSTOMER") {
         return NextResponse.redirect(new URL("/portal", req.url));
       }
+      // If the owner admin visits /staff/dashboard, keep them in /staff/dashboard only if they explicitly navigated there,
+      // otherwise staff stay strictly inside /staff/dashboard.
+      return NextResponse.next({ request: { headers: requestHeaders } });
     }
 
-    // Strict single-admin protection for /admin and /api/admin (allow /admin/login publicly)
+    // Strict single-admin protection for /admin and /api/admin (jkporgi@gmail.com ONLY)
     if (pathname.startsWith("/admin") || pathname.startsWith("/api/admin")) {
-      if (pathname === "/admin/login") {
-        return NextResponse.next({ request: { headers: requestHeaders } });
-      }
       if (!activeToken) {
         if (isApiRoute) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
         return NextResponse.redirect(new URL("/admin/login", req.url));
@@ -83,7 +75,7 @@ export default withAuth(
       authorized: () => true,
     },
     pages: {
-      signIn: '/auth/login',
+      signIn: '/admin/login',
     }
   }
 );

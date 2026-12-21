@@ -65,11 +65,10 @@ export default async function AdminUsersPage() {
                 </td>
                 <td className="py-4 px-6">
                   <span className={`px-2.5 py-1 text-xs font-medium rounded-full flex items-center gap-1 w-max ${
-                    user.role === 'SUPER_ADMIN' ? 'bg-purple-100 text-purple-800' :
                     user.role === 'ADMIN' ? 'bg-blue-100 text-blue-800' :
                     'bg-admin-elevated text-admin-text'
                   }`}>
-                    {user.role === 'SUPER_ADMIN' && <Shield size={12} />}
+                    {user.role === 'ADMIN' && <Shield size={12} />}
                     {user.role}
                   </span>
                 </td>

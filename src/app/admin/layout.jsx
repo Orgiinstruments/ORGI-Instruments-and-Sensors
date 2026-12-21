@@ -21,21 +21,19 @@ export default async function AdminLayout({ children }) {
 
   const session = await getServerSession(authOptions);
 
-  // Allow ONLY /admin/login to render without a session
+  // ALWAYS render /admin/login directly without redirecting back into the dashboard
+  if (isLoginPage) {
+    return <>{children}</>;
+  }
+
+  // Block ALL other /admin/* pages if not signed in
   if (!session?.user) {
-    if (isLoginPage) {
-      return <>{children}</>;
-    }
     redirect('/admin/login');
   }
 
   // Strict single-admin guard: ONLY jkporgi@gmail.com (ADMIN) may enter /admin
   if (!isOwnerAdminUser(session.user)) {
     redirect(session.user.role === 'CUSTOMER' ? '/portal' : '/staff/dashboard');
-  }
-
-  if (isLoginPage) {
-    redirect('/admin/dashboard');
   }
 
   // Fetch notifications for the header
