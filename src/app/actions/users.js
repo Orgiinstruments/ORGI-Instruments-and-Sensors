@@ -28,7 +28,10 @@ export async function approveStaffUser(formData) {
 
   await db.user.update({
     where: { id: userId },
-    data: { role: 'STAFF' },
+    data: {
+      role: 'STAFF',
+      emailVerified: target.emailVerified || new Date(),
+    },
   });
   await publishBusinessEvent({
     eventName: 'STAFF_APPROVED',

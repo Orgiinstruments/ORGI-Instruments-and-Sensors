@@ -48,7 +48,11 @@ export const authOptions = {
           throw new Error("Your account has been disabled.");
         }
 
-        if (email !== "jkporgi@gmail.com" && !user.emailVerified) {
+        if (
+          !['ADMIN', 'SUPER_ADMIN', 'STAFF'].includes(user.role) &&
+          email !== "jkporgi@gmail.com" &&
+          !user.emailVerified
+        ) {
           throw new Error("Please verify your email address before signing in.");
         }
 
