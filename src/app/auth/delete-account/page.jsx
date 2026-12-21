@@ -67,7 +67,7 @@ export default function DeleteAccountPage() {
               {loading ? 'Deleting...' : 'Delete Account'}
             </button>
             <Link
-              href="/admin/dashboard"
+              href="/staff/dashboard"
               className="px-4 py-2.5 rounded border border-white/15 text-sm text-white/70 hover:text-white"
             >
               Cancel

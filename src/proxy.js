@@ -5,19 +5,34 @@ export default withAuth(
   function middleware(req) {
     const { token } = req.nextauth;
     const activeToken = token && !token.revoked && token.role ? token : null;
+    const isOwnerAdmin =
+      activeToken?.role === "ADMIN" &&
+      activeToken?.email?.toLowerCase() === "jkporgi@gmail.com";
     const { pathname } = req.nextUrl;
 
     if ((pathname === "/auth/login" || pathname === "/auth/register" || pathname === "/admin/login") && activeToken) {
-      if (activeToken.role === "CUSTOMER") {
+      if (isOwnerAdmin) {
+        return NextResponse.redirect(new URL("/admin/dashboard", req.url));
+      } else if (activeToken.role === "CUSTOMER") {
         return NextResponse.redirect(new URL("/portal", req.url));
       } else {
-        return NextResponse.redirect(new URL("/admin/dashboard", req.url));
+        return NextResponse.redirect(new URL("/staff/dashboard", req.url));
       }
     }
 
     const isApiRoute = pathname.startsWith("/api/");
 
-    // Role-based protection for /admin and /api/admin routes
+    // Role-based protection for /staff routes
+    if (pathname.startsWith("/staff") && pathname !== "/staff/login") {
+      if (!activeToken) {
+        return NextResponse.redirect(new URL("/auth/login?callbackUrl=/staff/dashboard", req.url));
+      }
+      if (activeToken.role === "CUSTOMER") {
+        return NextResponse.redirect(new URL("/portal", req.url));
+      }
+    }
+
+    // Strict single-admin protection for /admin and /api/admin routes (jkporgi@gmail.com ONLY)
     if (pathname.startsWith("/admin") || pathname.startsWith("/api/admin")) {
       if (!activeToken) {
         if (pathname === "/admin/login") {
@@ -27,26 +42,14 @@ export default withAuth(
         return NextResponse.redirect(new URL("/auth/login", req.url));
       }
 
-      // Customers should not access admin panel or admin APIs
       if (activeToken.role === "CUSTOMER") {
         if (isApiRoute) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
         return NextResponse.redirect(new URL("/portal", req.url));
       }
 
-      // RBAC Checks for restricted admin routes
-      if (
-        (pathname.startsWith("/admin/users") ||
-         pathname.startsWith("/admin/settings") ||
-         pathname.startsWith("/admin/activity") ||
-         pathname.startsWith("/admin/content") ||
-         pathname.startsWith("/api/admin/users") ||
-         pathname.startsWith("/api/admin/settings") ||
-         pathname.startsWith("/api/admin/media") ||
-         pathname.startsWith("/api/admin/content")) &&
-        activeToken.role !== "SUPER_ADMIN" && activeToken.role !== "ADMIN"
-      ) {
+      if (!isOwnerAdmin) {
         if (isApiRoute) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-        return NextResponse.redirect(new URL("/admin/dashboard", req.url));
+        return NextResponse.redirect(new URL("/staff/dashboard", req.url));
       }
     }
 
@@ -59,7 +62,7 @@ export default withAuth(
 
       if (activeToken.role !== "CUSTOMER") {
         if (isApiRoute) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-        return NextResponse.redirect(new URL("/admin/dashboard", req.url));
+        return NextResponse.redirect(new URL(isOwnerAdmin ? "/admin/dashboard" : "/staff/dashboard", req.url));
       }
     }
   },
@@ -74,5 +77,5 @@ export default withAuth(
 );
 
 export const config = {
-  matcher: ['/admin/:path*', '/portal/:path*', '/api/admin/:path*', '/api/portal/:path*', '/auth/:path*'],
+  matcher: ['/admin/:path*', '/staff/:path*', '/portal/:path*', '/api/admin/:path*', '/api/portal/:path*', '/auth/:path*'],
 };

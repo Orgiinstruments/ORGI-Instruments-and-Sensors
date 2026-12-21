@@ -143,15 +143,17 @@ function LoginFormContent() {
         const sessionRes = await fetch('/api/auth/session', { cache: 'no-store' });
         const sessionData = sessionRes.ok ? await sessionRes.json() : null;
         const role = sessionData?.user?.role;
+        const userEmail = sessionData?.user?.email?.toLowerCase();
+        const isOwnerAdmin = role === 'ADMIN' && userEmail === 'jkporgi@gmail.com';
         const rawCallback = searchParams.get('callbackUrl');
         const safeCallback = rawCallback && rawCallback.startsWith('/') && !rawCallback.startsWith('//') ? rawCallback : null;
 
-        if (role === 'ADMIN' || role === 'SUPER_ADMIN' || role === 'STAFF') {
+        if (isOwnerAdmin) {
           window.location.assign(safeCallback && safeCallback.startsWith('/admin') ? safeCallback : '/admin/dashboard');
         } else if (role === 'CUSTOMER') {
           window.location.assign(safeCallback && safeCallback.startsWith('/portal') ? safeCallback : '/portal');
         } else {
-          window.location.assign('/');
+          window.location.assign(safeCallback && safeCallback.startsWith('/staff') ? safeCallback : '/staff/dashboard');
         }
       }
     } catch {

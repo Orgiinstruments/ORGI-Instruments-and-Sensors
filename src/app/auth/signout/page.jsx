@@ -135,7 +135,15 @@ export default function SignOutPage() {
             </button>
 
             <Link
-              href={['ADMIN', 'SUPER_ADMIN', 'STAFF'].includes(session?.user?.role) ? '/admin/dashboard' : session ? '/portal' : '/'}
+              href={
+                session?.user?.role === 'ADMIN' && session?.user?.email?.toLowerCase() === 'jkporgi@gmail.com'
+                  ? '/admin/dashboard'
+                  : session?.user?.role === 'CUSTOMER'
+                    ? '/portal'
+                    : session
+                      ? '/staff/dashboard'
+                      : '/'
+              }
               style={{
                 width: '100%',
                 padding: '12px 20px',

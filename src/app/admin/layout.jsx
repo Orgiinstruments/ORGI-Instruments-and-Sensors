@@ -2,6 +2,7 @@ import AdminSidebar from '@/components/admin/AdminSidebar';
 import AdminHeader from '@/components/admin/AdminHeader';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/app/api/auth/[...nextauth]/route';
+import { redirect } from 'next/navigation';
 import { db } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
@@ -17,6 +18,14 @@ export default async function AdminLayout({ children }) {
   // If no session (login page), render without chrome
   if (!session) {
     return <>{children}</>;
+  }
+
+  // Strict single-admin guard: only jkporgi@gmail.com can access /admin
+  const isOwnerAdmin =
+    session.user.role === 'ADMIN' &&
+    session.user.email?.toLowerCase() === 'jkporgi@gmail.com';
+  if (!isOwnerAdmin) {
+    redirect(session.user.role === 'CUSTOMER' ? '/portal' : '/staff/dashboard');
   }
 
   // Fetch notifications for the header

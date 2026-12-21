@@ -32,10 +32,6 @@ export const authOptions = {
 
         if (!isPasswordValid) return null;
 
-        if (user.role === "ADMIN" && email !== "jkporgi@gmail.com") {
-          throw new Error("Unauthorized administrator account.");
-        }
-
         if (user.role === "PENDING") {
           throw new Error("Your account is pending administrator approval.");
         }
@@ -48,15 +44,20 @@ export const authOptions = {
           throw new Error("Your account has been disabled.");
         }
 
-        if (
-          !['ADMIN', 'SUPER_ADMIN', 'STAFF'].includes(user.role) &&
-          email !== "jkporgi@gmail.com" &&
-          !user.emailVerified
-        ) {
+        // Single-admin policy: ONLY jkporgi@gmail.com holds the ADMIN role.
+        // All other internal accounts operate strictly as STAFF.
+        const effectiveRole =
+          email === "jkporgi@gmail.com"
+            ? "ADMIN"
+            : ["ADMIN", "SUPER_ADMIN", "STAFF"].includes(user.role)
+              ? "STAFF"
+              : user.role;
+
+        if (effectiveRole === "CUSTOMER" && !user.emailVerified) {
           throw new Error("Please verify your email address before signing in.");
         }
 
-        return { id: user.id, name: user.name, email: user.email, role: user.role };
+        return { id: user.id, name: user.name, email: user.email, role: effectiveRole };
       }
     })
   ],
@@ -84,16 +85,22 @@ export const authOptions = {
 
         const normalizedEmail = dbUser?.email?.toLowerCase();
         const isInvalidStatus = !dbUser || ['PENDING', 'REJECTED', 'DISABLED'].includes(dbUser.role);
-        const isUnauthorizedAdmin = dbUser?.role === 'ADMIN' && normalizedEmail !== 'jkporgi@gmail.com';
 
-        if (isInvalidStatus || isUnauthorizedAdmin) {
+        if (isInvalidStatus) {
           token.revoked = true;
           token.role = null;
           return token;
         }
 
+        const effectiveRole =
+          normalizedEmail === 'jkporgi@gmail.com'
+            ? 'ADMIN'
+            : ['ADMIN', 'SUPER_ADMIN', 'STAFF'].includes(dbUser.role)
+              ? 'STAFF'
+              : dbUser.role;
+
         token.revoked = false;
-        token.role = dbUser.role;
+        token.role = effectiveRole;
         token.email = dbUser.email;
       } catch {
         // Fail closed if DB revalidation fails
