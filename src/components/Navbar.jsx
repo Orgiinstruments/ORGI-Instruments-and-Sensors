@@ -479,23 +479,23 @@ const Navbar = () => {
               </button>
             </div>
             <h3 className="font-heading text-lg font-medium text-white mb-5">
-              Account Access
+              Select Portal
             </h3>
             <div className="flex flex-col gap-3">
               <Link
-                href="/auth/login"
+                href="/admin/login"
                 onClick={() => setShowPortalModal(false)}
-                className="flex items-center justify-between px-4 py-3 rounded-xl bg-white text-black font-heading text-xs font-semibold uppercase tracking-wider hover:bg-cyan-400 transition-colors"
+                className="flex items-center justify-between px-4 py-3 rounded-xl bg-white text-black font-heading text-xs font-semibold uppercase tracking-wider hover:bg-amber-300 transition-colors"
               >
-                <span>Sign In</span>
+                <span>Admin Login</span>
                 <ArrowRight size={15} />
               </Link>
               <Link
-                href="/auth/register"
+                href="/staff/login"
                 onClick={() => setShowPortalModal(false)}
-                className="flex items-center justify-between px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-white font-heading text-xs font-semibold uppercase tracking-wider hover:bg-white/20 transition-colors"
+                className="flex items-center justify-between px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-white font-heading text-xs font-semibold uppercase tracking-wider hover:bg-cyan-400/20 hover:border-cyan-400/40 transition-colors"
               >
-                <span>Create Account</span>
+                <span>Staff Login</span>
                 <ArrowRight size={15} />
               </Link>
             </div>

@@ -1,11 +1,10 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/lib/db';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/app/api/auth/[...nextauth]/route';
+import { requireOwnerAdminApi } from '@/lib/authGuard';
 
 export async function POST() {
-  const session = await getServerSession(authOptions);
-  if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  const { session, errorResponse } = await requireOwnerAdminApi();
+  if (errorResponse) return errorResponse;
 
   try {
     const user = await db.user.findUnique({ where: { email: session.user.email } });

@@ -1,13 +1,10 @@
 import { NextResponse } from 'next/server';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/app/api/auth/[...nextauth]/route';
+import { requireOwnerAdminApi } from '@/lib/authGuard';
 import { db } from '@/lib/db';
 
 export async function GET() {
-  const session = await getServerSession(authOptions);
-  if (!session?.user || !['ADMIN', 'STAFF'].includes(session.user.role)) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-  }
+  const { session, errorResponse } = await requireOwnerAdminApi();
+  if (errorResponse) return errorResponse;
 
   const notifications = await db.notification.findMany({
     where: { userId: session.user.id },

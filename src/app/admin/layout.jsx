@@ -3,7 +3,9 @@ import AdminHeader from '@/components/admin/AdminHeader';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 import { redirect } from 'next/navigation';
+import { headers } from 'next/headers';
 import { db } from '@/lib/db';
+import { isOwnerAdminUser } from '@/lib/authGuard';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,19 +15,27 @@ export const metadata = {
 };
 
 export default async function AdminLayout({ children }) {
+  const hdrs = await headers();
+  const pathname = hdrs.get('x-pathname') || '';
+  const isLoginPage = pathname === '/admin/login';
+
   const session = await getServerSession(authOptions);
 
-  // If no session (login page), render without chrome
-  if (!session) {
-    return <>{children}</>;
+  // Allow ONLY /admin/login to render without a session
+  if (!session?.user) {
+    if (isLoginPage) {
+      return <>{children}</>;
+    }
+    redirect('/admin/login');
   }
 
-  // Strict single-admin guard: only jkporgi@gmail.com can access /admin
-  const isOwnerAdmin =
-    session.user.role === 'ADMIN' &&
-    session.user.email?.toLowerCase() === 'jkporgi@gmail.com';
-  if (!isOwnerAdmin) {
+  // Strict single-admin guard: ONLY jkporgi@gmail.com (ADMIN) may enter /admin
+  if (!isOwnerAdminUser(session.user)) {
     redirect(session.user.role === 'CUSTOMER' ? '/portal' : '/staff/dashboard');
+  }
+
+  if (isLoginPage) {
+    redirect('/admin/dashboard');
   }
 
   // Fetch notifications for the header

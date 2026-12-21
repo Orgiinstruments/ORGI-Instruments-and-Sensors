@@ -15,13 +15,14 @@ export const authOptions = {
       name: "Credentials",
       credentials: {
         email: { label: "Email", type: "email", placeholder: "jkporgi@gmail.com" },
-        password: { label: "Password", type: "password" }
+        password: { label: "Password", type: "password" },
+        portalType: { label: "Portal", type: "text" }
       },
       async authorize(credentials) {
         if (!credentials?.email || !credentials?.password) return null;
 
-
         const email = credentials.email.trim().toLowerCase();
+        const portalType = String(credentials.portalType || '').trim().toLowerCase();
         const user = await db.user.findUnique({
           where: { email }
         });
@@ -33,7 +34,7 @@ export const authOptions = {
         if (!isPasswordValid) return null;
 
         if (user.role === "PENDING") {
-          throw new Error("Your account is pending administrator approval.");
+          throw new Error("Your staff account is pending approval from the administrator (jkporgi@gmail.com).");
         }
 
         if (user.role === "REJECTED") {
@@ -44,8 +45,26 @@ export const authOptions = {
           throw new Error("Your account has been disabled.");
         }
 
-        // Single-admin policy: ONLY jkporgi@gmail.com holds the ADMIN role.
-        // All other internal accounts operate strictly as STAFF.
+        // Strict separate Admin vs Staff enforcement
+        if (portalType === 'admin') {
+          if (email !== "jkporgi@gmail.com" || user.role !== "ADMIN") {
+            throw new Error("Unauthorized: Only the predefined administrator (jkporgi@gmail.com) can sign in here.");
+          }
+          return { id: user.id, name: user.name, email: user.email, role: "ADMIN" };
+        }
+
+        if (portalType === 'staff') {
+          if (email === "jkporgi@gmail.com") {
+            throw new Error("Administrator accounts must sign in through the Administrator Login portal.");
+          }
+          if (user.role === "CUSTOMER") {
+            throw new Error("Customer accounts cannot sign in to the Staff Portal.");
+          }
+          return { id: user.id, name: user.name, email: user.email, role: "STAFF" };
+        }
+
+        // Single-admin policy fallback for direct credential API requests:
+        // ONLY jkporgi@gmail.com holds the ADMIN role.
         const effectiveRole =
           email === "jkporgi@gmail.com"
             ? "ADMIN"

@@ -1,7 +1,5 @@
 import { db } from '@/lib/db';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/app/api/auth/[...nextauth]/route';
-import { redirect } from 'next/navigation';
+import { requireOwnerAdmin } from '@/lib/authGuard';
 import {
   MessageSquare, Activity, Calendar,
   AlertTriangle, FileText, CheckCircle, Wrench,
@@ -62,8 +60,7 @@ function SectionHeader({ title, icon: Icon, accent }) {
 }
 
 export default async function AdminDashboardPage() {
-  const session = await getServerSession(authOptions);
-  if (!session) redirect('/admin/login');
+  const session = await requireOwnerAdmin();
 
   // ── CRM KPIs ────────────────────────────────────────────
   const [newInquiries, openInquiries, quotations, _wonInquiries, portalRequests] = await Promise.all([

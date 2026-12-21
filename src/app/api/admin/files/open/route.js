@@ -1,16 +1,13 @@
 import { NextResponse } from 'next/server';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/app/api/auth/[...nextauth]/route';
+import { requireOwnerAdminApi } from '@/lib/authGuard';
 import { db } from '@/lib/db';
 import { readFile } from 'fs/promises';
 import path from 'path';
 
 export async function GET(req) {
   try {
-    const session = await getServerSession(authOptions);
-    if (!session?.user || !['SUPER_ADMIN', 'ADMIN', 'STAFF'].includes(session.user.role)) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
+    const { errorResponse } = await requireOwnerAdminApi();
+    if (errorResponse) return errorResponse;
 
     const { searchParams } = new URL(req.url);
     const kind = searchParams.get('kind');

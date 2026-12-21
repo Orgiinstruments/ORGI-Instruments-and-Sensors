@@ -173,10 +173,10 @@ export default function RegisterPage() {
           {/* Header */}
           <div style={{ marginBottom: '32px', textAlign: 'center' }}>
             <h1 style={{ fontSize: '26px', fontWeight: 700, color: WHITE, fontFamily: 'Space Grotesk, Inter, sans-serif', letterSpacing: '-0.03em', marginBottom: '8px' }}>
-              Create an account
+              Create Staff Account
             </h1>
             <p style={{ fontSize: '14px', color: MUTED, lineHeight: 1.6 }}>
-              Verify your email address and await administrator approval before signing in.
+              Staff registration only. Your account must be approved by the Administrator (jkporgi@gmail.com) before you can sign in.
             </p>
           </div>
 
@@ -185,8 +185,8 @@ export default function RegisterPage() {
             <div style={{ padding: '14px 16px', borderRadius: '6px', marginBottom: '20px', background: 'rgba(16,185,129,0.08)', border: '1px solid rgba(16,185,129,0.3)' }}>
               <p style={{ fontSize: '13px', color: '#34d399', lineHeight: 1.6 }}>{successMsg}</p>
               <div style={{ marginTop: '12px' }}>
-                <Link href="/auth/login" style={{ fontSize: '12px', color: WHITE, fontWeight: 600, textDecoration: 'underline' }}>
-                  Return to Sign In
+                <Link href="/staff/login" style={{ fontSize: '12px', color: WHITE, fontWeight: 600, textDecoration: 'underline' }}>
+                  Return to Staff Login
                 </Link>
               </div>
             </div>
@@ -243,9 +243,9 @@ export default function RegisterPage() {
           {/* Footer */}
           <div style={{ marginTop: '32px', textAlign: 'center' }}>
             <p style={{ fontSize: '14px', color: MUTED }}>
-              Already have an account?{' '}
-              <Link href="/auth/login" style={{ color: WHITE, textDecoration: 'none', fontWeight: 500 }}>
-                Sign in
+              Already have an approved staff account?{' '}
+              <Link href="/staff/login" style={{ color: WHITE, textDecoration: 'none', fontWeight: 500 }}>
+                Staff Sign In
               </Link>
             </p>
           </div>
