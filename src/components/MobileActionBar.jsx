@@ -23,7 +23,15 @@ export default function MobileActionBar({ phone, whatsapp }) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [dismissed]);
 
-  if (dismissed) return null;
+  if (
+    dismissed ||
+    pathname?.startsWith('/admin') ||
+    pathname?.startsWith('/auth') ||
+    pathname?.startsWith('/portal') ||
+    pathname?.startsWith('/staff')
+  ) {
+    return null;
+  }
 
   const phoneClean = (phone || '').replace(/[^0-9+]/g, '');
   const whatsappClean = (whatsapp || phone || '').replace(/[^0-9]/g, '');

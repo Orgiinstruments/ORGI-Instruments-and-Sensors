@@ -1,5 +1,4 @@
-import AdminSidebar from '@/components/admin/AdminSidebar';
-import AdminHeader from '@/components/admin/AdminHeader';
+import AdminLayoutShell from '@/components/admin/AdminLayoutShell';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 import { redirect } from 'next/navigation';
@@ -19,21 +18,29 @@ export default async function AdminLayout({ children }) {
   const pathname = hdrs.get('x-pathname') || '';
   const isLoginPage = pathname === '/admin/login';
 
-  const session = await getServerSession(authOptions);
-
-  // ALWAYS render /admin/login directly without redirecting back into the dashboard
+  // ALWAYS render /admin/login directly without calling getServerSession or redirecting
   if (isLoginPage) {
     return <>{children}</>;
   }
 
-  // Block ALL other /admin/* pages if not signed in
+  const session = await getServerSession(authOptions);
+
+  // Only redirect from layout when pathname is known and is NOT /admin/login
+  // (src/proxy.js already enforces auth/role redirects on every non-login /admin/* route,
+  // and AdminLayoutShell guarantees /admin/login never renders the sidebar/header).
   if (!session?.user) {
-    redirect('/admin/login');
+    if (pathname) {
+      redirect('/admin/login');
+    }
+    return <AdminLayoutShell session={null} initialNotifications={[]}>{children}</AdminLayoutShell>;
   }
 
   // Strict single-admin guard: ONLY jkporgi@gmail.com (ADMIN) may enter /admin
   if (!isOwnerAdminUser(session.user)) {
-    redirect(session.user.role === 'CUSTOMER' ? '/portal' : '/staff/dashboard');
+    if (pathname) {
+      redirect(session.user.role === 'CUSTOMER' ? '/portal' : '/staff/dashboard');
+    }
+    return <AdminLayoutShell session={session} initialNotifications={[]}>{children}</AdminLayoutShell>;
   }
 
   // Fetch notifications for the header
@@ -49,22 +56,8 @@ export default async function AdminLayout({ children }) {
   }
 
   return (
-    <div className="flex h-screen bg-admin-bg text-admin-text font-sans overflow-hidden">
-      {/* Sidebar */}
-      <AdminSidebar user={session.user} />
-
-      {/* Main Area */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
-        <AdminHeader
-          session={session}
-          initialNotifications={notifications}
-        />
-        <main className="flex-1 overflow-y-auto p-6 md:p-8 relative">
-          <div className="relative z-10">
-            {children}
-          </div>
-        </main>
-      </div>
-    </div>
+    <AdminLayoutShell session={session} initialNotifications={notifications}>
+      {children}
+    </AdminLayoutShell>
   );
 }

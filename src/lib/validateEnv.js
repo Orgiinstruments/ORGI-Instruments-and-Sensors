@@ -13,8 +13,6 @@ const CRITICAL_VARS = [
 
 const OPTIONAL_VARS = [
   'NEXTAUTH_URL',
-  'GOOGLE_CLIENT_ID',
-  'GOOGLE_CLIENT_SECRET',
   'SMTP_HOST',
   'SMTP_PORT',
   'SMTP_USER',
@@ -29,6 +27,12 @@ export function validateEnv() {
   ) {
     return;
   }
+
+  // Only log once per server process
+  if (globalThis.__orgiEnvValidated) {
+    return;
+  }
+  globalThis.__orgiEnvValidated = true;
 
   const missingCritical = CRITICAL_VARS.filter((key) => !process.env[key]);
   if (missingCritical.length > 0) {

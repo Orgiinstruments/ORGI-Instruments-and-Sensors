@@ -60,6 +60,11 @@ export async function getCompanyProfile() {
   if (getCompanyProfile._cache && Date.now() - getCompanyProfile._cacheTime < 60000) {
     return getCompanyProfile._cache;
   }
+  // Deduplicate concurrent in-flight DB calls
+  if (getCompanyProfile._inFlight) {
+    return getCompanyProfile._inFlight;
+  }
+  getCompanyProfile._inFlight = (async () => {
   try {
     const rawSettings = await db.setting.findMany({
       where: {
@@ -216,7 +221,30 @@ export async function getCompanyProfile() {
     getCompanyProfile._cacheTime = Date.now();
     return profile;
   } catch (err) {
-    logger.error('Error fetching company profile:', err);
-    return { ...DEFAULT_COMPANY_PROFILE };
+    const isUnreachable =
+      err?.name === 'PrismaClientInitializationError' ||
+      err?.code === 'P1001' ||
+      err?.code === 'P1002' ||
+      /Can't reach database server/i.test(err?.message || '');
+
+    if (isUnreachable) {
+      logger.warn('Database unreachable while fetching company profile; using default profile.', {
+        code: err?.code || err?.name,
+      });
+    } else {
+      logger.warn('Error fetching company profile; using default profile.', {
+        reason: err?.message,
+      });
+    }
+
+    const fallback = { ...DEFAULT_COMPANY_PROFILE };
+    // Briefly cache fallback (15s) to prevent repeated DB timeout stalls per request
+    getCompanyProfile._cache = fallback;
+    getCompanyProfile._cacheTime = Date.now() - 45000;
+    return fallback;
+  } finally {
+    getCompanyProfile._inFlight = null;
   }
+  })();
+  return getCompanyProfile._inFlight;
 }

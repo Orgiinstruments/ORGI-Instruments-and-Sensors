@@ -11,7 +11,7 @@ const Footer = ({ contact }) => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  if (pathname?.startsWith('/admin') || pathname?.startsWith('/auth') || pathname?.startsWith('/portal')) return null;
+  if (pathname?.startsWith('/admin') || pathname?.startsWith('/auth') || pathname?.startsWith('/portal') || pathname?.startsWith('/staff')) return null;
 
   return (
     <footer className="bg-primary/95 backdrop-blur-xl pt-14 pb-10 relative rounded-t-3xl sm:rounded-t-[40px] border-t border-white/10 shadow-[0_-15px_40px_rgba(0,0,0,0.6)] overflow-hidden">

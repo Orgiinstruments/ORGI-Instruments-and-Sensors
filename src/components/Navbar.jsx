@@ -169,7 +169,7 @@ const Navbar = () => {
     return () => window.removeEventListener('keydown', handleSearchShortcut);
   }, []);
 
-  if (pathname?.startsWith('/admin') || pathname?.startsWith('/auth') || pathname?.startsWith('/portal')) return null;
+  if (pathname?.startsWith('/admin') || pathname?.startsWith('/auth') || pathname?.startsWith('/portal') || pathname?.startsWith('/staff')) return null;
 
   const handleDropdownEnter = (id) => {
     if (dropdownTimeoutRef.current) {
