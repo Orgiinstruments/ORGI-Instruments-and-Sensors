@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef, Suspense } from 'react';
 import { signIn } from 'next-auth/react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import {
   Lock, Mail, AlertCircle, ArrowRight, Eye, EyeOff
@@ -83,7 +83,6 @@ function FormInput({ id, label, type = 'text', name, required, defaultValue, pla
 }
 
 function LoginFormContent() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const [error, setError] = useState(() => {
     const errorParam = searchParams.get('error');
@@ -94,6 +93,12 @@ function LoginFormContent() {
     }
     return '';
   });
+
+  const infoMessage = searchParams.get('verified') === 'true'
+    ? 'Email verified successfully! Once approved by the administrator, you can sign in below.'
+    : searchParams.get('reset') === 'success'
+      ? 'Password updated successfully! Please sign in with your new password.'
+      : '';
 
   const [loading, setLoading] = useState(false);
   const [showPw, setShowPw] = useState(false);
@@ -113,26 +118,41 @@ function LoginFormContent() {
     setLoading(true);
     setError('');
     const fd = new FormData(e.target);
+    const email = String(fd.get('email') || '').trim().toLowerCase();
+    const password = String(fd.get('password') || '');
+
+    if (!email || !password) {
+      setError('Please enter both your email address and password.');
+      setLoading(false);
+      return;
+    }
+
     try {
       const res = await signIn('credentials', {
         redirect: false,
-        email: fd.get('email'),
-        password: fd.get('password'),
+        email,
+        password,
       });
-      if (res?.error) {
-        setError(res.error === 'CredentialsSignin' ? 'Invalid credentials. Please verify your email and password.' : res.error);
+      if (!res || res.error) {
+        setError(
+          !res?.error || res.error === 'CredentialsSignin'
+            ? 'Invalid credentials. Please verify your email and password.'
+            : res.error
+        );
       } else {
         const sessionRes = await fetch('/api/auth/session', { cache: 'no-store' });
         const sessionData = sessionRes.ok ? await sessionRes.json() : null;
         const role = sessionData?.user?.role;
-        if (role === 'ADMIN' || role === 'STAFF') {
-          router.push('/admin/dashboard');
+        const rawCallback = searchParams.get('callbackUrl');
+        const safeCallback = rawCallback && rawCallback.startsWith('/') && !rawCallback.startsWith('//') ? rawCallback : null;
+
+        if (role === 'ADMIN' || role === 'SUPER_ADMIN' || role === 'STAFF') {
+          window.location.assign(safeCallback && safeCallback.startsWith('/admin') ? safeCallback : '/admin/dashboard');
         } else if (role === 'CUSTOMER') {
-          router.push('/portal');
+          window.location.assign(safeCallback && safeCallback.startsWith('/portal') ? safeCallback : '/portal');
         } else {
-          router.push('/');
+          window.location.assign('/');
         }
-        router.refresh();
       }
     } catch {
       setError('A network error occurred. Please try again.');
@@ -165,6 +185,20 @@ function LoginFormContent() {
           Access your ORGI client portal to manage service requests, assets and billing.
         </p>
       </div>
+
+      {/* ── Success / Info Alert ── */}
+      {infoMessage && !error && (
+        <div
+          role="status"
+          style={{
+            padding: '12px 14px', borderRadius: '6px', marginBottom: '20px',
+            background: 'rgba(16,185,129,0.08)',
+            border: '1px solid rgba(16,185,129,0.25)',
+          }}
+        >
+          <p style={{ fontSize: '13px', color: '#34d399', lineHeight: 1.5 }}>{infoMessage}</p>
+        </div>
+      )}
 
       {/* ── Error Alert ── */}
       {error && (

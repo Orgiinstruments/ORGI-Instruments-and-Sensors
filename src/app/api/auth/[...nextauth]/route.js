@@ -28,6 +28,10 @@ export const authOptions = {
 
         if (!user || !user.password) return null;
 
+        const isPasswordValid = await bcrypt.compare(credentials.password, user.password);
+
+        if (!isPasswordValid) return null;
+
         if (user.role === "ADMIN" && email !== "jkporgi@gmail.com") {
           throw new Error("Unauthorized administrator account.");
         }
@@ -48,10 +52,6 @@ export const authOptions = {
           throw new Error("Please verify your email address before signing in.");
         }
 
-        const isPasswordValid = await bcrypt.compare(credentials.password, user.password);
-
-        if (!isPasswordValid) return null;
-
         return { id: user.id, name: user.name, email: user.email, role: user.role };
       }
     })
@@ -62,6 +62,8 @@ export const authOptions = {
         token.role = user.role || "PENDING";
         token.id = user.id;
         token.email = user.email;
+        token.revoked = false;
+        return token;
       }
 
       if (!token?.id) {

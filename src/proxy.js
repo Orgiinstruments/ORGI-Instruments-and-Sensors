@@ -4,11 +4,12 @@ import { NextResponse } from "next/server";
 export default withAuth(
   function middleware(req) {
     const { token } = req.nextauth;
+    const activeToken = token && !token.revoked && token.role ? token : null;
     const { pathname } = req.nextUrl;
 
-    if ((pathname === "/auth/login" || pathname === "/auth/register" || pathname === "/admin/login") && token) {
-      if (token.role === "CUSTOMER") {
-        return NextResponse.redirect(new URL("/", req.url));
+    if ((pathname === "/auth/login" || pathname === "/auth/register" || pathname === "/admin/login") && activeToken) {
+      if (activeToken.role === "CUSTOMER") {
+        return NextResponse.redirect(new URL("/portal", req.url));
       } else {
         return NextResponse.redirect(new URL("/admin/dashboard", req.url));
       }
@@ -18,16 +19,16 @@ export default withAuth(
 
     // Role-based protection for /admin and /api/admin routes
     if (pathname.startsWith("/admin") || pathname.startsWith("/api/admin")) {
-      if (!token) {
+      if (!activeToken) {
         if (pathname === "/admin/login") {
-           return NextResponse.redirect(new URL("/auth/login", req.url));
+          return NextResponse.redirect(new URL("/auth/login", req.url));
         }
         if (isApiRoute) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
         return NextResponse.redirect(new URL("/auth/login", req.url));
       }
 
       // Customers should not access admin panel or admin APIs
-      if (token.role === "CUSTOMER") {
+      if (activeToken.role === "CUSTOMER") {
         if (isApiRoute) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
         return NextResponse.redirect(new URL("/portal", req.url));
       }
@@ -42,7 +43,7 @@ export default withAuth(
          pathname.startsWith("/api/admin/settings") ||
          pathname.startsWith("/api/admin/media") ||
          pathname.startsWith("/api/admin/content")) &&
-        token?.role !== "SUPER_ADMIN" && token?.role !== "ADMIN"
+        activeToken.role !== "SUPER_ADMIN" && activeToken.role !== "ADMIN"
       ) {
         if (isApiRoute) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
         return NextResponse.redirect(new URL("/admin/dashboard", req.url));
@@ -51,12 +52,12 @@ export default withAuth(
 
     // Role-based protection for /portal and /api/portal routes
     if (pathname.startsWith("/portal") || pathname.startsWith("/api/portal")) {
-      if (!token) {
+      if (!activeToken) {
         if (isApiRoute) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
         return NextResponse.redirect(new URL("/auth/login?callbackUrl=/portal", req.url));
       }
 
-      if (token.role !== "CUSTOMER") {
+      if (activeToken.role !== "CUSTOMER") {
         if (isApiRoute) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
         return NextResponse.redirect(new URL("/admin/dashboard", req.url));
       }

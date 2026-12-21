@@ -127,6 +127,7 @@ export default function RegisterPage() {
       setSuccessMsg(
         'Your account registration has been submitted successfully. Please verify your email via the link sent to your inbox, and wait for administrator approval before signing in.'
       );
+      e.target.reset();
       setLoading(false);
     } catch {
       setError('A network error occurred. Please try again.');

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/lib/db';
+import { randomUUID } from 'crypto';
 import bcrypt from 'bcryptjs';
 import { checkRateLimit, getClientIp } from '@/lib/rateLimit';
 import { logger } from '@/lib/logger';
@@ -15,11 +16,16 @@ export async function POST(req) {
       return NextResponse.json({ message: 'Too many requests. Please try again later.' }, { status: 429 });
     }
 
-    const { name, email: rawEmail, password, confirmPassword } = await req.json();
+    const { name: rawName, email: rawEmail, password, confirmPassword } = await req.json();
+    const name = typeof rawName === 'string' ? rawName.trim() : '';
     const email = typeof rawEmail === 'string' ? rawEmail.trim().toLowerCase() : '';
 
     if (!name || !email || !password) {
       return NextResponse.json({ message: 'Missing required fields' }, { status: 400 });
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return NextResponse.json({ message: 'Please enter a valid email address' }, { status: 400 });
     }
 
     if (confirmPassword !== undefined && password !== confirmPassword) {
@@ -53,20 +59,22 @@ export async function POST(req) {
       },
     });
 
-    await publishBusinessEvent({
-      eventName: 'STAFF_REGISTRATION_PENDING',
-      module: 'AUTH',
-      actorId: newUser.id,
-      entityType: 'User',
-      entityId: newUser.id,
-      severity: 'WARNING',
-      summary: `New staff account registration awaiting Admin approval: ${name} (${email}).`,
-    });
+    try {
+      await publishBusinessEvent({
+        eventName: 'STAFF_REGISTRATION_PENDING',
+        module: 'AUTH',
+        actorId: newUser.id,
+        entityType: 'User',
+        entityId: newUser.id,
+        severity: 'WARNING',
+        summary: `New staff account registration awaiting Admin approval: ${name} (${email}).`,
+      });
+    } catch (eventError) {
+      logger.error('Failed to publish registration pending event', eventError);
+    }
 
-    const { sendVerificationEmail } = await import('@/lib/email');
-    
-    const token = crypto.randomUUID();
-    const expires = new Date(new Date().getTime() + 1000 * 60 * 60 * 24); // 24 hours
+    const token = randomUUID();
+    const expires = new Date(Date.now() + 1000 * 60 * 60 * 24); // 24 hours
 
     await db.verificationToken.create({
       data: {
@@ -76,7 +84,12 @@ export async function POST(req) {
       }
     });
 
-    await sendVerificationEmail(email, token);
+    try {
+      const { sendVerificationEmail } = await import('@/lib/email');
+      await sendVerificationEmail(email, token);
+    } catch (emailError) {
+      logger.error('Failed to send verification email during registration', emailError);
+    }
 
     return NextResponse.json(
       { message: 'Account created successfully' },

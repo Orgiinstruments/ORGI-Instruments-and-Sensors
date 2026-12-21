@@ -15,7 +15,8 @@ export async function POST(req) {
       return NextResponse.json({ message: 'Too many requests. Please try again later.' }, { status: 429 });
     }
 
-    const { email } = await req.json();
+    const { email: rawEmail } = await req.json();
+    const email = typeof rawEmail === 'string' ? rawEmail.trim().toLowerCase() : '';
 
     if (!email) {
       return NextResponse.json({ message: 'Email is required' }, { status: 400 });

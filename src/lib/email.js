@@ -27,8 +27,11 @@ const sendMailSafe = async (options) => {
   return transporter.sendMail(options);
 };
 
+const getBaseUrl = () =>
+  (process.env.NEXTAUTH_URL || process.env.NEXT_PUBLIC_SITE_URL || 'https://orgiinstrumentsandsensors.vercel.app').replace(/\/$/, '');
+
 export const sendVerificationEmail = async (email, token) => {
-  const confirmLink = `${process.env.NEXTAUTH_URL}/auth/verify-email?token=${token}`;
+  const confirmLink = `${getBaseUrl()}/auth/verify-email?token=${token}`;
 
   const mailOptions = {
     from: `"ORGI" <${process.env.SMTP_USER}>`,
@@ -48,7 +51,7 @@ export const sendVerificationEmail = async (email, token) => {
 };
 
 export const sendPasswordResetEmail = async (email, token) => {
-  const resetLink = `${process.env.NEXTAUTH_URL}/auth/reset-password?token=${token}`;
+  const resetLink = `${getBaseUrl()}/auth/reset-password?token=${token}`;
 
   const mailOptions = {
     from: `"ORGI" <${process.env.SMTP_USER}>`,
@@ -104,7 +107,7 @@ export const sendAdminInquiryNotification = async (inquiryData) => {
           </table>
 
           <p style="margin: 24px 0 0;">
-            <a href="${process.env.NEXTAUTH_URL}/admin/dashboard" style="display: inline-block; padding: 12px 24px; background-color: #000; color: #fff; text-decoration: none; font-size: 12px; letter-spacing: 1px; text-transform: uppercase;">View in Admin Panel</a>
+            <a href="${getBaseUrl()}/admin/dashboard" style="display: inline-block; padding: 12px 24px; background-color: #000; color: #fff; text-decoration: none; font-size: 12px; letter-spacing: 1px; text-transform: uppercase;">View in Admin Panel</a>
           </p>
         </div>
       </div>
