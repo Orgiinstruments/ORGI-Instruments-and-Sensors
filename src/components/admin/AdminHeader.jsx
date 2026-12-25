@@ -181,7 +181,7 @@ export default function AdminHeader({ session, initialNotifications }) {
           >
             <Bell size={17} />
             {unreadCount > 0 && (
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-admin-danger rounded-full border-2 border-admin-surface animate-pulse" />
+              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-admin-danger rounded-full border-2 border-admin-surface" />
             )}
           </button>
 

@@ -31,3 +31,9 @@ CREATE TABLE IF NOT EXISTS "StockCount" (
 );
 CREATE INDEX IF NOT EXISTS "StockCount_status_idx" ON "StockCount"("status");
 CREATE INDEX IF NOT EXISTS "StockCount_itemId_warehouseId_idx" ON "StockCount"("itemId", "warehouseId");
+
+-- Enable Row-Level Security on new tables (default-deny for public/anon PostgREST)
+ALTER TABLE "CalibrationRecord" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "StockCount" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "WorkChecklistItem" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "WorkspaceDocument" ENABLE ROW LEVEL SECURITY;

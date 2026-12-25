@@ -6,7 +6,6 @@ import {
   FileText,
   ArrowRight,
   Printer,
-  Loader2,
   AlertCircle,
   CreditCard,
 } from "lucide-react";
@@ -312,7 +311,7 @@ export default function WorkOrderInvoiceGenerator({ workOrder, existingInvoices 
                 >
                   {loading ? (
                     <>
-                      <Loader2 size={14} className="animate-spin" />
+                      <span aria-hidden="true">…</span>
                       <span>Generating...</span>
                     </>
                   ) : (

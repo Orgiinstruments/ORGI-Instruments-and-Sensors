@@ -160,6 +160,7 @@ export default function AdminSidebar({ user }) {
                         <Link
                           key={item.href}
                           href={item.href}
+                          prefetch={false}
                           title={collapsed ? item.label : undefined}
                           className={`relative flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-200 group cursor-pointer
                             ${collapsed ? 'justify-center' : ''}
@@ -285,6 +286,7 @@ export default function AdminSidebar({ user }) {
                             <Link
                               key={item.href}
                               href={item.href}
+                              prefetch={false}
                               onClick={() => setMobileOpen(false)}
                               title={collapsed ? item.label : undefined}
                               className={`relative flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-200 group cursor-pointer

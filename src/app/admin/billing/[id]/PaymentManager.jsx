@@ -7,7 +7,6 @@ import {
   CheckCircle,
   History,
   AlertCircle,
-  Loader2,
   CreditCard,
 } from "lucide-react";
 import { recordInvoicePaymentAction } from "@/app/actions/commercial";
@@ -245,7 +244,7 @@ export default function PaymentManager({ invoice, payments = [] }) {
             >
               {loading ? (
                 <>
-                  <Loader2 size={16} className="animate-spin" />
+                  <span aria-hidden="true">…</span>
                   <span>Recording Payment...</span>
                 </>
               ) : (

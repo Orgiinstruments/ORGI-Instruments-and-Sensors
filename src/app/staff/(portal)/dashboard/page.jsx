@@ -3,6 +3,8 @@ import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 import { db } from '@/lib/db';
 import { ClipboardList, MessageSquare, Wrench } from 'lucide-react';
 import Link from 'next/link';
+import { Suspense } from 'react';
+import StaffHighlights from '@/components/staff/StaffHighlights';
 
 export const metadata = {
   title: 'Staff Dashboard | ORGI Instruments & Sensors',
@@ -19,49 +21,19 @@ export default async function StaffDashboardPage() {
   };
   let recentInquiries = [];
   let myReqs = [];
-  let upcomingVisits = [];
-  let overdueFollowUps = [];
-  let unread = 0;
-  let pendingSteps = 0;
-  let assignedDocuments = 0;
   let dbUnavailable = false;
 
   try {
-    const assignedOrders = await db.workOrder.findMany({ where: { assignedToId: userId }, select: { id: true } });
-    [pendingSteps, assignedDocuments] = await Promise.all([
-      db.workChecklistItem.count({ where: { workOrderId: { in: assignedOrders.map(o => o.id) }, completedAt: null } }),
-      db.workspaceDocument.count({ where: { assignedToId: userId } }),
+    const [openInquiries, activeWorkOrders, myRequisitions, inquiries, requisitions] = await Promise.all([
+      db.inquiry.count({ where: { assignedToId: userId, status: { in: ['NEW', 'CONTACTED', 'REQUIREMENT_VERIFIED', 'QUOTATION'] } } }),
+      db.workOrder.count({ where: { assignedToId: userId, status: { in: ['IN_PROGRESS', 'SCHEDULED', 'ASSIGNED'] } } }),
+      db.purchaseRequisition.count({ where: { requestedById: userId } }),
+      db.inquiry.findMany({ where: { assignedToId: userId }, orderBy: { createdAt: 'desc' }, take: 6, select: { id: true, name: true, company: true, service: true, status: true, createdAt: true } }),
+      db.purchaseRequisition.findMany({ where: { requestedById: userId }, orderBy: { createdAt: 'desc' }, take: 6, select: { id: true, prNumber: true, status: true, totalEstimated: true, createdAt: true } }),
     ]);
-    const today = new Date(new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10) + 'T00:00:00+05:30');
-    [upcomingVisits, overdueFollowUps, unread] = await Promise.all([
-      db.serviceVisit.findMany({ where: { technicianId: userId, date: { gte: today }, status: { in: ['SCHEDULED', 'ASSIGNED', 'IN_PROGRESS'] } }, include: { customer: true }, orderBy: { date: 'asc' }, take: 5 }),
-      db.followUp.findMany({ where: { userId, status: 'PENDING', date: { lt: today } }, include: { inquiry: true }, orderBy: { date: 'asc' }, take: 5 }),
-      db.notification.count({ where: { userId, read: false } }),
-    ]);
-    const openInquiries = await db.inquiry.count({
-      where: { assignedToId: userId, status: { in: ['NEW', 'CONTACTED', 'REQUIREMENT_VERIFIED', 'QUOTATION'] } },
-    });
-    const activeWorkOrders = await db.workOrder.count({
-      where: { assignedToId: userId, status: { in: ['IN_PROGRESS', 'SCHEDULED', 'ASSIGNED'] } },
-    });
-    const myRequisitions = await db.purchaseRequisition.count({
-      where: { requestedById: userId },
-    });
     stats = { openInquiries, activeWorkOrders, myRequisitions };
-
-    recentInquiries = await db.inquiry.findMany({
-      where: { assignedToId: userId },
-      orderBy: { createdAt: 'desc' },
-      take: 6,
-      select: { id: true, name: true, company: true, service: true, status: true, createdAt: true },
-    });
-
-    myReqs = await db.purchaseRequisition.findMany({
-      where: { requestedById: userId },
-      orderBy: { createdAt: 'desc' },
-      take: 6,
-      select: { id: true, prNumber: true, status: true, totalEstimated: true, createdAt: true },
-    });
+    recentInquiries = inquiries;
+    myReqs = requisitions;
   } catch {
     dbUnavailable = true;
   }
@@ -77,22 +49,9 @@ export default async function StaffDashboardPage() {
         </p>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2">
-        <section className="p-5 rounded-xl bg-[#0d1424] border border-white/10 space-y-2">
-          <h3 className="font-semibold"><Link href="/staff/service-visits">Upcoming visits</Link></h3>
-          {upcomingVisits.length ? upcomingVisits.map(v => <p key={v.id} className="text-sm text-white/70">{v.customer.companyName} - {v.date.toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata' })}</p>) : <p className="text-sm text-white/50">No upcoming visits.</p>}
-        </section>
-        <section className="p-5 rounded-xl bg-[#0d1424] border border-white/10 space-y-2">
-          <h3 className="font-semibold"><Link href="/staff/follow-ups">Overdue follow-ups</Link></h3>
-          {overdueFollowUps.length ? overdueFollowUps.map(f => <p key={f.id} className="text-sm text-amber-300"><Link href={`/staff/records/inquiries/${f.inquiryId}`}>{f.inquiry.referenceNumber}</Link> - {f.date.toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata' })}</p>) : <p className="text-sm text-white/50">No overdue follow-ups.</p>}
-        </section>
-        <Link href="/staff/tasks" className="p-4 rounded-lg border border-white/10 text-cyan-300">View assigned tasks</Link>
-        <Link href="/staff/notifications" className="p-4 rounded-lg border border-white/10 text-cyan-300">Notifications · {unread} unread</Link>
-        <Link href="/staff/checklists" className="p-4 rounded-lg border border-white/10 text-cyan-300">Checklist steps · {pendingSteps} pending</Link>
-        <Link href="/staff/documents" className="p-4 rounded-lg border border-white/10 text-cyan-300">Assigned documents · {assignedDocuments}</Link>
-        <Link href="/staff/schedule" className="p-4 rounded-lg border border-white/10 text-cyan-300">Open my calendar</Link>
-        <Link href="/staff/reports" className="p-4 rounded-lg border border-white/10 text-cyan-300">Monthly work report</Link>
-      </div>
+      <Suspense fallback={<p className="text-sm text-white/50">Loading work highlights...</p>}>
+        <StaffHighlights userId={userId} />
+      </Suspense>
 
       {dbUnavailable && (
         <div className="p-4 rounded-lg border border-amber-500/30 bg-amber-500/10 text-amber-200 text-sm">

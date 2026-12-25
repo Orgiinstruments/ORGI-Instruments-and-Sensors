@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
-import { Plus, Trash2, ArrowLeft, Save, Calculator, User, AlertCircle, Loader2 } from "lucide-react";
+import { Plus, Trash2, ArrowLeft, Save, Calculator, User, AlertCircle } from "lucide-react";
 import Link from "next/link";
 import { createQuotationAction } from "@/app/actions/commercial";
 
@@ -476,7 +476,7 @@ export default function QuotationCreateForm({ customers = [], inquiries = [], st
             >
               {isSubmitting ? (
                 <>
-                  <Loader2 size={18} className="animate-spin" />
+                  <span aria-hidden="true">…</span>
                   <span>Saving Quotation...</span>
                 </>
               ) : (

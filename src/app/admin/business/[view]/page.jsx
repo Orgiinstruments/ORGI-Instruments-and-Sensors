@@ -27,21 +27,23 @@ export default async function BusinessPage({ params, searchParams }) {
     ]);
     const workload = new Map();
     events.forEach(e => { if (e.owner) workload.set(e.owner, (workload.get(e.owner) || 0) + 1); });
+    const selectedOrder = orders.find(o => o.id === input?.order);
     content = <>
       <Panel title="Monthly workload">{[...workload].map(([name, count]) => <p key={name}>{name} - {count} scheduled entries</p>)}{!workload.size && <p>No assigned entries this month.</p>}</Panel>
       <BusinessCalendar range={range} events={events} base="/admin/business/schedule" team />
       <Panel title="Assign and plan work"><p className="text-sm">Active work orders, up to 100.</p>
-        {orders.map(o => <details key={o.id} className="border-t border-current/15 py-3"><summary className="cursor-pointer">{o.workOrderNumber} - {o.customer.companyName} - {o.assignedTo?.name || 'Unassigned'}</summary>
-          <BusinessForm operation="schedule-order" id={o.id} label="Save schedule">
-            <SelectField name="technician" label="Assigned staff" value={o.assignedToId} options={options(staff, x => x.name || x.email)} />
-            <Field name="date" label="Scheduled date" type="date" value={o.scheduledDate ? new Date(o.scheduledDate.getTime() + 330 * 60000).toISOString().slice(0, 10) : ''} />
+        {orders.map(o => <p key={o.id} className="border-t border-current/15 py-2"><Link className="underline" prefetch={false} href={`?month=${range.month}&order=${o.id}`}>{o.workOrderNumber} - {o.customer.companyName} - {o.assignedTo?.name || 'Unassigned'}</Link></p>)}
+        {selectedOrder && <div className="border-t border-current/15 py-3 space-y-3"><h4 className="font-semibold">{selectedOrder.workOrderNumber}</h4>
+          <BusinessForm operation="schedule-order" id={selectedOrder.id} label="Save schedule">
+            <SelectField name="technician" label="Assigned staff" value={selectedOrder.assignedToId} options={options(staff, x => x.name || x.email)} />
+            <Field name="date" label="Scheduled date" type="date" value={selectedOrder.scheduledDate ? new Date(selectedOrder.scheduledDate.getTime() + 330 * 60000).toISOString().slice(0, 10) : ''} />
           </BusinessForm>
-          <BusinessForm operation="add-checklist" id={o.id} label="Add checklist step">
+          <BusinessForm operation="add-checklist" id={selectedOrder.id} label="Add checklist step">
             <Field name="title" label="Step" /><SelectField name="priority" label="Priority" options={['LOW', 'NORMAL', 'HIGH', 'URGENT'].map(x => [x, x])} />
             <Field name="date" label="Due date" type="date" optional />
           </BusinessForm>
-          <Link href={`/admin/work-orders/${o.id}`} className="underline">Open work order</Link>
-        </details>)}
+          <Link href={`/admin/work-orders/${selectedOrder.id}`} className="underline">Open work order</Link>
+        </div>}
       </Panel>
     </>;
   } else if (view === 'customers') {

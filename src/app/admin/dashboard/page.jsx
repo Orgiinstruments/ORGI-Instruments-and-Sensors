@@ -7,7 +7,8 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import ScrollReveal from '@/components/animations/ScrollReveal';
-import { managementReport } from '@/lib/workspace/reports';
+import { dashboardFinance } from '@/lib/workspace/reports';
+import { Suspense } from 'react';
 
 export const metadata = { title: 'Dashboard | ORGI Admin' };
 
@@ -60,67 +61,50 @@ function SectionHeader({ title, icon: Icon, accent }) {
   );
 }
 
+async function FinanceOverview() {
+  const businessReport = await dashboardFinance();
+  return <section>
+    <SectionHeader title={`Business overview - ${businessReport.month}`} icon={TrendingUp} accent="#10B981" />
+    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      {businessReport.rows.map(([label, value]) => <KpiCard key={label} label={label} value={value} icon={Activity} color="#10B981" href="/admin/business/reports" />)}
+    </div>
+  </section>;
+}
+
 export default async function AdminDashboardPage() {
   const session = await requireOwnerAdmin();
-  const businessReport = await managementReport();
 
   // ── CRM KPIs ────────────────────────────────────────────
-  const [newInquiries, openInquiries, quotations, _wonInquiries, portalRequests] = await Promise.all([
-    db.inquiry.count({ where: { status: 'NEW' } }),
-    db.inquiry.count({ where: { status: { in: ['NEW', 'CONTACTED', 'REQUIREMENT_VERIFIED', 'QUOTATION', 'NEGOTIATION'] } } }),
-    db.inquiry.count({ where: { status: 'QUOTATION' } }),
-    db.inquiry.count({ where: { status: 'WON' } }),
-    // eslint-disable-next-line react-hooks/purity
-    db.inquiry.count({ where: { status: 'NEW', createdAt: { gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) } } }),
-  ]);
 
-  // Recent portal inquiries (last 5 new ones)
-  const recentPortalInquiries = await db.inquiry.findMany({
-    where: { status: 'NEW' },
-    orderBy: { createdAt: 'desc' },
-    take: 5,
-  });
-
-  // ── Operations KPIs ─────────────────────────────────────
-  const [activeWorkOrders, scheduledWorkOrders, activeAMCs] = await Promise.all([
+  const nowMs = new Date().getTime();
+  const todayKey = new Date(nowMs + 330 * 60000).toISOString().slice(0, 10);
+  const todayStart = new Date(todayKey + 'T00:00:00+05:30');
+  const todayEnd = new Date(todayStart.getTime() + 86400000);
+  const [
+    pipelineData, portalRequests, recentPortalInquiries, activeWorkOrders,
+    scheduledWorkOrders, activeAMCs, followUpsToday, overdueFollowUps,
+    upcomingFollowUpsList, overdueFollowUpsList, servicesData,
+  ] = await Promise.all([
+    db.inquiry.groupBy({ by: ['status'], _count: { status: true } }),
+    db.inquiry.count({ where: { status: 'NEW', createdAt: { gte: new Date(nowMs - 7 * 86400000) } } }),
+    db.inquiry.findMany({ where: { status: 'NEW' }, orderBy: { createdAt: 'desc' }, take: 5,
+      select: { id: true, referenceNumber: true, name: true, company: true, service: true, status: true, createdAt: true } }),
     db.workOrder.count({ where: { status: 'IN_PROGRESS' } }),
     db.workOrder.count({ where: { status: 'SCHEDULED' } }),
     db.aMC.count({ where: { status: 'ACTIVE' } }),
-  ]);
-
-  // ── Follow-ups ──────────────────────────────────────────
-  const todayStart = new Date(); todayStart.setHours(0, 0, 0, 0);
-  const todayEnd   = new Date(); todayEnd.setHours(23, 59, 59, 999);
-
-  const [followUpsToday, overdueFollowUps, upcomingFollowUpsList, overdueFollowUpsList] = await Promise.all([
-    db.followUp.count({ where: { date: { gte: todayStart, lte: todayEnd }, status: 'PENDING' } }),
+    db.followUp.count({ where: { date: { gte: todayStart, lt: todayEnd }, status: 'PENDING' } }),
     db.followUp.count({ where: { date: { lt: todayStart }, status: 'PENDING' } }),
-    db.followUp.findMany({
-      where: { date: { gte: todayStart }, status: 'PENDING' },
-      orderBy: { date: 'asc' }, take: 5, include: { inquiry: true }
-    }),
-    db.followUp.findMany({
-      where: { date: { lt: todayStart }, status: 'PENDING' },
-      orderBy: { date: 'desc' }, take: 5, include: { inquiry: true }
-    }),
+    db.followUp.findMany({ where: { date: { gte: todayStart }, status: 'PENDING' }, orderBy: { date: 'asc' }, take: 5, include: { inquiry: true } }),
+    db.followUp.findMany({ where: { date: { lt: todayStart }, status: 'PENDING' }, orderBy: { date: 'desc' }, take: 5, include: { inquiry: true } }),
+    db.inquiry.groupBy({ by: ['service'], _count: { service: true }, orderBy: { _count: { service: 'desc' } }, take: 8 }),
   ]);
-
-  // ── Service Demand ───────────────────────────────────────
-  const servicesData = await db.inquiry.groupBy({
-    by: ['service'], _count: { service: true },
-    orderBy: { _count: { service: 'desc' } }
-  });
-  const maxServiceCount = servicesData.length > 0
-    ? Math.max(...servicesData.map(s => s._count.service))
-    : 1;
-
-  // ── Pipeline ─────────────────────────────────────────────
+  const pipelineMap = Object.fromEntries(pipelineData.map(x => [x.status, x._count.status]));
+  const newInquiries = pipelineMap.NEW || 0;
+  const openInquiries = ['NEW', 'CONTACTED', 'REQUIREMENT_VERIFIED', 'QUOTATION', 'NEGOTIATION'].reduce((n, s) => n + (pipelineMap[s] || 0), 0);
+  const quotations = pipelineMap.QUOTATION || 0;
+  const pipelineTotal = Object.values(pipelineMap).reduce((n, v) => n + v, 0) || 1;
   const pipelineStatuses = ['NEW', 'CONTACTED', 'REQUIREMENT_VERIFIED', 'QUOTATION', 'NEGOTIATION', 'WON', 'LOST'];
-  const pipelineData = await db.inquiry.groupBy({ by: ['status'], _count: { status: true } });
-  const pipelineMap = pipelineData.reduce((acc, curr) => {
-    acc[curr.status] = curr._count.status; return acc;
-  }, {});
-  const pipelineTotal = Object.values(pipelineMap).reduce((s, v) => s + v, 0) || 1;
+  const maxServiceCount = Math.max(1, ...servicesData.map(s => s._count.service));
 
   // Bar colors for service demand
   const barColors = [
@@ -153,12 +137,7 @@ export default async function AdminDashboardPage() {
         </div>
       </ScrollReveal>
 
-      <section>
-        <SectionHeader title={`Business overview - ${businessReport.month}`} icon={TrendingUp} accent="#10B981" />
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-          {businessReport.rows.slice(0, 4).map(([label, value]) => <KpiCard key={label} label={label} value={value} icon={Activity} color="#10B981" href="/admin/business/reports" />)}
-        </div>
-      </section>
+      <Suspense fallback={<p className="text-sm text-admin-muted">Loading business totals...</p>}><FinanceOverview /></Suspense>
 
       {/* ── CRM KPIs ─────────────────────────────────────── */}
       <ScrollReveal delay={0.1}>

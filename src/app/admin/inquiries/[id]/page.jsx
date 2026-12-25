@@ -187,7 +187,7 @@ export default async function (props) {
               <h2 className="font-semibold text-admin-heading flex items-center gap-2"><User size={18} className="text-blue-500"/> Customer Information</h2>
               {duplicates.length > 0 && (
                 <span className="text-xs bg-amber-100 text-amber-800 border border-amber-200 px-2 py-1 rounded flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span> {duplicates.length} duplicate(s) found
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span> {duplicates.length} duplicate(s) found
                 </span>
               )}
             </div>

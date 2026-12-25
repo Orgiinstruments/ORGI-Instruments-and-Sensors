@@ -8,7 +8,6 @@ import {
   XCircle,
   Wrench,
   ArrowRight,
-  Loader2,
   AlertCircle,
 } from "lucide-react";
 import Link from "next/link";
@@ -116,7 +115,7 @@ export default function QuotationActionButtons({ quotation, existingWorkOrder })
           >
             {loading ? (
               <>
-                <Loader2 size={16} className="animate-spin" />
+                <span aria-hidden="true">…</span>
                 <span>Converting to Work Order...</span>
               </>
             ) : (
@@ -144,7 +143,7 @@ export default function QuotationActionButtons({ quotation, existingWorkOrder })
               disabled={loading}
               className="w-full flex justify-center items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded text-sm font-medium transition-colors disabled:opacity-50 cursor-pointer"
             >
-              {loading ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
+              {loading ? <span aria-hidden="true">…</span> : <Send size={16} />}
               <span>Mark as Sent to Client</span>
             </button>
             <button
@@ -153,7 +152,7 @@ export default function QuotationActionButtons({ quotation, existingWorkOrder })
               disabled={loading}
               className="w-full flex justify-center items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 rounded text-sm font-medium transition-colors disabled:opacity-50 cursor-pointer"
             >
-              {loading ? <Loader2 size={16} className="animate-spin" /> : <CheckCircle size={16} />}
+              {loading ? <span aria-hidden="true">…</span> : <CheckCircle size={16} />}
               <span>Mark as Accepted (Direct PO)</span>
             </button>
           </>
@@ -167,7 +166,7 @@ export default function QuotationActionButtons({ quotation, existingWorkOrder })
               disabled={loading}
               className="w-full flex justify-center items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded text-sm font-medium transition-colors disabled:opacity-50 cursor-pointer"
             >
-              {loading ? <Loader2 size={16} className="animate-spin" /> : <CheckCircle size={16} />}
+              {loading ? <span aria-hidden="true">…</span> : <CheckCircle size={16} />}
               <span>Mark as Accepted</span>
             </button>
             <button
@@ -176,7 +175,7 @@ export default function QuotationActionButtons({ quotation, existingWorkOrder })
               disabled={loading}
               className="w-full flex justify-center items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded text-sm font-medium transition-colors disabled:opacity-50 cursor-pointer"
             >
-              {loading ? <Loader2 size={16} className="animate-spin" /> : <XCircle size={16} />}
+              {loading ? <span aria-hidden="true">…</span> : <XCircle size={16} />}
               <span>Mark as Rejected</span>
             </button>
           </>

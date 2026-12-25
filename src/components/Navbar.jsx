@@ -49,7 +49,6 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [showPortalModal, setShowPortalModal] = useState(false);
-  const logoClickRef = useRef({ count: 0, timer: null });
   const [activeDropdown, setActiveDropdown] = useState(null);
 
   const handleLogoClick = useCallback((e) => {
@@ -137,16 +136,17 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Handle ESC key to close mobile menu
+  // Handle ESC key to close mobile menu and portal modal
   useEffect(() => {
     const handleEsc = (e) => {
-      if (e.key === 'Escape' && isOpen) {
-        toggleMenu();
+      if (e.key === 'Escape') {
+        if (isOpen) toggleMenu();
+        if (showPortalModal) setShowPortalModal(false);
       }
     };
     window.addEventListener('keydown', handleEsc);
     return () => window.removeEventListener('keydown', handleEsc);
-  }, [isOpen, toggleMenu]);
+  }, [isOpen, showPortalModal, toggleMenu]);
 
   // Global search shortcut (Ctrl+K / Cmd+K)
   useEffect(() => {
@@ -314,6 +314,16 @@ const Navbar = () => {
 
             <div className="w-[1px] h-4 bg-white/15 mx-1" />
 
+            <button
+              type="button"
+              onClick={() => setIsSearchOpen(true)}
+              aria-label="Open search dialog"
+              title="Search (Ctrl+K)"
+              className="inline-flex items-center justify-center w-8 h-8 rounded-full text-white/60 hover:text-white hover:bg-white/10 transition-colors"
+            >
+              <Search size={15} />
+            </button>
+
             {!session ? (
               <>
                 <Link
@@ -342,7 +352,13 @@ const Navbar = () => {
                   </span>
                 </Link>
                 <Link
-                  href={session.user?.role === 'CUSTOMER' ? '/portal' : '/admin/dashboard'}
+                  href={
+                    session.user?.role === 'CUSTOMER'
+                      ? '/portal'
+                      : session.user?.role === 'ADMIN' && session.user?.email?.toLowerCase() === 'jkporgi@gmail.com'
+                        ? '/admin/dashboard'
+                        : '/staff/dashboard'
+                  }
                   className="inline-flex items-center gap-2 px-4 py-1.5 border border-white/15 text-white/70 font-heading text-[11px] tracking-widest uppercase hover:text-white hover:bg-white/10 transition-colors duration-300 rounded-full"
                 >
                   Dashboard

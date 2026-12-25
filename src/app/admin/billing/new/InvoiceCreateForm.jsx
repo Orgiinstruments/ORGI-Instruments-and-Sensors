@@ -11,8 +11,7 @@ import {
   Wrench,
   FileText,
   AlertCircle,
-  Loader2,
-} from "lucide-react";
+  } from "lucide-react";
 import Link from "next/link";
 import { generateInvoiceAction } from "@/app/actions/commercial";
 
@@ -494,7 +493,7 @@ export default function InvoiceCreateForm({
             >
               {loading ? (
                 <>
-                  <Loader2 size={18} className="animate-spin" />
+                  <span aria-hidden="true">…</span>
                   <span>Issuing Tax Invoice...</span>
                 </>
               ) : (

@@ -2,6 +2,26 @@ import { db } from '@/lib/db';
 import { monthRange } from './calendar.mjs';
 
 const amount = x => Number(x || 0).toFixed(2);
+// Dashboard totals use database aggregates instead of loading invoice and payment rows.
+export async function dashboardFinance() {
+  const range = monthRange();
+  const dates = { gte: range.from, lt: range.to };
+  const [sales, payments, expenses, balances] = await Promise.all([
+    db.invoice.aggregate({ where: { issueDate: dates, status: { not: 'CANCELLED' } }, _sum: { grandTotal: true } }),
+    db.payment.aggregate({ where: { date: dates }, _sum: { amount: true } }),
+    db.expense.aggregate({ where: { expenseDate: dates, status: { in: ['APPROVED', 'POSTED'] } }, _sum: { amount: true } }),
+    db.$queryRaw`SELECT COALESCE(SUM(GREATEST(0, i."grandTotal" - COALESCE(p.paid, 0))), 0) AS total
+      FROM "Invoice" i
+      LEFT JOIN (SELECT "invoiceId", SUM(amount) AS paid FROM "Payment" GROUP BY "invoiceId") p ON p."invoiceId" = i.id
+      WHERE i.status IN ('ISSUED', 'SENT', 'PARTIALLY_PAID', 'OVERDUE')`,
+  ]);
+  return { month: range.month, rows: [
+    ['Invoiced sales (INR)', amount(sales._sum.grandTotal)],
+    ['Customer payments received (INR)', amount(payments._sum.amount)],
+    ['Approved expenses (INR)', amount(expenses._sum.amount)],
+    ['Outstanding receivables, current (INR)', amount(balances[0]?.total)],
+  ] };
+}
 export async function managementReport(month, userId) {
   const range = monthRange(month);
   const dates = { gte: range.from, lt: range.to };
