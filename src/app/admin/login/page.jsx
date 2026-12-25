@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, Suspense } from 'react';
+import { useState, Suspense } from 'react';
 import { signIn } from 'next-auth/react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
@@ -18,13 +18,6 @@ function AdminLoginForm() {
   });
   const [loading, setLoading] = useState(false);
   const [showPw, setShowPw] = useState(false);
-  const emailRef = useRef(null);
-
-  useEffect(() => {
-    if (emailRef.current && !emailRef.current.value) {
-      emailRef.current.value = 'jkporgi@gmail.com';
-    }
-  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -97,13 +90,12 @@ function AdminLoginForm() {
           <div className="relative">
             <Mail size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500" />
             <input
-              ref={emailRef}
               id="admin-email"
               name="email"
               type="email"
               required
-              defaultValue="jkporgi@gmail.com"
-              placeholder="jkporgi@gmail.com"
+              autoComplete="email"
+              placeholder="Enter administrator email"
               className="w-full pl-10 pr-4 py-3 rounded-lg bg-black border border-white/15 text-white text-sm placeholder:text-zinc-600 focus:outline-none focus:border-accent transition-colors"
             />
           </div>
