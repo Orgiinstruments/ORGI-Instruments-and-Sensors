@@ -53,17 +53,8 @@ const Navbar = () => {
   const [activeDropdown, setActiveDropdown] = useState(null);
 
   const handleLogoClick = useCallback((e) => {
-    logoClickRef.current.count += 1;
-    if (logoClickRef.current.timer) clearTimeout(logoClickRef.current.timer);
-    if (logoClickRef.current.count >= 5) {
-      e.preventDefault();
-      logoClickRef.current.count = 0;
-      setShowPortalModal(true);
-      return;
-    }
-    logoClickRef.current.timer = setTimeout(() => {
-      logoClickRef.current.count = 0;
-    }, 1500);
+    e.preventDefault();
+    setShowPortalModal(true);
   }, []);
   const dropdownTimeoutRef = useRef(null);
   const pathname = usePathname();
