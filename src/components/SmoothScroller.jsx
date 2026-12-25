@@ -10,6 +10,7 @@ export default function SmoothScroller({ children }) {
     if (
       pathname?.startsWith('/admin') || 
       pathname?.startsWith('/portal') ||
+      pathname?.startsWith('/staff') ||
       pathname?.startsWith('/auth')
     ) {
       return;
