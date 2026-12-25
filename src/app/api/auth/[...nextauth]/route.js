@@ -23,9 +23,15 @@ export const authOptions = {
 
         const email = credentials.email.trim().toLowerCase();
         const portalType = String(credentials.portalType || '').trim().toLowerCase();
-        const user = await db.user.findUnique({
-          where: { email }
-        });
+        let user;
+        try {
+          user = await db.user.findUnique({
+            where: { email }
+          });
+        } catch (err) {
+          logger.warn('Auth database lookup failed:', { code: err?.code || err?.name });
+          throw new Error("Database connection temporarily unavailable. Please try again in a moment.", { cause: err });
+        }
 
         if (!user || !user.password) return null;
 
