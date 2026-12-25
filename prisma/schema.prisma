@@ -11,6 +11,9 @@ datasource db {
 model User {
   id            String    @id @default(cuid())
   name          String?
+  department    String?
+  designation   String?
+  phone         String?
   email         String    @unique
   emailVerified DateTime?
   image         String?
@@ -1231,72 +1234,58 @@ model EmailDelivery {
   @@index([status])
 }
 
-model AutomationRule {
-  id               String   @id @default(cuid())
-  name             String
-  description      String?
-  module           String   // PROCUREMENT, INVENTORY, FINANCE, CRM, SERVICE
-  triggerType      String   // EVENT_TRIGGERED, SCHEDULED, CONDITION_BASED, THRESHOLD_BASED
-  triggerEvent     String
-  conditionJson    String?
-  actionType       String   // NOTIFY_ADMIN, PREPARE_REQUISITION, CREATE_REMINDER, PREPARE_REPORT
-  requiresApproval Boolean  @default(true)
-  isActive         Boolean  @default(true)
-  lastRunAt        DateTime?
-  createdById      String
-  createdAt        DateTime @default(now())
-  updatedAt        DateTime @updatedAt
-
-  executions AutomationExecution[]
+// Business workspace records. Referenced identifiers use the existing ERP records.
+model WorkspaceDocument {
+  id           String   @id @default(cuid())
+  title        String
+  url          String
+  category     String   @default("GENERAL")
+  assignedToId String?
+  customerId   String?
+  workOrderId  String?
+  createdById  String
+  createdAt    DateTime @default(now())
+  @@index([assignedToId])
+  @@index([customerId])
 }
 
-model AutomationExecution {
-  id                  String         @id @default(cuid())
-  ruleId              String
-  rule                AutomationRule @relation(fields: [ruleId], references: [id], onDelete: Cascade)
-  triggerSource       String
-  conditionsEvaluated String?
-  dataUsed            String?
-  proposedAction      String
-  approvalRequestId   String?
-  status              String         @default("PENDING_APPROVAL") // PENDING_APPROVAL, EXECUTED, FAILED, SKIPPED
-  failureReason       String?
-  correlationId       String?
-  executedAt          DateTime       @default(now())
+model CalibrationRecord {
+  id             String   @id @default(cuid())
+  equipmentId    String
+  performedAt    DateTime
+  dueAt          DateTime
+  certificateUrl String?
+  notes          String?
+  recordedById   String
+  createdAt      DateTime @default(now())
+  @@index([equipmentId])
+  @@index([dueAt])
+}
 
-  @@index([ruleId])
+model WorkChecklistItem {
+  id            String    @id @default(cuid())
+  workOrderId   String
+  title         String
+  priority      String    @default("NORMAL")
+  dueAt         DateTime?
+  completedAt   DateTime?
+  completedById String?
+  createdAt     DateTime  @default(now())
+  @@index([workOrderId])
+}
+
+model StockCount {
+  id           String   @id @default(cuid())
+  itemId       String
+  warehouseId  String
+  expectedQty  Decimal  @db.Decimal(14, 4)
+  countedQty   Decimal  @db.Decimal(14, 4)
+  notes        String?
+  status       String   @default("PENDING_REVIEW")
+  recordedById String
+  postedById   String?
+  postedAt     DateTime?
+  createdAt    DateTime @default(now())
   @@index([status])
-}
-
-model ScheduledJob {
-  id             String    @id @default(cuid())
-  jobKey         String    @unique
-  name           String
-  cronExpression String
-  timezone       String    @default("Asia/Kolkata")
-  isActive       Boolean   @default(true)
-  nextRunAt      DateTime?
-  lockedUntil    DateTime?
-  lastRunAt      DateTime?
-  lastStatus     String?   // SUCCESS, FAILED
-  lastSummary    String?
-  updatedAt      DateTime  @updatedAt
-}
-
-model AiProposal {
-  id                String   @id @default(cuid())
-  title             String
-  category          String   // PROCUREMENT, INVENTORY, FINANCE, CRM, SERVICE
-  prompt            String
-  analysis          String
-  recommendedAction String
-  dataPeriod        String   @default("Current Live Database")
-  approvalRequestId String?
-  status            String   @default("PENDING_APPROVAL") // PENDING_APPROVAL, APPROVED, REJECTED
-  requestedById     String
-  decidedById       String?
-  createdAt         DateTime @default(now())
-  updatedAt         DateTime @updatedAt
-
-  @@index([status])
+  @@index([itemId, warehouseId])
 }

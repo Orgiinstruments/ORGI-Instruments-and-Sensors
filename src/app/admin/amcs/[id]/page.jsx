@@ -94,16 +94,6 @@ export default async function (props) {
         </div>
       </div>
 
-      {isExpiringSoon && (
-        <div className="bg-amber-500/10 border border-amber-500/20 p-4 rounded-lg mb-6 flex items-start gap-3">
-          <AlertTriangle className="text-amber-500 shrink-0 mt-0.5" size={20} />
-          <div>
-            <h3 className="text-amber-400 font-semibold text-sm">Action Required: AMC Expiring Soon</h3>
-            <p className="text-amber-200/70 text-xs mt-1">This contract expires in {Math.ceil(daysUntilExpiry)} days. You should generate a renewal quotation and contact the client.</p>
-          </div>
-        </div>
-      )}
-
       {isExpired && amc.status === 'ACTIVE' && (
         <div className="bg-red-500/10 border border-red-500/20 p-4 rounded-lg mb-6 flex items-start gap-3">
           <AlertTriangle className="text-red-500 shrink-0 mt-0.5" size={20} />

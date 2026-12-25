@@ -15,6 +15,7 @@ export default async function PortalInvoicesPage() {
     where: { userId: session.user.id },
     include: {
       invoices: {
+        where: { status: { notIn: ['DRAFT', 'PENDING_APPROVAL', 'CANCELLED'] } },
         orderBy: { createdAt: 'desc' },
         include: { payments: true }
       }

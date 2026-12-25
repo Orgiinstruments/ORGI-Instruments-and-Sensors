@@ -6,7 +6,6 @@ import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 import { revalidatePath } from 'next/cache';
 import { addMoney, calculateLineTotals, splitGst, isValidGstin, isJournalBalanced } from '@/lib/erp/decimal';
 import { publishBusinessEvent } from '@/lib/automation/eventBus';
-import { evaluateAutomationRules } from '@/lib/automation/ruleEngine';
 
 async function requireErpSession(requireAdmin = false) {
   const session = await getServerSession(authOptions);
@@ -100,17 +99,25 @@ export async function createWarehouse(formData) {
 // ── 3. PURCHASE REQUISITIONS ─────────────────────────────────────────────────
 export async function createRequisition(formData) {
   const user = await requireErpSession(false);
-  const itemId = formData.get('itemId')?.toString();
-  const quantity = Number(formData.get('quantity') || 0);
-  const estimatedPrice = Number(formData.get('estimatedPrice') || 0);
-
-  if (!itemId || quantity <= 0) throw new Error('Valid item and positive quantity are required.');
-
-  const item = await db.erpItem.findUnique({ where: { id: itemId } });
-  if (!item) throw new Error('Selected item not found.');
+  const rawItems = formData.get('items');
+  const lines = rawItems ? JSON.parse(String(rawItems)) : [{
+    itemId: formData.get('itemId')?.toString(),
+    quantity: Number(formData.get('quantity') || 0),
+    estimatedPrice: Number(formData.get('estimatedPrice') || 0),
+  }];
+  if (!Array.isArray(lines) || !lines.length || lines.length > 100) throw new Error('Add between 1 and 100 items.');
+  const items = [];
+  for (const line of lines) {
+    const quantity = Number(line.quantity);
+    const estimatedPrice = Number(line.estimatedPrice);
+    if (!line.itemId || !Number.isFinite(quantity) || quantity <= 0 || !Number.isFinite(estimatedPrice) || estimatedPrice < 0) throw new Error('Enter valid item quantities and prices.');
+    const item = await db.erpItem.findUnique({ where: { id: String(line.itemId) } });
+    if (!item) throw new Error('Selected item not found.');
+    items.push({ itemId: item.id, quantity, uom: item.uom, estimatedPrice });
+  }
 
   const prNumber = `PR-${Date.now().toString().slice(-6)}`;
-  const totalEstimated = calculateLineTotals({ quantity, unitPrice: estimatedPrice, gstRate: 0 }).gross;
+  const totalEstimated = Math.round(items.reduce((sum, item) => sum + calculateLineTotals({ quantity: item.quantity, unitPrice: item.estimatedPrice, gstRate: 0 }).gross, 0) * 100) / 100;
 
   const pr = await db.purchaseRequisition.create({
     data: {
@@ -122,7 +129,7 @@ export async function createRequisition(formData) {
       status: 'PENDING_APPROVAL',
       totalEstimated,
       items: {
-        create: [{ itemId, quantity, uom: item.uom, estimatedPrice }],
+        create: items,
       },
     },
   });
@@ -135,7 +142,6 @@ export async function createRequisition(formData) {
     entityId: pr.id,
     summary: `Requisition ${prNumber} submitted for Admin approval (Est. ₹${totalEstimated}).`,
   });
-  await evaluateAutomationRules({ triggerEvent: 'REQUISITION_SUBMITTED', _module: 'PROCUREMENT', entityId: pr.id, actorId: user.id });
 
   revalidatePath('/admin/erp/requisitions');
   return { success: true, pr };
@@ -151,10 +157,11 @@ export async function decideRequisition(formData) {
   if (!pr) throw new Error('Requisition not found.');
   if (pr.requestedById === user.id) throw new Error('Self-approval is not permitted.');
 
-  await db.purchaseRequisition.update({
-    where: { id },
-    data: { status: decision },
+  const updated = await db.purchaseRequisition.updateMany({
+    where: { id, status: 'PENDING_APPROVAL' },
+    data: { status: decision, rejectionReason: decision === 'REJECTED' ? String(formData.get('reason') || '').trim().slice(0, 2000) || null : null },
   });
+  if (updated.count !== 1) throw new Error('Requisition is no longer awaiting approval.');
 
   await publishBusinessEvent({
     eventName: `REQUISITION_${decision}`,
@@ -228,14 +235,15 @@ export async function decidePurchaseOrder(formData) {
   if (!po) throw new Error('Purchase order not found.');
   if (po.createdById === user.id) throw new Error('Self-approval is not permitted.');
 
-  await db.purchaseOrder.update({
-    where: { id },
+  const updated = await db.purchaseOrder.updateMany({
+    where: { id, status: 'PENDING_APPROVAL' },
     data: {
       status: decision,
       approvedById: decision === 'APPROVED' ? user.id : null,
       approvedAt: decision === 'APPROVED' ? new Date() : null,
     },
   });
+  if (updated.count !== 1) throw new Error('Purchase order is no longer awaiting approval.');
 
   await publishBusinessEvent({
     eventName: `PURCHASE_ORDER_${decision}`,
@@ -370,8 +378,8 @@ export async function createPurchaseInvoice(formData) {
       sgstAmount: gst.sgst,
       igstAmount: gst.igst,
       grandTotal,
-      outstandingAmount: grandTotal,
-      status: 'VERIFIED',
+      outstandingAmount: 0,
+      status: 'PENDING_APPROVAL',
       createdById: user.id,
     },
   });
@@ -382,11 +390,70 @@ export async function createPurchaseInvoice(formData) {
     actorId: user.id,
     entityType: 'PurchaseInvoice',
     entityId: invoice.id,
-    summary: `Supplier Invoice ${internalNumber} (${supplierInvoiceNo}) recorded for ₹${grandTotal}.`,
+    summary: `Supplier Invoice ${internalNumber} (${supplierInvoiceNo}) submitted for approval. Total: ₹${grandTotal}.`,
   });
 
   revalidatePath('/admin/erp/invoices');
+  revalidatePath('/admin/approvals');
   return { success: true, invoice };
+}
+
+export async function decidePurchaseInvoice(formData) {
+  const user = await requireErpSession(true);
+  const id = formData.get('id')?.toString();
+  const decision = formData.get('decision')?.toString();
+  if (!id || !['VERIFIED', 'REJECTED'].includes(decision)) throw new Error('Invalid decision.');
+
+  const invoice = await db.purchaseInvoice.findUnique({ where: { id } });
+  if (!invoice || invoice.status !== 'PENDING_APPROVAL') throw new Error('Invoice is not awaiting approval.');
+  if (invoice.createdById === user.id) throw new Error('Self-approval is not permitted.');
+
+  const updated = await db.purchaseInvoice.updateMany({
+    where: { id, status: 'PENDING_APPROVAL' },
+    data: { status: decision, outstandingAmount: decision === 'VERIFIED' ? invoice.grandTotal : 0 },
+  });
+  if (updated.count !== 1) throw new Error('Invoice has already been decided.');
+
+  await publishBusinessEvent({
+    eventName: `PURCHASE_INVOICE_${decision}`,
+    module: 'FINANCE',
+    actorId: user.id,
+    entityType: 'PurchaseInvoice',
+    entityId: id,
+    summary: `Supplier invoice ${invoice.internalNumber} was ${decision}.`,
+  });
+  revalidatePath('/admin/erp/invoices');
+  revalidatePath('/admin/approvals');
+  return { success: true };
+}
+
+export async function decideCustomerInvoice(formData) {
+  const user = await requireErpSession(true);
+  const id = formData.get('id')?.toString();
+  const decision = formData.get('decision')?.toString();
+  if (!id || !['ISSUED', 'CANCELLED'].includes(decision)) throw new Error('Invalid decision.');
+  const invoice = await db.invoice.findUnique({ where: { id } });
+  if (!invoice || invoice.status !== 'PENDING_APPROVAL') throw new Error('Invoice is not awaiting approval.');
+  const now = new Date();
+  const term = invoice.dueDate && invoice.issueDate ? invoice.dueDate.getTime() - invoice.issueDate.getTime() : null;
+  const updated = await db.invoice.updateMany({
+    where: { id, status: 'PENDING_APPROVAL' },
+    data: decision === 'ISSUED' ? {
+      status: decision, issueDate: now, ...(term !== null ? { dueDate: new Date(now.getTime() + term) } : {}),
+    } : { status: decision },
+  });
+  if (updated.count !== 1) throw new Error('Invoice has already been decided.');
+  await publishBusinessEvent({
+    eventName: `CUSTOMER_INVOICE_${decision}`, module: 'FINANCE', actorId: user.id,
+    entityType: 'INVOICE', entityId: id, summary: `Customer invoice ${invoice.invoiceNumber} was ${decision}.`,
+  });
+  revalidatePath('/admin/billing');
+  revalidatePath(`/admin/billing/${id}`);
+  revalidatePath('/admin/approvals');
+  revalidatePath('/portal');
+  revalidatePath('/portal/billing');
+  revalidatePath('/portal/invoices');
+  return { success: true };
 }
 
 // ── 7. PAYMENT REQUESTS & SUPPLIER PAYMENTS (INDEPENDENT APPROVAL) ───────────
@@ -434,14 +501,15 @@ export async function decidePaymentRequest(formData) {
   if (!req) throw new Error('Payment request not found.');
   if (req.requestedById === user.id) throw new Error('Self-approval is not permitted.');
 
-  await db.paymentRequest.update({
-    where: { id },
+  const updated = await db.paymentRequest.updateMany({
+    where: { id, status: 'PENDING_APPROVAL' },
     data: {
       status: decision,
       approvedById: decision === 'APPROVED' ? user.id : null,
       approvedAt: decision === 'APPROVED' ? new Date() : null,
     },
   });
+  if (updated.count !== 1) throw new Error('Payment request is no longer awaiting approval.');
 
   await publishBusinessEvent({
     eventName: `PAYMENT_REQUEST_${decision}`,
@@ -470,6 +538,11 @@ export async function recordSupplierPayment(formData) {
 
   const paymentNumber = `PAY-${Date.now().toString().slice(-6)}`;
   await db.$transaction(async (tx) => {
+    const claimed = await tx.paymentRequest.updateMany({
+      where: { id: req.id, status: 'APPROVED' },
+      data: { status: 'PAID' },
+    });
+    if (claimed.count !== 1) throw new Error('Payment request has already been recorded.');
     await tx.supplierPayment.create({
       data: {
         paymentNumber,
@@ -481,10 +554,6 @@ export async function recordSupplierPayment(formData) {
         status: 'COMPLETED',
         recordedById: user.id,
       },
-    });
-    await tx.paymentRequest.update({
-      where: { id: req.id },
-      data: { status: 'PAID' },
     });
   });
 

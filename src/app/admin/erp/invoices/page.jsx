@@ -13,7 +13,7 @@ export default async function PurchaseInvoicesPage() {
     <div className="space-y-8">
       <div>
         <h1 className="text-2xl font-bold text-admin-heading">Supplier Purchase Invoices</h1>
-        <p className="text-admin-muted text-sm mt-1">Record supplier bills with configurable GST (CGST/SGST or IGST).</p>
+        <p className="text-admin-muted text-sm mt-1">Submit supplier bills with GST details for Administrator approval.</p>
       </div>
 
       <form action={createPurchaseInvoice} className="bg-admin-surface p-6 rounded-lg border border-admin-border grid grid-cols-1 md:grid-cols-5 gap-4">
@@ -29,7 +29,7 @@ export default async function PurchaseInvoicesPage() {
           <option value="true">Inter-State (IGST)</option>
         </select>
         <button type="submit" className="md:col-span-5 w-fit px-5 py-2 rounded bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium">
-          Record Purchase Invoice
+          Submit Purchase Invoice
         </button>
       </form>
 

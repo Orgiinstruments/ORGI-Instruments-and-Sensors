@@ -30,8 +30,6 @@ const breadcrumbMap = {
   '/admin/activity': 'Activity Log',
   '/admin/settings': 'Settings',
   '/admin/approvals': 'Approval Centre',
-  '/admin/automation': 'Automation & Jobs',
-  '/admin/ai-assistant': 'AI Business Assistant',
   '/admin/notifications': 'Notifications & Outbox',
   '/admin/erp': 'Enterprise ERP',
   '/admin/erp/suppliers': 'ERP Suppliers',
@@ -70,14 +68,15 @@ export default function AdminHeader({ session, initialNotifications }) {
   const unreadCount = notifications.filter(n => !n.read).length;
 
   const getNotifHref = (notif) => {
+    if (notif.type === 'CUSTOMER_INVOICE_SUBMITTED') return '/admin/approvals';
+    if (notif.entityType === 'INVOICE' && notif.entityId) return `/admin/billing/${notif.entityId}`;
     if (notif.entityType === 'INQUIRY' && notif.entityId) return `/admin/inquiries/${notif.entityId}`;
-    if (['PurchaseRequisition', 'PurchaseOrder', 'PaymentRequest', 'AiProposal', 'User'].includes(notif.entityType)) {
+    if (['PurchaseRequisition', 'PurchaseOrder', 'PaymentRequest', 'PurchaseInvoice', 'User'].includes(notif.entityType)) {
       return '/admin/approvals';
     }
     if (notif.entityType === 'GoodsReceipt') return '/admin/erp/grn';
     if (notif.entityType === 'PurchaseInvoice') return '/admin/erp/invoices';
     if (notif.entityType === 'SupplierPayment') return '/admin/erp/payments';
-    if (notif.entityType === 'AutomationRule' || notif.entityType === 'ApprovalCentre') return '/admin/automation';
     return '/admin/notifications';
   };
 
@@ -154,7 +153,7 @@ export default function AdminHeader({ session, initialNotifications }) {
   const roleLabel = session?.user?.role?.replace(/_/g, ' ') || 'Viewer';
 
   return (
-    <header className="flex-shrink-0 h-14 bg-admin-bg border-b border-admin-border flex items-center px-5 gap-4 z-30 sticky top-0">
+    <header className="flex-shrink-0 h-14 bg-admin-bg border-b border-admin-border flex items-center pl-16 pr-3 md:px-5 gap-4 z-30 sticky top-0">
       {/* Page Title / Breadcrumb */}
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2">

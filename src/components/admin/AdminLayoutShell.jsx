@@ -12,14 +12,14 @@ export default function AdminLayoutShell({ session, initialNotifications, childr
   }
 
   return (
-    <div className="flex h-screen bg-admin-bg text-admin-text font-sans overflow-hidden">
-      <AdminSidebar user={session?.user} />
+    <div className="admin-workspace flex h-screen bg-admin-bg text-admin-text font-sans overflow-hidden print:block print:h-auto print:overflow-visible">
+      <div className="contents print:hidden"><AdminSidebar user={session?.user} /></div>
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
-        <AdminHeader
+        <div className="print:hidden"><AdminHeader
           session={session}
           initialNotifications={initialNotifications}
-        />
-        <main className="flex-1 overflow-y-auto p-6 md:p-8 relative">
+        /></div>
+        <main className="flex-1 overflow-y-auto p-6 md:p-8 relative print:overflow-visible">
           <div className="relative z-10">
             {children}
           </div>

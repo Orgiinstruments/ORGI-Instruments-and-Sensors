@@ -36,6 +36,7 @@ export default async function InvoicePrintPage(props) {
   ]);
 
   if (!invoice) notFound();
+  if (['DRAFT', 'PENDING_APPROVAL', 'CANCELLED'].includes(invoice.status)) notFound();
 
   // Combine items from InvoiceItem or fallback to QuotationItem
   const items =

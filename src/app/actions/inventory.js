@@ -27,46 +27,6 @@ function checkStaffRole(role) {
 }
 
 // ----------------------------------------------------------------------
-// Low Stock De-duplicated Alert Helper
-// ----------------------------------------------------------------------
-async function checkAndAlertLowStock(tx, part, newQuantity) {
-  if (newQuantity <= part.minimumStock) {
-    const existingNotification = await tx.notification.findFirst({
-      where: {
-        type: "LOW_STOCK",
-        entityType: "PART",
-        entityId: part.id,
-        read: false
-      }
-    });
-
-    if (!existingNotification) {
-      const admins = await tx.user.findMany({
-        where: { role: { in: ["ADMIN"] } },
-        select: { id: true }
-      });
-
-      const isOut = newQuantity === 0;
-      const title = isOut ? `OUT OF STOCK: ${part.name}` : `LOW STOCK ALERT: ${part.name}`;
-      const message = `Part ${part.partNumber} (${part.name}) reached ${newQuantity} units (threshold: ${part.minimumStock}). Please reorder.`;
-
-      for (const admin of admins) {
-        await tx.notification.create({
-          data: {
-            userId: admin.id,
-            type: "LOW_STOCK",
-            title,
-            message,
-            entityType: "PART",
-            entityId: part.id
-          }
-        });
-      }
-    }
-  }
-}
-
-// ----------------------------------------------------------------------
 // 1. Issue Part to Work Order (Atomic & Strict Negative Prevention)
 // ----------------------------------------------------------------------
 export async function issuePartToWorkOrder(formData) {
@@ -125,8 +85,6 @@ export async function issuePartToWorkOrder(formData) {
       }
     });
 
-    // 5. Trigger low-stock alert if applicable
-    await checkAndAlertLowStock(tx, part, newQuantity);
 
     // 6. Audit Activity Log
     await tx.activityLog.create({
@@ -300,7 +258,6 @@ export async function adjustPhysicalStock(formData) {
       }
     });
 
-    await checkAndAlertLowStock(tx, part, newPhysicalQuantity);
 
     await tx.activityLog.create({
       data: {

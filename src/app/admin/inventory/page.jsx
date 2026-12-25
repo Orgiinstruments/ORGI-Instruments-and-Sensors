@@ -3,7 +3,7 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
-import { Package, Search, Plus, AlertTriangle, ArrowRight } from 'lucide-react';
+import { Package, Search, Plus, ArrowRight } from 'lucide-react';
 
 export const metadata = {
   title: 'Inventory | Admin | ORGI',
@@ -58,9 +58,6 @@ export default async function InventoryPage({ searchParams }) {
   const totalItems = await db.part.count();
   const outOfStockCount = await db.part.count({ where: { quantity: 0 } });
   
-  const lowStockRes = await db.$queryRaw`SELECT COUNT(*)::int as count FROM "Part" WHERE quantity > 0 AND quantity <= "minimumStock"`;
-  const lowStockCount = lowStockRes[0]?.count || 0;
-
   return (
     <div className="pb-12">
       <div className="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -75,17 +72,10 @@ export default async function InventoryPage({ searchParams }) {
         </Link>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
         <div className="bg-admin-surface/5 rounded-lg border border-white/10 shadow-lg backdrop-blur-sm p-4">
           <p className="text-xs text-secondary font-medium uppercase tracking-wider mb-1">Total Parts</p>
           <p className="text-2xl font-bold text-white">{totalItems}</p>
-        </div>
-        <div className="bg-admin-surface/5 rounded-lg border border-white/10 shadow-lg backdrop-blur-sm p-4">
-          <p className="text-xs text-secondary font-medium uppercase tracking-wider mb-1">Low Stock Alerts</p>
-          <div className="flex items-center gap-2">
-            <p className="text-2xl font-bold text-amber-400">{lowStockCount}</p>
-            {lowStockCount > 0 && <AlertTriangle size={16} className="text-amber-400"/>}
-          </div>
         </div>
         <div className="bg-admin-surface/5 rounded-lg border border-white/10 shadow-lg backdrop-blur-sm p-4">
           <p className="text-xs text-secondary font-medium uppercase tracking-wider mb-1">Out of Stock</p>

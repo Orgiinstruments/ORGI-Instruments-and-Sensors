@@ -7,6 +7,11 @@ const PAGE_TITLES = {
   '/portal':              'Dashboard',
   '/portal/requests':     'My Requests',
   '/portal/requests/new': 'New Request',
+  '/portal/service-requests': 'Service Requests',
+  '/portal/service-requests/new': 'New Service Request',
+  '/portal/work-orders': 'Work Orders',
+  '/portal/quotations': 'Quotations',
+  '/portal/invoices': 'Invoices',
   '/portal/assets':       'My Assets',
   '/portal/billing':      'Billing',
 };
@@ -16,7 +21,7 @@ export default function PortalHeader({ customerName: _customerName }) {
   const title = PAGE_TITLES[pathname] || 'Portal';
 
   return (
-    <header className="h-[52px] border-b border-white/[0.06] bg-zinc-950 flex items-center justify-between px-6 flex-shrink-0">
+    <header className="h-[52px] border-b border-white/[0.06] bg-zinc-950 flex items-center justify-between pl-16 pr-4 md:px-6 flex-shrink-0">
       <h1 className="text-sm font-semibold text-white font-heading">{title}</h1>
       <Link
         href="/portal/requests/new"

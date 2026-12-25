@@ -1,19 +1,22 @@
 import { db } from '@/lib/db';
 import { getActiveEmailProvider, sendEmailViaProvider } from './emailProvider';
-
-const MAX_RETRIES = 5;
+import { MAX_EMAIL_ATTEMPTS, emailFailureState } from './emailRetry';
 
 /**
  * Durable EmailDelivery Outbox Processor.
  * Marks status = 'SENT' and deliveryStatus = 'ACCEPTED' upon provider API acceptance.
  * Final 'DELIVERED' / 'BOUNCED' / 'COMPLAINED' status is reconciled via Resend webhooks.
  */
-export async function processEmailOutbox(limit = 20) {
+export async function processEmailOutbox(limit = 20, deliveryId = null) {
   const activeProvider = getActiveEmailProvider();
   const pending = await db.emailDelivery.findMany({
     where: {
-      status: { in: ['QUEUED', 'RETRYING'] },
-      attempts: { lt: MAX_RETRIES },
+      ...(deliveryId ? { id: deliveryId } : {}),
+      attempts: { lt: MAX_EMAIL_ATTEMPTS },
+      OR: [
+        { status: { in: ['QUEUED', 'RETRYING'] } },
+        { status: 'FAILED', attempts: 0, lastError: 'SMTP_HOST or SMTP_PASS not configured' },
+      ],
     },
     orderBy: { createdAt: 'asc' },
     take: limit,
@@ -24,7 +27,7 @@ export async function processEmailOutbox(limit = 20) {
 
   for (const item of pending) {
     const claimed = await db.emailDelivery.updateMany({
-      where: { id: item.id, status: { in: ['QUEUED', 'RETRYING'] } },
+      where: { id: item.id, status: item.status },
       data: { status: 'PROCESSING' },
     });
     if (claimed.count === 0) continue;
@@ -33,9 +36,8 @@ export async function processEmailOutbox(limit = 20) {
       await db.emailDelivery.update({
         where: { id: item.id },
         data: {
-          status: 'FAILED',
-          attempts: { increment: 1 },
-          lastError: 'No email provider configured (RESEND_API_KEY or SMTP_HOST)',
+          status: 'RETRYING',
+          lastError: 'SMTP_HOST not configured',
         },
       });
       failed += 1;
@@ -64,12 +66,12 @@ export async function processEmailOutbox(limit = 20) {
       });
       sent += 1;
     } catch (err) {
-      const nextAttempts = item.attempts + 1;
+      const failure = emailFailureState(item.attempts);
       await db.emailDelivery.update({
         where: { id: item.id },
         data: {
-          status: nextAttempts >= MAX_RETRIES ? 'FAILED' : 'RETRYING',
-          attempts: nextAttempts,
+          status: failure.status,
+          attempts: failure.attempts,
           lastError: err?.message || 'Email provider error',
         },
       });

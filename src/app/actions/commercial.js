@@ -90,7 +90,8 @@ export async function createQuotationAction(formData) {
     return { success: false, error: "At least one line item is required." };
   }
 
-  const taxRate = parseFloat(formData.get("taxRate")) || 18;
+  const parsedTaxRate = Number.parseFloat(formData.get("taxRate"));
+  const taxRate = Number.isFinite(parsedTaxRate) ? parsedTaxRate : 18;
   const discount = round2(parseFloat(formData.get("discount")) || 0);
 
   // Decimal-safe recalculation
@@ -213,9 +214,12 @@ export async function updateQuotationStatusAction(quotationId, newStatus) {
     return { success: false, error: "Quotation not found." };
   }
 
-  const validStatuses = ["DRAFT", "SENT", "VIEWED", "ACCEPTED", "REJECTED", "EXPIRED"];
+  const validStatuses = ["DRAFT", "PENDING_APPROVAL", "APPROVED_DRAFT", "RETURNED_FOR_REVISION", "SENT", "VIEWED", "ACCEPTED", "REJECTED", "EXPIRED"];
   if (!validStatuses.includes(newStatus)) {
     return { success: false, error: `Invalid status: ${newStatus}` };
+  }
+  if (quotation.status === "PENDING_APPROVAL" && !["APPROVED_DRAFT", "RETURNED_FOR_REVISION"].includes(newStatus)) {
+    return { success: false, error: "Review the submitted draft first." };
   }
 
   // ─── State Machine Enforcement ──────────────────────────────────────────
@@ -550,7 +554,7 @@ export async function generateInvoiceAction({
         customerId: resolvedCustomerId,
         workOrderId: workOrderId || null,
         quotationId: resolvedQuotationId || null,
-        status: "ISSUED",
+        status: "PENDING_APPROVAL",
         subtotal,
         taxRate: 18,
         taxAmount,
@@ -584,7 +588,7 @@ export async function generateInvoiceAction({
   });
 
   await publishBusinessEvent({
-    eventName: "CUSTOMER_INVOICE_GENERATED",
+    eventName: "CUSTOMER_INVOICE_SUBMITTED",
     module: "FINANCE",
     actorId: user.id,
     entityType: "INVOICE",
@@ -595,6 +599,7 @@ export async function generateInvoiceAction({
   if (workOrderId) revalidatePath(`/admin/work-orders/${workOrderId}`);
   if (resolvedQuotationId) revalidatePath(`/admin/quotations/${resolvedQuotationId}`);
   revalidatePath("/admin/billing");
+  revalidatePath('/admin/approvals');
   revalidatePath(`/admin/billing/${invoice.id}`);
 
   return {
@@ -649,8 +654,8 @@ export async function recordInvoicePaymentAction({
       throw new Error("Invoice not found.");
     }
 
-    if (invoice.status === "CANCELLED") {
-      throw new Error("Cannot record payment on a cancelled invoice.");
+    if (!["ISSUED", "SENT", "PARTIALLY_PAID", "OVERDUE"].includes(invoice.status)) {
+      throw new Error("Payments can only be recorded on an issued invoice with an outstanding balance.");
     }
 
     const currentPaid = round2(invoice.payments.reduce((acc, p) => acc + p.amount, 0));

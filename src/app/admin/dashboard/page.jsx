@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import ScrollReveal from '@/components/animations/ScrollReveal';
+import { managementReport } from '@/lib/workspace/reports';
 
 export const metadata = { title: 'Dashboard | ORGI Admin' };
 
@@ -61,6 +62,7 @@ function SectionHeader({ title, icon: Icon, accent }) {
 
 export default async function AdminDashboardPage() {
   const session = await requireOwnerAdmin();
+  const businessReport = await managementReport();
 
   // ── CRM KPIs ────────────────────────────────────────────
   const [newInquiries, openInquiries, quotations, _wonInquiries, portalRequests] = await Promise.all([
@@ -85,12 +87,6 @@ export default async function AdminDashboardPage() {
     db.workOrder.count({ where: { status: 'SCHEDULED' } }),
     db.aMC.count({ where: { status: 'ACTIVE' } }),
   ]);
-
-  const amcExpiringSoon = new Date();
-  amcExpiringSoon.setDate(amcExpiringSoon.getDate() + 30);
-  const expiringAMCs = await db.aMC.count({
-    where: { status: 'ACTIVE', endDate: { lte: amcExpiringSoon } }
-  });
 
   // ── Follow-ups ──────────────────────────────────────────
   const todayStart = new Date(); todayStart.setHours(0, 0, 0, 0);
@@ -157,6 +153,13 @@ export default async function AdminDashboardPage() {
         </div>
       </ScrollReveal>
 
+      <section>
+        <SectionHeader title={`Business overview - ${businessReport.month}`} icon={TrendingUp} accent="#10B981" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          {businessReport.rows.slice(0, 4).map(([label, value]) => <KpiCard key={label} label={label} value={value} icon={Activity} color="#10B981" href="/admin/business/reports" />)}
+        </div>
+      </section>
+
       {/* ── CRM KPIs ─────────────────────────────────────── */}
       <ScrollReveal delay={0.1}>
         <section>
@@ -180,7 +183,6 @@ export default async function AdminDashboardPage() {
             <KpiCard label="Active Work Orders"    value={activeWorkOrders}    icon={Wrench}        color="#0EA5E9" href="/admin/work-orders" />
             <KpiCard label="Scheduled Work Orders" value={scheduledWorkOrders} icon={Calendar}      color="#818CF8" href="/admin/work-orders" />
             <KpiCard label="Active AMCs"           value={activeAMCs}          icon={CheckCircle}   color="#10B981" href="/admin/amcs" />
-            <KpiCard label="AMCs Expiring (30d)"   value={expiringAMCs}        icon={AlertTriangle} color="#F59E0B" alert={expiringAMCs > 0} href="/admin/amcs" />
           </div>
         </section>
       </ScrollReveal>

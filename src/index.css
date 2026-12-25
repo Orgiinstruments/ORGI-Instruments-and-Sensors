@@ -4,6 +4,24 @@
 @tailwind components;
 @tailwind utilities;
 
+@media print {
+  .staff-workspace,
+  .staff-workspace * {
+    color: #111 !important;
+    background: white !important;
+    box-shadow: none !important;
+  }
+  .staff-workspace { display: block !important; min-height: 0 !important; }
+  .staff-workspace .print\:hidden { display: none !important; }
+  .admin-workspace,
+  .admin-workspace * {
+    color: #111 !important;
+    background: white !important;
+    box-shadow: none !important;
+  }
+  .admin-workspace .print\:hidden { display: none !important; }
+}
+
 :root {
   /* Cinematic Dark Palette */
   --primary: #000000;       /* Pitch black base */

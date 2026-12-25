@@ -15,7 +15,7 @@ const RESOURCE_SECTIONS = [
     title: 'NABL Accreditation',
     description: 'NABL Accredited Calibration Laboratory (CC-2554) operating from Ambattur, Chennai.',
     items: [
-      { name: 'NABL Certificate CC-2554', desc: 'Electro Technical, Mechanical & Thermal Calibration Lab', available: true, href: '/certificates/Certificate_CC-2554.pdf' },
+      { name: 'NABL Certificate CC-2554', desc: 'Electro Technical, Mechanical & Thermal Calibration Lab', available: true, download: true, href: '/certificates/Certificate_CC-2554.pdf' },
     ],
   },
   {
@@ -96,10 +96,10 @@ export default function CompanyResources({ certifications = [] }) {
                         <p className="text-secondary text-xs font-light mt-0.5">{item.desc}</p>
                       </div>
                       {item.available ? (
-                        <button className="flex items-center gap-2 text-[10px] font-heading tracking-widest uppercase text-white hover:text-white transition-colors px-3 py-2 min-h-[40px] border border-white/20 hover:border-white/40 rounded">
-                          <Download size={12} />
-                          Download
-                        </button>
+                        <Link href={item.href} download={item.download || undefined} className="flex items-center gap-2 text-[10px] font-heading tracking-widest uppercase text-white hover:text-white transition-colors px-3 py-2 min-h-[40px] border border-white/20 hover:border-white/40 rounded">
+                          {item.download ? <Download size={12} /> : <ChevronRight size={12} />}
+                          {item.download ? 'Download' : 'View'}
+                        </Link>
                       ) : (
                         <span className="text-[10px] font-heading tracking-widest uppercase text-white/30 px-3 py-2 min-h-[40px] flex items-center">
                           Coming Soon

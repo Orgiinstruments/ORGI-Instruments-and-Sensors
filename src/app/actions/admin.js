@@ -1,6 +1,7 @@
 "use server";
 import { db } from "@/lib/db";
 import { revalidatePath } from "next/cache";
+import { redirect } from 'next/navigation';
 
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
@@ -280,4 +281,88 @@ export async function deleteCertification(id) {
   revalidatePath('/admin/certifications');
   revalidatePath('/about');
   return { success: true };
+}
+
+function industryFields(formData) {
+  const text = key => String(formData.get(key) || '').trim();
+  const title = text('title');
+  const slug = text('slug').toLowerCase();
+  const description = text('description');
+  if (!title || !description || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+    throw new Error('Title, description and a valid URL slug are required.');
+  }
+  return {
+    title, slug, description, image: text('image') || null,
+    capabilities: JSON.stringify(text('capabilities').split('\n').map(v => v.trim()).filter(Boolean)),
+    status: text('status') === 'DRAFT' ? 'DRAFT' : 'PUBLISHED',
+  };
+}
+
+function refreshIndustries() {
+  revalidatePath('/admin/industries');
+  revalidatePath('/industries');
+  revalidatePath('/industries/[slug]', 'page');
+  revalidatePath('/');
+}
+
+export async function createIndustry(formData) {
+  await checkAdmin();
+  await db.industry.create({ data: industryFields(formData) });
+  refreshIndustries();
+  redirect('/admin/industries');
+}
+
+export async function updateIndustry(id, formData) {
+  await checkAdmin();
+  await db.industry.update({ where: { id }, data: industryFields(formData) });
+  refreshIndustries();
+  redirect('/admin/industries');
+}
+
+export async function deleteIndustry(id) {
+  await checkAdmin();
+  await db.industry.delete({ where: { id } });
+  refreshIndustries();
+}
+
+export async function createEquipmentRecord(formData) {
+  await checkAdmin();
+  const customerId = String(formData.get('customerId') || '');
+  const type = String(formData.get('type') || '').trim();
+  if (!customerId || !type) throw new Error('Customer and equipment type are required.');
+  const optional = key => String(formData.get(key) || '').trim() || null;
+  await db.equipment.create({ data: {
+    customerId, type, manufacturer: optional('manufacturer'), model: optional('model'),
+    serialNumber: optional('serialNumber'), location: optional('location'),
+  } });
+  revalidatePath('/admin/equipment');
+  revalidatePath('/portal/equipment');
+  redirect('/admin/equipment');
+}
+
+export async function createAmcRecord(formData) {
+  await checkAdmin();
+  const amcNumber = String(formData.get('amcNumber') || '').trim();
+  const customerId = String(formData.get('customerId') || '');
+  const startDate = new Date(String(formData.get('startDate') || ''));
+  const endDate = new Date(String(formData.get('endDate') || ''));
+  const frequency = String(formData.get('frequency') || 'QUARTERLY');
+  if (!amcNumber || !customerId || !Number.isFinite(startDate.getTime()) || !Number.isFinite(endDate.getTime()) || endDate <= startDate || !['MONTHLY', 'QUARTERLY', 'HALF_YEARLY', 'YEARLY', 'CUSTOM'].includes(frequency)) {
+    throw new Error('Provide a contract number, customer, valid dates and frequency.');
+  }
+  await db.aMC.create({ data: { amcNumber, customerId, startDate, endDate, frequency, status: 'DRAFT' } });
+  revalidatePath('/admin/amcs');
+  redirect('/admin/amcs');
+}
+
+export async function createPartRecord(formData) {
+  await checkAdmin();
+  const partNumber = String(formData.get('partNumber') || '').trim();
+  const name = String(formData.get('name') || '').trim();
+  const minimumStock = Number(formData.get('minimumStock') || 0);
+  if (!partNumber || !name || !Number.isInteger(minimumStock) || minimumStock < 0) throw new Error('Provide a part number, name and valid minimum stock.');
+  const optional = key => String(formData.get(key) || '').trim() || null;
+  await db.part.create({ data: { partNumber, name, minimumStock, category: optional('category'), manufacturer: optional('manufacturer'), location: optional('location') } });
+  revalidatePath('/admin/inventory');
+  redirect('/admin/inventory');
 }

@@ -36,6 +36,7 @@ export default async function InvoiceDetailPage(props) {
   const balance = Math.max(0, Math.round((invoice.grandTotal - paidAmount + Number.EPSILON) * 100) / 100);
 
   const getStatusColor = () => {
+    if (invoice.status === 'PENDING_APPROVAL') return 'bg-amber-100 text-amber-800 border-amber-200';
     if (invoice.status === 'CANCELLED') return 'bg-admin-elevated text-admin-heading border-admin-border';
     if (balance <= 0) return 'bg-green-100 text-green-800 border-green-200';
     if (invoice.dueDate && new Date(invoice.dueDate) < new Date() && balance > 0)
@@ -45,6 +46,7 @@ export default async function InvoiceDetailPage(props) {
   };
 
   const getStatusText = () => {
+    if (invoice.status === 'PENDING_APPROVAL') return 'PENDING APPROVAL';
     if (invoice.status === 'CANCELLED') return 'CANCELLED';
     if (balance <= 0) return 'PAID';
     if (invoice.dueDate && new Date(invoice.dueDate) < new Date() && balance > 0) return 'OVERDUE';
@@ -92,13 +94,13 @@ export default async function InvoiceDetailPage(props) {
           </div>
         </div>
 
-        <Link
+        {invoice.status !== 'PENDING_APPROVAL' && invoice.status !== 'CANCELLED' && <Link
           href={`/admin/billing/${invoice.id}/print`}
           target="_blank"
           className="flex items-center gap-2 bg-admin-surface/10 hover:bg-admin-surface/20 text-white px-4 py-2 rounded-md font-medium text-sm transition-colors border border-white/10 shadow-sm"
         >
           <Printer size={16} /> Print Tax Invoice
-        </Link>
+        </Link>}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -206,7 +208,9 @@ export default async function InvoiceDetailPage(props) {
 
         {/* Right Col - Payments */}
         <div>
-          <PaymentManager invoice={invoice} payments={invoice.payments} />
+          {invoice.status === 'PENDING_APPROVAL' ? (
+            <Link href="/admin/approvals" className="text-blue-400 text-sm">Review in Approval Centre</Link>
+          ) : invoice.status !== 'CANCELLED' && <PaymentManager invoice={invoice} payments={invoice.payments} />}
         </div>
       </div>
     </div>

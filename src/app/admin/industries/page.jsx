@@ -1,6 +1,8 @@
 import { db } from '@/lib/db';
 import Link from 'next/link';
-import { Plus, Edit, Trash2 } from 'lucide-react';
+import { Plus, Edit } from 'lucide-react';
+import DeleteIndustryButton from './DeleteIndustryButton';
+import { deleteIndustry } from '@/app/actions/admin';
 
 export const dynamic = 'force-dynamic';
 
@@ -41,7 +43,8 @@ export default async function AdminIndustriesPage() {
             </thead>
             <tbody className="divide-y divide-admin-border/50">
               {industries.map(industry => {
-                const caps = industry.capabilities ? JSON.parse(industry.capabilities) : [];
+                let caps = [];
+                try { caps = JSON.parse(industry.capabilities || '[]'); } catch { /* legacy value */ }
                 return (
                   <tr key={industry.id} className="hover:bg-admin-elevated transition-colors">
                     <td className="py-4 px-6 font-medium text-admin-heading">{industry.title}</td>
@@ -53,12 +56,10 @@ export default async function AdminIndustriesPage() {
                     </td>
                     <td className="py-4 px-6 text-right">
                       <div className="flex items-center justify-end gap-3">
-                        <Link href={`/admin/industries/${industry.id}/edit`} className="text-blue-600 hover:text-blue-900 transition-colors">
+                        <Link aria-label={`Edit ${industry.title}`} href={`/admin/industries/${industry.id}/edit`} className="text-blue-600 hover:text-blue-900 transition-colors">
                           <Edit size={16} />
                         </Link>
-                        <button className="text-red-500 hover:text-red-700 transition-colors">
-                          <Trash2 size={16} />
-                        </button>
+                        <DeleteIndustryButton action={deleteIndustry.bind(null, industry.id)} title={industry.title} />
                       </div>
                     </td>
                   </tr>

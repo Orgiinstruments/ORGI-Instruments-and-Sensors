@@ -131,6 +131,11 @@ export default function QuotationActionButtons({ quotation, existingWorkOrder })
 
       {/* Status Transition Actions */}
       <div className="grid grid-cols-1 gap-2 pt-1">
+        {quotation.status === "PENDING_APPROVAL" && <>
+          <button type="button" disabled={loading} onClick={() => handleStatusChange("APPROVED_DRAFT")} className="rounded bg-green-600 px-4 py-2 text-white">Approve draft</button>
+          <button type="button" disabled={loading} onClick={() => handleStatusChange("RETURNED_FOR_REVISION")} className="rounded bg-amber-600 px-4 py-2 text-white">Return for revision</button>
+        </>}
+        {quotation.status === "APPROVED_DRAFT" && <button type="button" disabled={loading} onClick={() => handleStatusChange("SENT")} className="rounded bg-blue-600 px-4 py-2 text-white">Mark as sent</button>}
         {quotation.status === "DRAFT" && (
           <>
             <button

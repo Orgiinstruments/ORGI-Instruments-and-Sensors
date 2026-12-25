@@ -83,7 +83,7 @@ export default async function QuotationsIndexPage({ searchParams }) {
           </form>
           
           <div className="flex gap-2 w-full md:w-auto overflow-x-auto">
-            {['ALL', 'DRAFT', 'SENT', 'ACCEPTED', 'REJECTED'].map(s => {
+            {['ALL', 'PENDING_APPROVAL', 'APPROVED_DRAFT', 'RETURNED_FOR_REVISION', 'DRAFT', 'SENT', 'ACCEPTED', 'REJECTED'].map(s => {
               const isActive = (s === 'ALL' && !statusFilter) || statusFilter === s;
               return (
                 <Link 

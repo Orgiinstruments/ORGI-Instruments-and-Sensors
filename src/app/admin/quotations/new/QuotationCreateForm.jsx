@@ -6,10 +6,11 @@ import { Plus, Trash2, ArrowLeft, Save, Calculator, User, AlertCircle, Loader2 }
 import Link from "next/link";
 import { createQuotationAction } from "@/app/actions/commercial";
 
-export default function QuotationCreateForm({ customers = [], inquiries = [] }) {
+export default function QuotationCreateForm({ customers = [], inquiries = [], staffWorkspace = false }) {
   const router = useRouter();
 
   const [selectedCustomerId, setSelectedCustomerId] = useState("");
+  const [selectedInquiryId, setSelectedInquiryId] = useState("");
   const [customerName, setCustomerName] = useState("");
   const [companyName, setCompanyName] = useState("");
   const [email, setEmail] = useState("");
@@ -35,6 +36,7 @@ export default function QuotationCreateForm({ customers = [], inquiries = [] }) 
   // Customer selection autofill
   const handleCustomerSelect = (customerId) => {
     setSelectedCustomerId(customerId);
+    setSelectedInquiryId("");
     if (!customerId) return;
     const found = customers.find((c) => c.id === customerId);
     if (found) {
@@ -48,6 +50,8 @@ export default function QuotationCreateForm({ customers = [], inquiries = [] }) 
 
   // Inquiry selection autofill
   const handleInquirySelect = (inquiryId) => {
+    setSelectedInquiryId(inquiryId);
+    setSelectedCustomerId("");
     if (!inquiryId) return;
     const found = inquiries.find((i) => i.id === inquiryId);
     if (found) {
@@ -124,6 +128,7 @@ export default function QuotationCreateForm({ customers = [], inquiries = [] }) 
     try {
       const formData = new FormData();
       if (selectedCustomerId) formData.append("customerId", selectedCustomerId);
+      if (selectedInquiryId) formData.append("inquiryId", selectedInquiryId);
       formData.append("customerName", customerName.trim());
       formData.append("companyName", companyName.trim());
       formData.append("email", email.trim());
@@ -141,7 +146,7 @@ export default function QuotationCreateForm({ customers = [], inquiries = [] }) 
       if (!res.success) {
         setError(res.error || "Failed to create quotation.");
       } else {
-        router.push(`/admin/quotations/${res.quotationId}`);
+        router.push(staffWorkspace ? "/staff/quotations" : `/admin/quotations/${res.quotationId}`);
       }
     } catch (err) {
       setError(err.message || "An unexpected error occurred.");
@@ -154,7 +159,7 @@ export default function QuotationCreateForm({ customers = [], inquiries = [] }) 
     <div className="pb-12 max-w-5xl mx-auto">
       <div className="mb-6 flex items-center gap-4">
         <Link
-          href="/admin/quotations"
+          href={staffWorkspace ? "/staff/quotations" : "/admin/quotations"}
           className="p-2 border border-admin-border rounded-md text-admin-muted hover:bg-admin-elevated transition-colors"
         >
           <ArrowLeft size={16} />
@@ -198,6 +203,7 @@ export default function QuotationCreateForm({ customers = [], inquiries = [] }) 
             <div>
               <label className="block text-xs font-semibold text-admin-muted uppercase mb-1">Or Link Recent Inquiry</label>
               <select
+                value={selectedInquiryId}
                 onChange={(e) => handleInquirySelect(e.target.value)}
                 className="w-full border border-admin-border rounded px-3 py-2 text-sm bg-admin-surface text-admin-heading focus:outline-none focus:border-indigo-500"
               >

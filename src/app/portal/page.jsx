@@ -28,7 +28,7 @@ export default async function PortalDashboard() {
         }
       },
       invoices: {
-        where: { status: { notIn: ['PAID', 'CANCELLED'] } }, // Show unpaid invoices
+        where: { status: { notIn: ['PAID', 'CANCELLED', 'DRAFT', 'PENDING_APPROVAL'] } },
         orderBy: { dueDate: 'asc' },
         include: { payments: true }
       }
@@ -137,9 +137,9 @@ export default async function PortalDashboard() {
                     </div>
                     <div className="text-right">
                       <span className="font-bold text-white block">₹ {inv.balance.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</span>
-                      <button className="mt-2 text-xs bg-white text-black px-3 py-1 rounded font-medium hover:bg-gray-200 transition-colors">
-                        Pay Now
-                      </button>
+                      <Link href="/portal/billing" className="inline-block mt-2 text-xs bg-white text-black px-3 py-1 rounded font-medium hover:bg-gray-200 transition-colors">
+                        View Billing
+                      </Link>
                     </div>
                   </div>
                 </li>

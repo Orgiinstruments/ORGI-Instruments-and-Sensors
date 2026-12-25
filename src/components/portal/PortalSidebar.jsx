@@ -4,12 +4,14 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   LayoutDashboard, ClipboardList, Cpu, FileText,
-  LogOut, Menu, X, ExternalLink, ChevronRight, Zap
+  LogOut, Menu, X, ExternalLink, ChevronRight, Zap, Wrench
 } from 'lucide-react';
 
 const NAV_ITEMS = [
   { href: '/portal',          label: 'Dashboard',   icon: LayoutDashboard, exact: true },
   { href: '/portal/requests', label: 'My Requests', icon: ClipboardList },
+  { href: '/portal/service-requests', label: 'Service Requests', icon: ClipboardList },
+  { href: '/portal/work-orders', label: 'Work Orders', icon: Wrench },
   { href: '/portal/quotations', label: 'Quotations', icon: FileText },
   { href: '/portal/assets',   label: 'My Assets',   icon: Cpu },
   { href: '/portal/billing',  label: 'Billing',     icon: FileText },
@@ -111,6 +113,7 @@ export default function PortalSidebar({ customer }) {
         className="md:hidden fixed top-4 left-4 z-50 w-9 h-9 bg-zinc-900 border border-white/10 rounded-md flex items-center justify-center text-zinc-400 hover:text-white cursor-pointer transition-colors"
         onClick={() => setMobileOpen(!mobileOpen)}
         aria-label="Toggle menu"
+        aria-expanded={mobileOpen}
       >
         {mobileOpen ? <X size={17} /> : <Menu size={17} />}
       </button>
@@ -120,6 +123,7 @@ export default function PortalSidebar({ customer }) {
         <div className="md:hidden fixed inset-0 z-40 flex">
           <div className="absolute inset-0 bg-black/60" onClick={() => setMobileOpen(false)} />
           <aside className="relative z-50 w-[220px] bg-zinc-900 border-r border-white/[0.06] flex flex-col h-full">
+            <button type="button" onClick={() => setMobileOpen(false)} aria-label="Close menu" className="absolute right-2 top-3 z-10 p-2 text-zinc-400 hover:text-white"><X size={17} /></button>
             {sidebarContent}
           </aside>
         </div>

@@ -18,6 +18,20 @@ const navGroups = [
     ],
   },
   {
+    label: 'Business Workspace',
+    items: [
+      { href: '/admin/business/schedule', label: 'Work Schedule', icon: ClipboardList },
+      { href: '/admin/business/customers', label: 'Customer Timeline', icon: Building2 },
+      { href: '/admin/business/documents', label: 'Document Centre', icon: FileText },
+      { href: '/admin/business/service-reports', label: 'Service Reports', icon: FileText },
+      { href: '/admin/business/calibration', label: 'Calibration Records', icon: Activity },
+      { href: '/admin/business/inventory', label: 'Stock Reconciliation', icon: Briefcase },
+      { href: '/admin/business/suppliers', label: 'Supplier Performance', icon: Building2 },
+      { href: '/admin/business/reports', label: 'Management Reports', icon: FileText },
+      { href: '/admin/business/approvals', label: 'Approval History', icon: Shield },
+    ],
+  },
+  {
     label: 'CRM & Sales',
     items: [
       { href: '/admin/inquiries', label: 'Inquiries', icon: MessageSquare, badge: null },
@@ -25,11 +39,9 @@ const navGroups = [
     ],
   },
   {
-    label: 'Governance & AI',
+    label: 'Governance',
     items: [
       { href: '/admin/approvals', label: 'Approval Centre', icon: Shield },
-      { href: '/admin/automation', label: 'Automation & Jobs', icon: Zap },
-      { href: '/admin/ai-assistant', label: 'AI Assistant', icon: Activity },
       { href: '/admin/notifications', label: 'Notifications & Outbox', icon: MessageSquare },
     ],
   },
@@ -226,6 +238,7 @@ export default function AdminSidebar({ user }) {
         className="md:hidden fixed top-4 left-4 z-50 w-10 h-10 bg-admin-surface border border-admin-border rounded-xl flex items-center justify-center text-admin-text shadow-xl cursor-pointer"
         onClick={() => setMobileOpen(!mobileOpen)}
         aria-label="Toggle sidebar"
+        aria-expanded={mobileOpen}
       >
         {mobileOpen ? <ChevronLeft size={18} /> : <ChevronRight size={18} />}
       </button>
@@ -238,6 +251,7 @@ export default function AdminSidebar({ user }) {
             onClick={() => setMobileOpen(false)}
           />
           <aside className="relative z-50 w-[260px] bg-admin-surface border-r border-admin-border flex flex-col h-full shadow-2xl">
+            <button type="button" onClick={() => setMobileOpen(false)} aria-label="Close sidebar" className="absolute right-2 top-3 z-10 p-2 text-admin-muted hover:text-admin-heading"><ChevronLeft size={18} /></button>
             <div className="flex flex-col h-full">
               {/* Brand Header */}
               <div className={`flex items-center gap-3 p-4 border-b border-admin-border transition-all duration-300 ${collapsed ? 'justify-center px-0' : ''}`}>
@@ -271,6 +285,7 @@ export default function AdminSidebar({ user }) {
                             <Link
                               key={item.href}
                               href={item.href}
+                              onClick={() => setMobileOpen(false)}
                               title={collapsed ? item.label : undefined}
                               className={`relative flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-200 group cursor-pointer
                                 ${collapsed ? 'justify-center' : ''}
