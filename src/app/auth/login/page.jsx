@@ -7,7 +7,9 @@ export const metadata = {
   robots: 'noindex, nofollow',
 };
 
-export default function AuthPortalChoicePage() {
+export default async function AuthPortalChoicePage({ searchParams }) {
+  const params = await searchParams;
+  const isVerified = params?.verified === 'true';
   return (
     <div className="min-h-screen bg-black text-white flex items-center justify-center px-4 py-10 relative overflow-hidden">
       <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[480px] h-[220px] bg-accent/10 blur-[120px] rounded-full" />
@@ -42,6 +44,12 @@ export default function AuthPortalChoicePage() {
             Select Portal
           </h1>
         </div>
+
+        {isVerified && (
+          <div className="mb-5 p-3.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-300 text-center leading-relaxed">
+            Email verified successfully! Once approved by the Administrator (jkporgi@gmail.com), you can sign in to the Staff Portal.
+          </div>
+        )}
 
         <div className="space-y-3">
           <Link

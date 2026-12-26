@@ -11,6 +11,7 @@ import { dashboardFinance } from '@/lib/workspace/reports';
 import { Suspense } from 'react';
 
 export const metadata = { title: 'Dashboard | ORGI Admin' };
+export const maxDuration = 60;
 
 // Status color + label map for pipeline
 const PIPELINE_META = {
@@ -62,13 +63,29 @@ function SectionHeader({ title, icon: Icon, accent }) {
 }
 
 async function FinanceOverview() {
-  const businessReport = await dashboardFinance();
-  return <section>
-    <SectionHeader title={`Business overview - ${businessReport.month}`} icon={TrendingUp} accent="#10B981" />
-    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-      {businessReport.rows.map(([label, value]) => <KpiCard key={label} label={label} value={value} icon={Activity} color="#10B981" href="/admin/business/reports" />)}
-    </div>
-  </section>;
+  let businessReport;
+  try {
+    businessReport = await dashboardFinance();
+  } catch {
+    businessReport = null;
+  }
+
+  if (!businessReport) {
+    return (
+      <section className="rounded-md border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-200">
+        Business finance totals are temporarily unavailable. Please refresh in a moment.
+      </section>
+    );
+  }
+
+  return (
+    <section>
+      <SectionHeader title={`Business overview - ${businessReport.month}`} icon={TrendingUp} accent="#10B981" />
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        {businessReport.rows.map(([label, value]) => <KpiCard key={label} label={label} value={value} icon={Activity} color="#10B981" href="/admin/business/reports" />)}
+      </div>
+    </section>
+  );
 }
 
 export default async function AdminDashboardPage() {
@@ -80,24 +97,44 @@ export default async function AdminDashboardPage() {
   const todayKey = new Date(nowMs + 330 * 60000).toISOString().slice(0, 10);
   const todayStart = new Date(todayKey + 'T00:00:00+05:30');
   const todayEnd = new Date(todayStart.getTime() + 86400000);
-  const [
-    pipelineData, portalRequests, recentPortalInquiries, activeWorkOrders,
-    scheduledWorkOrders, activeAMCs, followUpsToday, overdueFollowUps,
-    upcomingFollowUpsList, overdueFollowUpsList, servicesData,
-  ] = await Promise.all([
-    db.inquiry.groupBy({ by: ['status'], _count: { status: true } }),
-    db.inquiry.count({ where: { status: 'NEW', createdAt: { gte: new Date(nowMs - 7 * 86400000) } } }),
-    db.inquiry.findMany({ where: { status: 'NEW' }, orderBy: { createdAt: 'desc' }, take: 5,
-      select: { id: true, referenceNumber: true, name: true, company: true, service: true, status: true, createdAt: true } }),
-    db.workOrder.count({ where: { status: 'IN_PROGRESS' } }),
-    db.workOrder.count({ where: { status: 'SCHEDULED' } }),
-    db.aMC.count({ where: { status: 'ACTIVE' } }),
-    db.followUp.count({ where: { date: { gte: todayStart, lt: todayEnd }, status: 'PENDING' } }),
-    db.followUp.count({ where: { date: { lt: todayStart }, status: 'PENDING' } }),
-    db.followUp.findMany({ where: { date: { gte: todayStart }, status: 'PENDING' }, orderBy: { date: 'asc' }, take: 5, include: { inquiry: true } }),
-    db.followUp.findMany({ where: { date: { lt: todayStart }, status: 'PENDING' }, orderBy: { date: 'desc' }, take: 5, include: { inquiry: true } }),
-    db.inquiry.groupBy({ by: ['service'], _count: { service: true }, orderBy: { _count: { service: 'desc' } }, take: 8 }),
-  ]);
+
+  let pipelineData = [];
+  let portalRequests = 0;
+  let recentPortalInquiries = [];
+  let activeWorkOrders = 0;
+  let scheduledWorkOrders = 0;
+  let activeAMCs = 0;
+  let followUpsToday = 0;
+  let overdueFollowUps = 0;
+  let upcomingFollowUpsList = [];
+  let overdueFollowUpsList = [];
+  let servicesData = [];
+  let dbWarning = false;
+
+  try {
+    // Run in two smaller batches so Supabase's free-tier pooler is never saturated
+    const batch1 = await Promise.all([
+      db.inquiry.groupBy({ by: ['status'], _count: { status: true } }),
+      db.inquiry.count({ where: { status: 'NEW', createdAt: { gte: new Date(nowMs - 7 * 86400000) } } }),
+      db.inquiry.findMany({ where: { status: 'NEW' }, orderBy: { createdAt: 'desc' }, take: 5,
+        select: { id: true, referenceNumber: true, name: true, company: true, service: true, status: true, createdAt: true } }),
+      db.workOrder.count({ where: { status: 'IN_PROGRESS' } }),
+      db.workOrder.count({ where: { status: 'SCHEDULED' } }),
+      db.aMC.count({ where: { status: 'ACTIVE' } }),
+    ]);
+    [pipelineData, portalRequests, recentPortalInquiries, activeWorkOrders, scheduledWorkOrders, activeAMCs] = batch1;
+
+    const batch2 = await Promise.all([
+      db.followUp.count({ where: { date: { gte: todayStart, lt: todayEnd }, status: 'PENDING' } }),
+      db.followUp.count({ where: { date: { lt: todayStart }, status: 'PENDING' } }),
+      db.followUp.findMany({ where: { date: { gte: todayStart }, status: 'PENDING' }, orderBy: { date: 'asc' }, take: 5, include: { inquiry: true } }),
+      db.followUp.findMany({ where: { date: { lt: todayStart }, status: 'PENDING' }, orderBy: { date: 'desc' }, take: 5, include: { inquiry: true } }),
+      db.inquiry.groupBy({ by: ['service'], _count: { service: true }, orderBy: { _count: { service: 'desc' } }, take: 8 }),
+    ]);
+    [followUpsToday, overdueFollowUps, upcomingFollowUpsList, overdueFollowUpsList, servicesData] = batch2;
+  } catch {
+    dbWarning = true;
+  }
   const pipelineMap = Object.fromEntries(pipelineData.map(x => [x.status, x._count.status]));
   const newInquiries = pipelineMap.NEW || 0;
   const openInquiries = ['NEW', 'CONTACTED', 'REQUIREMENT_VERIFIED', 'QUOTATION', 'NEGOTIATION'].reduce((n, s) => n + (pipelineMap[s] || 0), 0);
@@ -138,6 +175,12 @@ export default async function AdminDashboardPage() {
       </ScrollReveal>
 
       <Suspense fallback={<p className="text-sm text-admin-muted">Loading business totals...</p>}><FinanceOverview /></Suspense>
+
+      {dbWarning && (
+        <div className="rounded-md border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200">
+          Some live dashboard metrics took too long to load. Please refresh in a few seconds.
+        </div>
+      )}
 
       {/* ── CRM KPIs ─────────────────────────────────────── */}
       <ScrollReveal delay={0.1}>
