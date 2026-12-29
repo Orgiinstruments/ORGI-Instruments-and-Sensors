@@ -58,7 +58,7 @@ export default function StaffWorkspace({ session, isAdmin, children }) {
                     <Link
                       key={href}
                       href={href}
-                      prefetch={true}
+                      prefetch={false}
                       onClick={() => setOpen(false)}
                       aria-current={active ? 'page' : undefined}
                       className={`flex items-center gap-3 px-2.5 py-2 rounded-md text-xs font-medium transition-colors ${
