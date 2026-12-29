@@ -128,7 +128,7 @@ export default function ScopeTable() {
 
       {/* Scrollable Table */}
       <div className="rounded-xl border border-white/10 bg-[#09090b] overflow-hidden">
-        <div className="overflow-x-auto max-h-[520px] overflow-y-auto">
+        <div data-lenis-prevent className="overflow-x-auto max-h-[520px] overflow-y-auto overscroll-contain">
           <table className="w-full text-left border-collapse text-xs sm:text-sm min-w-[760px]">
             <thead className="sticky top-0 bg-black border-b border-white/15 text-[11px] font-heading uppercase tracking-wider text-white/60 z-10">
               <tr>

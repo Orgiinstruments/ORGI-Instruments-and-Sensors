@@ -8,7 +8,7 @@ import QuotationCreateForm from '@/app/admin/quotations/new/QuotationCreateForm'
 import WorkspaceForm from '@/components/staff/WorkspaceForm';
 import RequisitionForm from '@/components/staff/RequisitionForm';
 
-const field = 'block w-full rounded border border-white/20 bg-[#0a0f1c] p-2 text-white';
+const field = 'block w-full rounded border border-admin-border bg-admin-bg p-2 text-white';
 
 export default async function NewStaffRecord({ params }) {
   const { section } = await params;
@@ -22,7 +22,7 @@ export default async function NewStaffRecord({ params }) {
       db.serviceVisit.findMany({ where: { technicianId: userId }, select: { customer: { select: { id: true, companyName: true } } } }),
     ]);
     const customers = [...new Map([...orders, ...visits].map(x => [x.customer.id, x.customer])).values()];
-    return <div className="max-w-xl space-y-4"><Link href="/staff/service-reports" className="text-cyan-300">Back to reports</Link>
+    return <div className="max-w-xl space-y-4"><Link href="/staff/service-reports" className="text-accent">Back to reports</Link>
       <h2 className="text-2xl font-semibold">Create Service Report</h2>
       {customers.length ? <WorkspaceForm operation="standalone-report" label="Save report">
         <label className="block text-sm">Customer<select name="customerId" required className={field} defaultValue=""><option value="">Select customer</option>{customers.map(c => <option key={c.id} value={c.id}>{c.companyName}</option>)}</select></label>
@@ -32,7 +32,7 @@ export default async function NewStaffRecord({ params }) {
     </div>;
   }
   if (section === 'inquiries') return <div className="max-w-xl space-y-4">
-    <Link href="/staff/inquiries" className="text-cyan-300">Back to inquiries</Link>
+    <Link href="/staff/inquiries" className="text-accent">Back to inquiries</Link>
     <h2 className="text-2xl font-semibold">Create Inquiry</h2>
     <WorkspaceForm operation="create-inquiry" label="Create inquiry">
       {['name', 'email', 'company', 'phone', 'service', 'message'].map(key => <label key={key} className="block capitalize text-sm">{key}
@@ -56,7 +56,7 @@ export default async function NewStaffRecord({ params }) {
     orderBy: { code: 'asc' },
   });
   return <div className="max-w-2xl space-y-5">
-    <Link href="/staff/requisitions" className="text-sm text-cyan-300">Back to my requisitions</Link>
+    <Link href="/staff/requisitions" className="text-sm text-accent">Back to my requisitions</Link>
     <h2 className="text-2xl font-semibold">Create Purchase Requisition</h2>
     {items.length === 0 ? <p>No active inventory items are available.</p> :
       <RequisitionForm items={items} action={submitStaffRequisition} />}

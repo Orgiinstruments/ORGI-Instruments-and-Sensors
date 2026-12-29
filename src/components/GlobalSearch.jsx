@@ -57,12 +57,16 @@ export default function GlobalSearch({ isOpen, onClose }) {
   }, [allSearchable, query]);
 
   useEffect(() => {
-    if (isOpen) {
-      const timer = setTimeout(() => {
-        inputRef.current?.focus();
-      }, 50);
-      return () => clearTimeout(timer);
-    }
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const timer = setTimeout(() => {
+      inputRef.current?.focus();
+    }, 50);
+    return () => {
+      clearTimeout(timer);
+      document.body.style.overflow = prevOverflow;
+    };
   }, [isOpen]);
 
   // Keyboard navigation
@@ -110,6 +114,7 @@ export default function GlobalSearch({ isOpen, onClose }) {
 
       {/* Modal Dialog */}
       <div 
+        data-lenis-prevent
         className="relative w-full max-w-lg bg-[#0a0e17]/95 backdrop-blur-xl border border-white/10 rounded-xl shadow-2xl overflow-hidden mt-8 md:mt-16 transition-all transform animate-in fade-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
@@ -147,7 +152,10 @@ export default function GlobalSearch({ isOpen, onClose }) {
         </div>
 
         {/* Results List */}
-        <div className="max-h-[50vh] overflow-y-auto p-2 divide-y divide-white/[0.03]">
+        <div
+          data-lenis-prevent
+          className="max-h-[50vh] overflow-y-auto overscroll-contain p-2 divide-y divide-white/[0.03]"
+        >
           {filteredResults.length > 0 ? (
             filteredResults.map((item, idx) => {
               const isSelected = idx === selectedIndex;

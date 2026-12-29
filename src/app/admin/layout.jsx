@@ -3,8 +3,8 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 import { redirect } from 'next/navigation';
 import { headers } from 'next/headers';
-import { db } from '@/lib/db';
 import { isOwnerAdminUser } from '@/lib/authGuard';
+import { getCachedAdminNotifications } from '@/lib/adminNotifications';
 
 export const dynamic = 'force-dynamic';
 
@@ -43,17 +43,8 @@ export default async function AdminLayout({ children }) {
     return <AdminLayoutShell session={session} initialNotifications={[]}>{children}</AdminLayoutShell>;
   }
 
-  // Fetch notifications for the header
-  let notifications = [];
-  try {
-    notifications = await db.notification.findMany({
-      where: { userId: session.user.id },
-      orderBy: { createdAt: 'desc' },
-      take: 20,
-    });
-  } catch {
-    // Notification table may not exist yet; fail gracefully
-  }
+  // Fetch notifications for the header (cached 30s per user to keep tab switches fast)
+  const notifications = await getCachedAdminNotifications(session.user.id);
 
   return (
     <AdminLayoutShell session={session} initialNotifications={notifications}>

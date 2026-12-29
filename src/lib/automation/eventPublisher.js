@@ -41,7 +41,7 @@ export async function publishEvent({ db, dispatch, adminEmail, siteUrl, logError
           `Module: ${module}`, `Severity: ${severity}`, `Summary: ${summary}`,
           `Reference: ${entityType} (${entityId})`,
           `Timestamp (IST): ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}`,
-          '', `Review in Admin Panel: ${siteUrl}/admin/approvals`,
+          '', `Review in Admin Panel: ${siteUrl}${String(entityType).toUpperCase() === 'INQUIRY' ? `/admin/inquiries/${entityId}` : '/admin/approvals'}`,
         ].join('\n'),
         provider: 'SMTP', status: 'QUEUED', idempotencyKey,
       },

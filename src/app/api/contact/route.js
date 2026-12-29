@@ -149,16 +149,50 @@ export async function POST(req) {
       module: 'CRM',
       entityType: 'INQUIRY',
       entityId: newInquiry.id,
+      notifyAdminEmail: false,
       summary: `New inquiry ${referenceNumber} from ${name} (${company || 'Individual'}) for ${service || 'General Instrumentation'}.`,
     });
 
-    // Send customer auto-reply
-    const { sendCustomerInquiryConfirmation } = await import('@/lib/email');
+    // Notify all active Staff members in-app so new customer requests appear in Staff Portal too
     try {
-      await sendCustomerInquiryConfirmation(email, name, referenceNumber);
-    } catch (emailError) {
-      logger.error('Failed to send customer inquiry confirmation', emailError, { referenceNumber });
+      const staffMembers = await db.user.findMany({
+        where: { role: 'STAFF' },
+        select: { id: true },
+      });
+      if (staffMembers.length > 0) {
+        await db.notification.createMany({
+          data: staffMembers.map((staff) => ({
+            userId: staff.id,
+            type: 'INQUIRY_CREATED',
+            title: `[CRM] NEW CUSTOMER REQUEST`,
+            message: `New inquiry ${referenceNumber} from ${name} (${company || 'Individual'}) for ${service || 'General Instrumentation'}.`,
+            entityType: 'INQUIRY',
+            entityId: String(newInquiry.id),
+            read: false,
+          })),
+        });
+      }
+    } catch (staffNotifErr) {
+      logger.warn('Failed to create staff inquiry notifications', { reason: staffNotifErr?.message });
     }
+
+    // Send both customer confirmation AND direct admin notification email immediately
+    const { sendCustomerInquiryConfirmation, sendAdminInquiryNotification } = await import('@/lib/email');
+    await Promise.allSettled([
+      sendAdminInquiryNotification({
+        referenceNumber,
+        name,
+        company: company || '',
+        email,
+        phone: phone || '',
+        service: service || 'General Inquiry',
+        location: projectLocation || '',
+        timeline: expectedTimeline || '',
+        message,
+      }).catch((err) => logger.error('Failed to send admin inquiry notification', err, { referenceNumber })),
+      sendCustomerInquiryConfirmation(email, name, referenceNumber)
+        .catch((err) => logger.error('Failed to send customer inquiry confirmation', err, { referenceNumber })),
+    ]);
 
     return NextResponse.json({ success: true, message: 'Inquiry received', referenceNumber });
   } catch (error) {

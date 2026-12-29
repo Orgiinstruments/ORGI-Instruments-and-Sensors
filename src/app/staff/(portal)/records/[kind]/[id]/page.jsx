@@ -8,7 +8,7 @@ import PrintButton from '@/components/staff/PrintButton';
 import QuotationLines from '@/components/staff/QuotationLines';
 import StatusTimeline from '@/components/workspace/StatusTimeline';
 
-const field = 'block w-full rounded border border-white/20 bg-[#0a0f1c] p-2 text-white';
+const field = 'block w-full rounded border border-admin-border bg-admin-bg p-2 text-white';
 const statuses = ['NEW', 'CONTACTED', 'REQUIREMENT_VERIFIED', 'QUOTATION', 'NEGOTIATION', 'WON', 'LOST', 'CLOSED'];
 function TextField({ name, label, value = '', multiline = false, type = 'text', required = true }) {
   return <label className="block text-sm text-white/75">{label}
@@ -20,7 +20,7 @@ function StatusField({ values, value }) {
   return <label className="block text-sm text-white/75">Status<select name="status" defaultValue={value} className={field}>{values.map(s => <option key={s}>{s}</option>)}</select></label>;
 }
 function Panel({ title, children }) {
-  return <section className="rounded-lg border border-white/10 bg-[#0d1424] p-5 space-y-3"><h3 className="font-semibold">{title}</h3>{children}</section>;
+  return <section className="rounded-lg border border-admin-border bg-admin-surface p-5 space-y-3"><h3 className="font-semibold">{title}</h3>{children}</section>;
 }
 export default async function StaffRecord({ params }) {
   const { kind, id } = await params;
@@ -99,13 +99,13 @@ export default async function StaffRecord({ params }) {
     content = <Panel title={x.customer.companyName}><p>{x.date.toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata' })}</p>
       {Object.entries({ 'Work performed': x.workPerformed, Observations: x.observations, Issues: x.issues, Recommendations: x.recommendations }).map(([label, value]) => value && <div key={label}><h4 className="font-medium">{label}</h4><p className="whitespace-pre-wrap">{value}</p></div>)}
       {Array.isArray(photos) && photos.filter(p => typeof p === 'string' && /^(https?:\/\/|data:(image\/|application\/))/i.test(p)).map((p, i) => <p key={i}>
-        {p.startsWith('data:') ? <a href={p} download={`attachment-${i + 1}.${p.startsWith('data:application/pdf') ? 'pdf' : p.startsWith('data:image/png') ? 'png' : p.startsWith('data:image/webp') ? 'webp' : p.startsWith('data:image/jpeg') ? 'jpg' : p.startsWith('data:application/msword') ? 'doc' : 'docx'}`} className="text-cyan-300 underline">Download attachment {i + 1}</a> :
-          <a href={p} className="text-cyan-300 underline" target="_blank" rel="noreferrer">Attachment link {i + 1}</a>}
+        {p.startsWith('data:') ? <a href={p} download={`attachment-${i + 1}.${p.startsWith('data:application/pdf') ? 'pdf' : p.startsWith('data:image/png') ? 'png' : p.startsWith('data:image/webp') ? 'webp' : p.startsWith('data:image/jpeg') ? 'jpg' : p.startsWith('data:application/msword') ? 'doc' : 'docx'}`} className="text-accent underline">Download attachment {i + 1}</a> :
+          <a href={p} className="text-accent underline" target="_blank" rel="noreferrer">Attachment link {i + 1}</a>}
       </p>)}
     </Panel>;
   } else notFound();
   return <div className="max-w-4xl space-y-5">
-    <div className="flex items-center justify-between gap-3"><Link href={`/staff/${kind}`} className="text-sm text-cyan-300 print:hidden">Back to {kind.replaceAll('-', ' ')}</Link><PrintButton /></div>
+    <div className="flex items-center justify-between gap-3"><Link href={`/staff/${kind}`} className="text-sm text-accent print:hidden">Back to {kind.replaceAll('-', ' ')}</Link><PrintButton /></div>
     <h2 className="text-2xl font-semibold">{title}</h2>{content}{timeline && <StatusTimeline entries={timeline} />}
   </div>;
 }

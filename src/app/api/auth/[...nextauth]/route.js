@@ -104,6 +104,16 @@ export const authOptions = {
         return token;
       }
 
+      // Cache live role/status check for 30s per user to avoid hitting Supabase on every single navigation
+      const roleCache = globalThis.__orgiJwtRoleCache || (globalThis.__orgiJwtRoleCache = new Map());
+      const cached = roleCache.get(token.id);
+      if (cached && Date.now() - cached.at < 30_000) {
+        token.revoked = cached.revoked;
+        token.role = cached.role;
+        token.email = cached.email;
+        return token;
+      }
+
       try {
         const dbUser = await db.user.findUnique({
           where: { id: token.id },
@@ -114,6 +124,7 @@ export const authOptions = {
         const isInvalidStatus = !dbUser || ['PENDING', 'REJECTED', 'DISABLED'].includes(dbUser.role);
 
         if (isInvalidStatus) {
+          roleCache.set(token.id, { at: Date.now(), revoked: true, role: null, email: dbUser?.email || token.email });
           token.revoked = true;
           token.role = null;
           return token;
@@ -128,6 +139,7 @@ export const authOptions = {
                 ? 'CUSTOMER'
                 : 'STAFF';
 
+        roleCache.set(token.id, { at: Date.now(), revoked: false, role: effectiveRole, email: dbUser.email });
         token.revoked = false;
         token.role = effectiveRole;
         token.email = dbUser.email;

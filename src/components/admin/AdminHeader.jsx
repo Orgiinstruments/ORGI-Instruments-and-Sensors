@@ -106,7 +106,7 @@ export default function AdminHeader({ session, initialNotifications }) {
       }
     };
 
-    const interval = setInterval(fetchLatest, 5000);
+    const interval = setInterval(fetchLatest, 20000);
     window.addEventListener('focus', fetchLatest);
     return () => {
       active = false;

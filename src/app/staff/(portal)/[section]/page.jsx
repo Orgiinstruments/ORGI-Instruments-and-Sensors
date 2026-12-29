@@ -14,7 +14,7 @@ import { managementReport } from '@/lib/workspace/reports';
 const date = value => value ? new Date(value).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata' }) : '-';
 const money = value => `INR ${Number(value || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}`;
 const contains = value => ({ contains: value, mode: 'insensitive' });
-const field = 'rounded border border-white/20 bg-[#0a0f1c] p-2 text-white';
+const field = 'rounded-md border border-admin-border bg-admin-bg p-2 text-admin-heading';
 const linked = ['inquiries', 'work-orders', 'quotations', 'service-reports', 'equipment'];
 const filterStatuses = ['NEW', 'CONTACTED', 'REQUIREMENT_VERIFIED', 'QUOTATION', 'NEGOTIATION', 'WON', 'LOST', 'CLOSED', 'DRAFT', 'PENDING', 'PENDING_APPROVAL', 'APPROVED_DRAFT', 'RETURNED_FOR_REVISION', 'APPROVED', 'REJECTED', 'SCHEDULED', 'ASSIGNED', 'IN_PROGRESS', 'COMPLETED', 'CANCELLED', 'ACTIVE', 'UNDER_MAINTENANCE', 'OUT_OF_SERVICE', 'RETIRED'];
 
@@ -22,10 +22,10 @@ function VisitActions({ visit }) {
   if (['COMPLETED', 'CANCELLED'].includes(visit.status)) return null;
   return <div className="space-y-3 mt-3 print:hidden">
     {visit.status !== 'IN_PROGRESS' && <form action={startServiceVisit.bind(null, visit.id)}><button className="px-3 py-1.5 rounded bg-blue-600 text-white text-xs">Start visit</button></form>}
-    <details className="text-sm"><summary className="cursor-pointer text-cyan-300">Record visit report</summary>
+    <details className="text-sm"><summary className="cursor-pointer text-accent">Record visit report</summary>
       <form action={completeServiceVisit} className="space-y-2 mt-3">
         <input type="hidden" name="visitId" value={visit.id} />
-        {['workPerformed', 'observations', 'recommendations', 'technicianNotes', 'partsUsed'].map((name, i) => <label key={name} className="block text-xs text-white/70">{['Work performed', 'Observations', 'Recommendations', 'Technician notes', 'Parts used'][i]}<textarea name={name} required={name === 'workPerformed'} className="block w-full bg-[#0a0f1c] border border-white/15 rounded p-2" /></label>)}
+        {['workPerformed', 'observations', 'recommendations', 'technicianNotes', 'partsUsed'].map((name, i) => <label key={name} className="block text-xs text-admin-text">{['Work performed', 'Observations', 'Recommendations', 'Technician notes', 'Parts used'][i]}<textarea name={name} required={name === 'workPerformed'} className="block w-full bg-admin-bg border border-admin-border rounded-md p-2 text-admin-heading" /></label>)}
         <button className="px-3 py-1.5 rounded bg-emerald-700 text-white text-xs">Complete visit</button>
       </form>
     </details>
@@ -53,7 +53,7 @@ export default async function StaffSection({ params, searchParams }) {
     const steps = await db.workChecklistItem.findMany({ where: { workOrderId: { in: orders.map(o => o.id) } }, orderBy: [{ completedAt: 'asc' }, { dueAt: 'asc' }] });
     return <div className="space-y-4"><h2 className="text-2xl font-semibold">Service Checklists</h2>
       {steps.length ? steps.map(s => <Panel key={s.id} title={s.title}>
-        <Link className="text-cyan-300" href={`/staff/records/work-orders/${s.workOrderId}`}>{orders.find(o => o.id === s.workOrderId)?.workOrderNumber}</Link>
+        <Link className="text-accent" href={`/staff/records/work-orders/${s.workOrderId}`}>{orders.find(o => o.id === s.workOrderId)?.workOrderNumber}</Link>
         <p>{s.priority} · Due {date(s.dueAt)} · {s.completedAt ? 'Complete' : 'Pending'}</p>
         {!s.completedAt && <BusinessForm operation="complete-checklist" id={s.id} label="Mark step complete" />}
       </Panel>) : <p>No checklist steps assigned.</p>}
@@ -63,8 +63,8 @@ export default async function StaffSection({ params, searchParams }) {
     const docs = await db.workspaceDocument.findMany({ where: { assignedToId: userId }, orderBy: { createdAt: 'desc' } });
     return <div className="space-y-4"><h2 className="text-2xl font-semibold">Assigned Documents</h2>
       {docs.length ? docs.map(d => <Panel key={d.id} title={d.title}><p>{d.category}</p>
-        <a className="text-cyan-300 underline" href={d.url} target="_blank" rel="noreferrer">Open document</a>
-        {d.workOrderId && <p><Link className="text-cyan-300" href={`/staff/records/work-orders/${d.workOrderId}`}>Work order</Link></p>}
+        <a className="text-accent underline" href={d.url} target="_blank" rel="noreferrer">Open document</a>
+        {d.workOrderId && <p><Link className="text-accent" href={`/staff/records/work-orders/${d.workOrderId}`}>Work order</Link></p>}
       </Panel>) : <p>No documents assigned.</p>}
     </div>;
   }
@@ -74,7 +74,7 @@ export default async function StaffSection({ params, searchParams }) {
     return <div className="space-y-4"><h2 className="text-2xl font-semibold">Calibration Records</h2>
       {records.length ? records.map(r => <Panel key={r.id} title={equipment.find(e => e.id === r.equipmentId)?.type || 'Equipment'}>
         <p>Calibrated {date(r.performedAt)} · Next due {date(r.dueAt)}</p><p>{r.notes}</p>
-        {r.certificateUrl && <a className="text-cyan-300 underline" href={r.certificateUrl} target="_blank" rel="noreferrer">Certificate</a>}
+        {r.certificateUrl && <a className="text-accent underline" href={r.certificateUrl} target="_blank" rel="noreferrer">Certificate</a>}
       </Panel>) : <p>No calibration records for assigned equipment.</p>}
     </div>;
   }
@@ -88,7 +88,7 @@ export default async function StaffSection({ params, searchParams }) {
   const byText = (...keys) => q ? { OR: keys.map(key => ({ [key]: contains(q) })) } : {};
   const byStatus = status ? { status } : {};
   const configs = {
-    inquiries: { title: 'My Inquiries', model: 'inquiry', where: { assignedToId: userId, ...byText('referenceNumber', 'name', 'company'), ...byStatus }, orderBy: { updatedAt: 'desc' }, create: '/staff/inquiries/new', map: x => [`${x.referenceNumber} - ${x.name}`, x.status, x.message] },
+    inquiries: { title: 'Inquiries & Customer Requests', model: 'inquiry', where: { AND: [{ OR: [{ assignedToId: userId }, { assignedToId: null, status: 'NEW' }] }, ...(q ? [byText('referenceNumber', 'name', 'company')] : []), ...(status ? [byStatus] : [])] }, orderBy: { updatedAt: 'desc' }, create: '/staff/inquiries/new', map: x => [`${x.referenceNumber} - ${x.name}`, x.status, x.message] },
     'follow-ups': { title: 'Customer Follow-ups', model: 'followUp', where: { userId, ...(q ? { inquiry: { referenceNumber: contains(q) } } : {}), ...byStatus }, include: { inquiry: true }, orderBy: { date: 'asc' }, map: x => [x.inquiry.referenceNumber, `${date(x.date)} - ${x.status}`, x.note] },
     quotations: { title: 'My Quotations', model: 'quotation', where: { createdBy: userId, ...byText('quotationNumber', 'customerName'), ...byStatus }, orderBy: { createdAt: 'desc' }, create: '/staff/quotations/new', map: x => [`${x.quotationNumber} - ${x.customerName}`, `${x.status} - ${money(x.grandTotal)}`, x.scopeOfWork] },
     'work-orders': { title: 'My Work Orders', model: 'workOrder', where: { assignedToId: userId, ...byText('workOrderNumber', 'service'), ...byStatus }, include: { customer: true }, orderBy: { updatedAt: 'desc' }, map: x => [x.workOrderNumber, `${x.status} - ${x.customer.companyName}`, x.description || x.service] },
@@ -114,7 +114,7 @@ export default async function StaffSection({ params, searchParams }) {
       db.workOrder.findMany({ where: { assignedToId: userId, status: { in: ['SCHEDULED', 'ASSIGNED', 'IN_PROGRESS'] } }, orderBy: { scheduledDate: 'asc' }, take: 50 }),
     ]);
     const tasks = [...visits.map(x => [x.id, `Visit - ${x.customer.companyName} - ${date(x.date)}`, '/staff/service-visits']), ...followUps.map(x => [x.id, `Follow-up - ${x.inquiry.referenceNumber} - ${date(x.date)}`, '/staff/follow-ups']), ...orders.map(x => [x.id, x.workOrderNumber, `/staff/records/work-orders/${x.id}`])];
-    return <div className="space-y-3"><h2 className="text-2xl font-semibold">Assigned Tasks</h2>{tasks.length ? tasks.map(([id, name, href]) => <p key={id}><Link className="text-cyan-300" href={href}>{name}</Link></p>) : <p>No pending tasks.</p>}</div>;
+    return <div className="space-y-3"><h2 className="text-2xl font-semibold">Assigned Tasks</h2>{tasks.length ? tasks.map(([id, name, href]) => <p key={id}><Link className="text-accent" href={href}>{name}</Link></p>) : <p>No pending tasks.</p>}</div>;
   }
   const config = configs[section === 'requisition-history' ? 'requisitions' : section];
   if (!config) notFound();
@@ -136,20 +136,20 @@ export default async function StaffSection({ params, searchParams }) {
       {section === 'activity' && <input name="from" type="date" defaultValue={day} className={field} />}
       <button className="rounded bg-blue-600 px-4 py-2">Filter</button><Link href={`/staff/${section}`} className="px-3 py-2">Clear</Link>
     </form>
-    {data.length === 0 && <p className="p-6 rounded-lg border border-white/10 text-white/60">No records found.</p>}
+    {data.length === 0 && <p className="p-6 rounded-lg border border-admin-border text-white/60">No records found.</p>}
     {data.slice(0, size).map(row => {
       const [title, meta, detail] = config.map(row);
-      return <article key={row.id} className="p-4 rounded-lg bg-[#0d1424] border border-white/10 space-y-2">
-        <h3 className="font-semibold">{linked.includes(section) ? <Link className="text-cyan-300" href={`/staff/records/${section}/${row.id}`}>{title}</Link> : title}</h3>
+      return <article key={row.id} className="p-4 rounded-lg bg-admin-surface border border-admin-border space-y-2">
+        <h3 className="font-semibold">{linked.includes(section) ? <Link className="text-accent" href={`/staff/records/${section}/${row.id}`}>{title}</Link> : title}</h3>
         <p className="text-xs text-white/65">{meta}</p>
-        {detail && <details className="text-sm"><summary className="cursor-pointer text-cyan-300">Details</summary><p className="whitespace-pre-wrap mt-2">{detail}</p></details>}
+        {detail && <details className="text-sm"><summary className="cursor-pointer text-accent">Details</summary><p className="whitespace-pre-wrap mt-2">{detail}</p></details>}
         {section === 'service-visits' && <VisitActions visit={row} />}
         {section === 'follow-ups' && row.status === 'PENDING' && <WorkspaceForm operation="complete-follow-up" id={row.id} label="Mark complete" />}
         {section === 'notifications' && !row.read && <WorkspaceForm operation="read-notification" id={row.id} label="Mark as read" />}
         {section === 'notifications' && row.entityId && ['INQUIRY', 'QUOTATION', 'WORK_ORDER', 'SERVICE_REPORT'].includes(row.entityType) &&
-          <Link className="text-sm text-cyan-300" href={`/staff/records/${({ INQUIRY: 'inquiries', QUOTATION: 'quotations', WORK_ORDER: 'work-orders', SERVICE_REPORT: 'service-reports' })[row.entityType]}/${row.entityId}`}>Open related record</Link>}
+          <Link className="text-sm text-accent" href={`/staff/records/${({ INQUIRY: 'inquiries', QUOTATION: 'quotations', WORK_ORDER: 'work-orders', SERVICE_REPORT: 'service-reports' })[row.entityType]}/${row.entityId}`}>Open related record</Link>}
       </article>;
     })}
-    <div className="flex justify-between">{page > 1 ? <Link href={url(page - 1)} className="text-cyan-300">Previous</Link> : <span />}<span>Page {page}</span>{data.length > size ? <Link href={url(page + 1)} className="text-cyan-300">Next</Link> : <span />}</div>
+    <div className="flex justify-between">{page > 1 ? <Link href={url(page - 1)} className="text-accent">Previous</Link> : <span />}<span>Page {page}</span>{data.length > size ? <Link href={url(page + 1)} className="text-accent">Next</Link> : <span />}</div>
   </div>;
 }

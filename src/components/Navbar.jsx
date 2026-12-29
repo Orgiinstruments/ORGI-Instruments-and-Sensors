@@ -400,7 +400,7 @@ const Navbar = () => {
           </button>
         </div>
 
-        <div className="flex flex-col gap-4 w-full max-w-sm mx-auto overflow-y-auto flex-1 pt-4 pb-8" style={{ paddingBottom: 'max(2rem, calc(2rem + env(safe-area-inset-bottom)))' }}>
+        <div data-lenis-prevent className="flex flex-col gap-4 w-full max-w-sm mx-auto overflow-y-auto overscroll-contain flex-1 pt-4 pb-8" style={{ paddingBottom: 'max(2rem, calc(2rem + env(safe-area-inset-bottom)))' }}>
           {/* Mobile Drawer Search Bar */}
           <button
             onClick={() => {
