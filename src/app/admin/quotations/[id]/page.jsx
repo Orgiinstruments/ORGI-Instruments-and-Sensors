@@ -37,7 +37,7 @@ async function createRevision(formData) {
 
   const count = await db.quotation.count();
   const currentYear = new Date().getFullYear();
-  const newQuotationNumber = `MEC-QTN-${currentYear}-${String(count + 1).padStart(4, '0')}`;
+  const newQuotationNumber = `ORGI-QTN-${currentYear}-${String(count + 1).padStart(4, '0')}`;
 
   const newRevision = await db.quotation.create({
     data: {

@@ -29,7 +29,7 @@ async function createWorkOrder(formData) {
 
   const currentYear = new Date().getFullYear();
   const count = await db.workOrder.count();
-  const workOrderNumber = `MEC-WO-${currentYear}-${String(count + 1).padStart(4, '0')}`;
+  const workOrderNumber = `ORGI-WO-${currentYear}-${String(count + 1).padStart(4, '0')}`;
 
   const workOrder = await db.workOrder.create({
     data: {

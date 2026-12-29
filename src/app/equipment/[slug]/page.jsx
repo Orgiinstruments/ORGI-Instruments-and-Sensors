@@ -6,6 +6,7 @@ import {
   ArrowLeft, 
   FileText, 
   MessageCircle, 
+  Mail,
   ShieldCheck, 
   Settings2,
   Wrench,
@@ -69,9 +70,14 @@ export default async function EquipmentDetailPage({ params }) {
   }
 
   const company = await getCompanyProfile();
-  const whatsappNumber = (company?.phone || '').replace(/[^0-9]/g, '');
+  const whatsappNumber = (company?.whatsapp || company?.phone || '+91 9444386671').replace(/[^0-9]/g, '');
+  const contactEmail = company?.email || 'orginabllab@gmail.com';
   const whatsappMessage = encodeURIComponent(
-    `Hello ORGI, I would like to inquire about ${item.title} (${item.capacityRange}).`
+    `Hello ORGI Instruments & Sensors, I would like to request a quote for ${item.title} (${item.capacityRange}).`
+  );
+  const emailSubject = encodeURIComponent(`Quotation Request: ${item.title}`);
+  const emailBody = encodeURIComponent(
+    `Hello ORGI Instruments & Sensors,\n\nI would like to request a quotation for:\nProduct: ${item.title}\nSpecification/Range: ${item.capacityRange}\n\nQuantity / Application Details:\n`
   );
 
   return (
@@ -108,17 +114,22 @@ export default async function EquipmentDetailPage({ params }) {
                 <FileText size={14} />
                 REQUEST RFQ
               </Link>
-              {whatsappNumber && (
-                <a
-                  href={`https://wa.me/${whatsappNumber}?text=${whatsappMessage}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[#25D366]/15 border border-[#25D366]/30 text-[#25D366] font-heading text-xs tracking-wider uppercase rounded hover:bg-[#25D366]/25 transition-colors min-h-[44px]"
-                >
-                  <MessageCircle size={15} />
-                  WhatsApp
-                </a>
-              )}
+              <a
+                href={`https://wa.me/${whatsappNumber}?text=${whatsappMessage}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[#25D366]/15 border border-[#25D366]/30 text-[#25D366] font-heading text-xs tracking-wider uppercase rounded hover:bg-[#25D366]/25 transition-colors min-h-[44px]"
+              >
+                <MessageCircle size={15} />
+                WhatsApp
+              </a>
+              <a
+                href={`mailto:${contactEmail}?subject=${emailSubject}&body=${emailBody}`}
+                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-white/5 border border-white/15 text-white font-heading text-xs tracking-wider uppercase rounded hover:bg-white/10 hover:border-white/30 transition-colors min-h-[44px]"
+              >
+                <Mail size={15} />
+                Email Quote
+              </a>
             </div>
           </div>
         </div>
@@ -259,7 +270,7 @@ export default async function EquipmentDetailPage({ params }) {
                   ORGI Quality Promise
                 </div>
                 <p className="leading-relaxed">
-                  Every equipment deployment, overhauling, or erection job is executed under documented ISO 9001:2015 QA procedures and calibrated measurement standards.
+                  Every calibration and instrument supply is supported by NABL Accredited Lab CC-2554 procedures under ISO/IEC 17025:2017 (Valid 07/02/2025 to 06/02/2029).
                 </p>
               </div>
 
@@ -277,6 +288,24 @@ export default async function EquipmentDetailPage({ params }) {
                 >
                   REQUEST RFQ
                 </Link>
+                <div className="grid grid-cols-2 gap-2 pt-1">
+                  <a
+                    href={`https://wa.me/${whatsappNumber}?text=${whatsappMessage}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 bg-[#25D366]/15 border border-[#25D366]/30 text-[#25D366] font-heading text-[11px] tracking-wider uppercase rounded hover:bg-[#25D366]/25 transition-colors"
+                  >
+                    <MessageCircle size={13} />
+                    WhatsApp
+                  </a>
+                  <a
+                    href={`mailto:${contactEmail}?subject=${emailSubject}&body=${emailBody}`}
+                    className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 bg-white/5 border border-white/15 text-white font-heading text-[11px] tracking-wider uppercase rounded hover:bg-white/10 transition-colors"
+                  >
+                    <Mail size={13} />
+                    Email
+                  </a>
+                </div>
               </div>
             </div>
 

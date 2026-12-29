@@ -15,7 +15,7 @@ export async function POST(req) {
 
     const formData = await req.formData();
     
-    const name = formData.get('fullName');
+    const rawName = formData.get('fullName');
     const email = formData.get('email');
     const phone = formData.get('phone');
     const company = formData.get('companyName');
@@ -25,15 +25,18 @@ export async function POST(req) {
     const projectDescription = formData.get('projectDescription');
     const serviceDetailsRaw = formData.get('serviceDetails');
     
-    // Server-side validation
-    if (!name || typeof name !== 'string' || !name.trim()) {
-      return NextResponse.json({ success: false, message: 'Full name is required.' }, { status: 400 });
-    }
-    if (name.length > 100) {
-      return NextResponse.json({ success: false, message: 'Full name is too long.' }, { status: 400 });
-    }
+    // Server-side validation (allow Quick Request without fullName by falling back cleanly)
     if (!email || typeof email !== 'string' || !/\S+@\S+\.\S+/.test(email.trim())) {
       return NextResponse.json({ success: false, message: 'Valid email address is required.' }, { status: 400 });
+    }
+    const name =
+      rawName && typeof rawName === 'string' && rawName.trim()
+        ? rawName.trim()
+        : company && typeof company === 'string' && company.trim()
+          ? company.trim()
+          : email.trim().split('@')[0];
+    if (name.length > 100) {
+      return NextResponse.json({ success: false, message: 'Full name is too long.' }, { status: 400 });
     }
     if (email.length > 150) {
       return NextResponse.json({ success: false, message: 'Email address is too long.' }, { status: 400 });
@@ -54,14 +57,19 @@ export async function POST(req) {
       return NextResponse.json({ success: false, message: 'Timeline exceeds maximum length.' }, { status: 400 });
     }
 
-    // Validate service against allowlist
+    // Validate service against allowlist (current ORGI divisions + product categories + legacy titles)
     const VALID_SERVICES = [
+      'Electro Technical Calibration',
+      'Mechanical Calibration',
+      'Thermal Calibration',
+      'Thermocouples & Industrial Heating Products',
       'Electrical Measurement Calibration',
       'Temperature Calibration',
       'Pressure Instrument Calibration',
       'Instrument Testing & Inspection',
       'Technical Support & Field Service',
       'Annual Calibration Contracts (AMC)',
+      'General Inquiry',
       'Other'
     ];
     if (service && !VALID_SERVICES.includes(service)) {

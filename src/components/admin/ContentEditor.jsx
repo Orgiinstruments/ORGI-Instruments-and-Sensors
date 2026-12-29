@@ -41,7 +41,7 @@ export default function ContentEditor({ initialSettings, saveContentAction }) {
         const parsed = JSON.parse(existing);
         return {
           companyName: parsed.companyName || 'ORGI INSTRUMENTS & SENSORS',
-          phone: parsed.phone || '+91 902569124',
+          phone: parsed.phone || '+91 9444386671',
           email: parsed.email || 'orginabllab@gmail.com',
           address: parsed.address || 'No. 8A, Natarajan Street, Padmavathi Srinivasan Nagar, Ambattur, Chennai – 600053',
           workingHours: parsed.workingHours || '9:30 AM – 5:30 PM',
@@ -54,7 +54,7 @@ export default function ContentEditor({ initialSettings, saveContentAction }) {
     }
     return {
       companyName: 'ORGI INSTRUMENTS & SENSORS',
-      phone: '+91 902569124',
+      phone: '+91 9444386671',
       email: 'orginabllab@gmail.com',
       address: 'No. 8A, Natarajan Street, Padmavathi Srinivasan Nagar, Ambattur, Chennai – 600053',
       workingHours: '9:30 AM – 5:30 PM',

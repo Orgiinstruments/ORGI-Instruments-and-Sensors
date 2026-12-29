@@ -61,8 +61,8 @@ const Footer = ({ contact }) => {
                 <div>
                   <span className="text-[11px] font-heading uppercase tracking-wider text-secondary block mb-0.5">Phone</span>
                   <div className="flex items-center gap-2 flex-wrap text-white/90 font-light">
-                    <a href={`tel:${(contact?.phone || '+91 902569124').replace(/[^0-9+]/g, '')}`} className="hover:text-accent transition-colors">
-                      {contact?.phone || '+91 902569124'}
+                    <a href={`tel:${(contact?.phone || '+91 9444386671').replace(/[^0-9+]/g, '')}`} className="hover:text-accent transition-colors">
+                      {contact?.phone || '+91 9444386671'}
                     </a>
                   </div>
                 </div>
@@ -94,7 +94,7 @@ const Footer = ({ contact }) => {
                 <div>
                   <span className="text-[11px] font-heading uppercase tracking-wider text-secondary block mb-0.5">WhatsApp</span>
                   <a
-                    href={`https://wa.me/${(contact?.whatsapp || contact?.phone || '91902569124').replace(/[^0-9]/g, '')}?text=${encodeURIComponent('Hello ORGI Instruments & Sensors, I have an instrumentation or calibration enquiry.')}`}
+                    href={`https://wa.me/${(contact?.whatsapp || contact?.phone || '919444386671').replace(/[^0-9]/g, '')}?text=${encodeURIComponent('Hello ORGI Instruments & Sensors, I have an instrumentation or calibration enquiry.')}`}
                     target="_blank"
                     rel="noreferrer"
                     className="text-white/90 font-light hover:text-emerald-400 transition-colors inline-flex items-center gap-1.5"
@@ -221,19 +221,28 @@ const Footer = ({ contact }) => {
                 <div className="text-secondary text-xs mt-0.5">{contact?.workingHours || '9:30 AM – 5:30 PM'}</div>
               </div>
               <div className="pt-2 flex items-center gap-3">
-                <div className="bg-white p-1.5 rounded-lg shrink-0">
+                <a
+                  href={contact?.googleMapsUrl || 'https://www.google.com/maps/search/?api=1&query=ORGI+Instruments+and+Sensors+Ambattur+Chennai'}
+                  target="_blank"
+                  rel="noreferrer"
+                  title="Scan or click to open ORGI Instruments & Sensors on Google Maps"
+                  className="bg-white p-1.5 rounded-lg shrink-0 hover:scale-105 transition-transform"
+                >
                   <Image
                     src="/images/location-qr.png"
-                    alt="Scan for ORGI Location"
+                    alt="Scan for ORGI Instruments & Sensors Location"
                     width={72}
                     height={72}
                     className="w-[72px] h-[72px] object-contain"
                     unoptimized
                   />
-                </div>
+                </a>
                 <div className="text-xs text-secondary leading-relaxed">
-                  <span className="text-white font-medium block mb-0.5">Location QR Scanner</span>
-                  Scan to open ORGI Ambattur Lab directions
+                  <span className="text-white font-medium block mb-0.5">ORGI INSTRUMENTS &amp; SENSORS</span>
+                  <span className="text-white/80 block mb-1">
+                    {contact?.address || 'No. 8A, Natarajan Street, Padmavathi Srinivasan Nagar, Ambattur, Chennai – 600053'}
+                  </span>
+                  <span className="text-accent/90">Scan or click to open on Google Maps</span>
                 </div>
               </div>
             </div>

@@ -7,7 +7,7 @@ const RESOURCE_SECTIONS = [
     title: 'ORGI Product & Lab Catalogue',
     description: 'Overview of Electro Technical, Mechanical, and Thermal calibration laboratories, thermocouples, and industrial heating products.',
     items: [
-      { name: 'Official Calibration Scope & Product Catalogue', desc: 'NABL CC-2554 calibration ranges and 10 product categories', available: false },
+      { name: 'Scope of Accreditation', desc: 'ISO/IEC 17025:2017 • NABL CC-2554 Complete Calibration Scope (26 pages)', available: true, download: true, href: '/certificates/Scope_of_Accreditation_CC-2554.pdf' },
     ],
   },
   {
@@ -37,8 +37,8 @@ const RESOURCE_SECTIONS = [
 ];
 
 const FAQS = [
-  { q: 'What calibration services does ORGI provide?', a: 'ORGI INSTRUMENTS & SENSORS provides NABL accredited calibration (CC-2554) across three divisions: Electro Technical Calibration (AT LAB/SITE Source & Measure), Mechanical Calibration (Hydraulic 0 to 700 BAR & Pneumatic -0.85 to 10 BAR), and Thermal Calibration (-15°C to 1200°C sensors & 0°C to 1000°C baths/ovens/chambers).' },
-  { q: 'Where is ORGI located and how do we contact the laboratory?', a: 'Our laboratory is located at No. 8A, Natarajan Street, Padmavathi Srinivasan Nagar, Ambattur, Chennai – 600053. Phone: +91 902569124, Email: orginabllab@gmail.com.' },
+  { q: 'What calibration services does ORGI provide?', a: 'ORGI INSTRUMENTS & SENSORS provides NABL accredited calibration (CC-2554, ISO/IEC 17025:2017) across three divisions: Electro Technical Calibration (AT LAB/SITE Source & Measure), Mechanical Calibration (Hydraulic 0 to 700 BAR & Pneumatic -0.85 to 10 BAR), and Thermal Calibration (-15°C to 1200°C sensors & 0°C to 1000°C baths/ovens/chambers).' },
+  { q: 'Where is ORGI located and how do we contact the laboratory?', a: 'Our laboratory is located at No. 8A, Natarajan Street, Padmavathi Srinivasan Nagar, Ambattur, Chennai – 600053. Phone: +91 9444386671, Email: orginabllab@gmail.com.' },
   { q: 'What thermocouple types does ORGI offer?', a: 'Thermocouples are available in Types J, K, R, N, and S, each offering a distinct temperature range and operating environment (maximum temperature varies with wire diameter).' },
   { q: 'What industrial heating products does ORGI supply?', a: 'We offer Cartridge Heaters, Alkaline Heaters, Strip Heaters, Water/Oil Immersion Heaters, Air Heaters, Porcelain Heaters, Finned Strip Heaters, Band Heaters, and Nozzle Band Heaters.' },
 ];

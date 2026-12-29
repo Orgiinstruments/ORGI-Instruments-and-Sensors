@@ -17,4 +17,4 @@
 | `/certificates/Certificate_CC-2554.pdf` | Linked from `/quality` (`View Certificate PDF`) | Active |
 
 ## 3. Legacy Assets
-- All MECELFAB logos, `public/projects/` media, and fabrication/generator images have been removed.
+- All legacy logos, `public/projects/` media, and unrelated images have been removed.

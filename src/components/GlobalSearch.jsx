@@ -15,7 +15,7 @@ const STATIC_SEARCH_ITEMS = [
 
   // Accreditation & Capabilities
   { type: 'Accreditation', title: 'NABL Accredited Calibration Lab (CC-2554)', href: '/quality', subtitle: 'No. 8A, Natarajan Street, Padmavathi Srinivasan Nagar, Ambattur, Chennai – 600053', icon: CheckCircle2 },
-  { type: 'Action', title: 'Request RFQ / Technical Quotation', href: '/contact', subtitle: 'Contact ORGI at +91 902569124 or orginabllab@gmail.com', icon: FileText },
+  { type: 'Action', title: 'Request RFQ / Technical Quotation', href: '/contact', subtitle: 'Contact ORGI at +91 9444386671 or orginabllab@gmail.com', icon: FileText },
   { type: 'Action', title: 'Calibration & Product Capabilities', href: '/capabilities', subtitle: 'Complete NABL calibration lab ranges, thermocouples, and heating products', icon: FileText },
 ];
 

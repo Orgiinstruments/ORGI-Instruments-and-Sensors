@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Shield, Award, CheckCircle, FileCheck, Users, ChevronRight } from 'lucide-react';
 import { db } from '@/lib/db';
+import ScopeTable from '@/components/ScopeTable';
 
 export const revalidate = 60;
 
@@ -53,23 +54,37 @@ export default async function QualityPage() {
           />
           <div className="flex-1 text-center sm:text-left">
             <span className="text-xs font-heading uppercase tracking-widest text-cyan-400 block mb-2">
-              NABL Accredited Calibration Lab
+              NABL Accredited Calibration Lab &bull; ISO/IEC 17025:2017
             </span>
             <h2 className="text-xl sm:text-2xl font-heading font-medium text-white mb-2">
               Accreditation Number: CC-2554
             </h2>
-            <p className="text-secondary text-sm font-light leading-relaxed mb-4">
-              ORGI Instruments &amp; Sensors provides NABL accredited calibration services (AT LAB / AT SITE) across Electro Technical, Mechanical (Hydraulic &amp; Pneumatic Pressure), and Thermal (Temperature Sensors, Baths, Ovens &amp; Climatic Chambers) disciplines at No. 8A, Natarajan Street, Padmavathi Srinivasan Nagar, Ambattur, Chennai – 600053.
+            <p className="text-xs text-white/60 font-heading tracking-wider uppercase mb-3">
+              Standard: ISO/IEC 17025:2017 &bull; Validity: 07/02/2025 to 06/02/2029
             </p>
-            <a
-              href="/certificates/Certificate_CC-2554.pdf"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-black font-heading text-xs font-semibold uppercase tracking-wider hover:bg-cyan-400 transition-colors"
-            >
-              <span>VIEW CERTIFICATE</span>
-              <span>↗</span>
-            </a>
+            <p className="text-secondary text-sm font-light leading-relaxed mb-4">
+              ORGI Instruments &amp; Sensors provides NABL accredited calibration services (AT LAB / AT SITE) listed under ISO/IEC 17025:2017 across Electro Technical, Mechanical (Hydraulic &amp; Pneumatic Pressure), and Thermal (Temperature Sensors, Baths, Ovens &amp; Climatic Chambers) disciplines at No. 8A, Natarajan Street, Padmavathi Srinivasan Nagar, Ambattur, Chennai – 600053.
+            </p>
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3">
+              <a
+                href="/certificates/Certificate_CC-2554.pdf"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-black font-heading text-xs font-semibold uppercase tracking-wider hover:bg-cyan-400 transition-colors"
+              >
+                <span>VIEW CERTIFICATE</span>
+                <span>↗</span>
+              </a>
+              <a
+                href="/certificates/Scope_of_Accreditation_CC-2554.pdf"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/25 text-white font-heading text-xs font-semibold uppercase tracking-wider hover:bg-white/10 hover:border-white/50 transition-colors"
+              >
+                <span>SCOPE OF ACCREDITATION</span>
+                <span>↓</span>
+              </a>
+            </div>
           </div>
         </div>
 
@@ -129,6 +144,9 @@ export default async function QualityPage() {
             </div>
           </div>
         </div>
+
+        {/* Interactive Searchable Scope of Accreditation Table (CC-2554) */}
+        <ScopeTable />
 
         {/* Quality System */}
         <div className="mb-24">

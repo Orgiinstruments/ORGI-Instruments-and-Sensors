@@ -34,10 +34,10 @@ async function saveQuotation(formData) {
   const discount = parseFloat(formData.get('discount')) || 0;
   const grandTotal = parseFloat(formData.get('grandTotal'));
 
-  // Generate unique quotation number MEC-QT-YYYY-XXXX
+  // Generate unique quotation number ORGI-QT-YYYY-XXXX
   const year = new Date().getFullYear();
   const count = await db.quotation.count();
-  const quotationNumber = `MEC-QT-${year}-${String(count + 1).padStart(4, '0')}`;
+  const quotationNumber = `ORGI-QT-${year}-${String(count + 1).padStart(4, '0')}`;
 
   const quotation = await db.quotation.create({
     data: {

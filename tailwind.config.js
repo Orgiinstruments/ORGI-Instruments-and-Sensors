@@ -26,7 +26,7 @@ export default {
           dark: '#27272a', // Subtle borders
         },
         accent: {
-          DEFAULT: '#FF6B00', // MECELFAB Brand Industrial Safety Orange
+          DEFAULT: '#FF6B00', // ORGI Brand Industrial Safety Orange
           hover: '#FF8533',
           orange: '#FF6B00',
           white: '#ffffff',

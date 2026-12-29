@@ -66,18 +66,18 @@ const Services = ({ services = [] }) => {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 md:gap-8 mb-12 md:mb-20">
           <div>
-            <div className="svc-eyebrow flex items-center gap-3 mb-5 opacity-0">
+            <div className="svc-eyebrow flex items-center gap-3 mb-5">
               <div className="w-5 h-[1px] bg-white/30" />
               <span className="text-white/40 text-[10px] font-heading tracking-[0.3em] uppercase">Our Capabilities</span>
             </div>
-            <h1 className="svc-heading text-3xl md:text-5xl lg:text-6xl font-heading font-light text-white tracking-tight leading-tight opacity-0">
+            <h1 className="svc-heading text-3xl md:text-5xl lg:text-6xl font-heading font-light text-white tracking-tight leading-tight">
               Instrumentation &amp;<br />
               <span className="text-white/35 italic font-serif">Calibration Services.</span>
             </h1>
           </div>
           <Link
             href="/services"
-            className="svc-eyebrow group self-start md:self-end inline-flex items-center gap-3 px-6 py-3 border border-white/15 text-white/50 font-heading text-xs tracking-[0.2em] uppercase hover:border-white/40 hover:text-white transition-all duration-300 opacity-0"
+            className="svc-eyebrow group self-start md:self-end inline-flex items-center gap-3 px-6 py-3 border border-white/15 text-white/50 font-heading text-xs tracking-[0.2em] uppercase hover:border-white/40 hover:text-white transition-all duration-300"
           >
             View All Services
             <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform duration-300" />
@@ -114,7 +114,7 @@ const Services = ({ services = [] }) => {
             return (
               <div
                 key={service.id}
-                className="svc-row group border border-white/5 lg:border-0 lg:border-t lg:border-white/5 lg:last:border-b opacity-0 bg-white/[0.02] lg:bg-transparent rounded-lg overflow-hidden relative"
+                className="svc-row group border border-white/5 lg:border-0 lg:border-t lg:border-white/5 lg:last:border-b bg-white/[0.02] lg:bg-transparent rounded-lg overflow-hidden relative"
                 onMouseEnter={() => setHoveredId(service.id)}
                 onMouseLeave={() => setHoveredId(null)}
                 onFocus={() => setHoveredId(service.id)}

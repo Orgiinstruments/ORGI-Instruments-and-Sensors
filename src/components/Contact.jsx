@@ -152,7 +152,7 @@ const Contact = ({
 
       if (response.ok) {
         const responseData = await response.json();
-        setReferenceNumber(responseData.referenceNumber || 'MEC-REQ-RECEIVED');
+        setReferenceNumber(responseData.referenceNumber || 'ORGI-REQ-RECEIVED');
         setIsSubmitted(true);
         setFormData({
           fullName: '',
@@ -160,7 +160,7 @@ const Contact = ({
           email: '',
           phone: '',
           projectLocation: '',
-          serviceRequired: initialService || (services.length > 0 ? services[0].title : 'Electrical Measurement Calibration'),
+          serviceRequired: initialService || (services.length > 0 ? services[0].title : 'Electro Technical Calibration'),
           projectDescription: '',
           expectedTimeline: '',
           preferredContactMethod: 'Email',
@@ -211,62 +211,6 @@ const Contact = ({
                 {content?.legalName || content?.companyName || 'ORGI Instruments & Sensors'}
               </h3>
               <div className="flex flex-col gap-4">
-                {/* Registered Office & Location QR Hub */}
-                <div className="p-5 sm:p-6 rounded-xl bg-white/[0.02] border border-white/10 hover:border-white/20 transition-all duration-300">
-                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-5">
-                    <div className="flex items-start gap-3.5 flex-1">
-                      <div className="p-2 rounded-lg bg-accent/10 border border-accent/20 text-accent shrink-0 mt-0.5">
-                        <MapPin size={20} />
-                      </div>
-                      <div className="space-y-1.5">
-                        <h4 className="text-xs font-heading font-semibold text-secondary uppercase tracking-widest">
-                          REGISTERED OFFICE / YARDS
-                        </h4>
-                        <p className="text-white/90 text-sm font-light leading-relaxed whitespace-pre-wrap">
-                          {content?.address || 'No. 8A, Natarajan Street, Padmavathi Srinivasan Nagar, Ambattur, Chennai, Tamil Nadu, India – 600053'}
-                        </p>
-                        <a
-                          href={`https://maps.google.com/?q=${encodeURIComponent(content?.address || 'No. 8A, Natarajan Street, Padmavathi Srinivasan Nagar, Ambattur, Chennai, Tamil Nadu, India – 600053')}`}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs text-accent hover:underline font-medium pt-1"
-                        >
-                          <span>Open in Google Maps</span>
-                          <span className="text-xs">↗</span>
-                        </a>
-                      </div>
-                    </div>
-
-                    {/* Integrated QR Scan Token */}
-                    <div className="flex items-center sm:flex-col gap-3.5 pt-4 sm:pt-0 border-t sm:border-t-0 sm:border-l border-white/10 sm:pl-6 shrink-0 justify-center">
-                      <a
-                        href={`https://maps.google.com/?q=${encodeURIComponent(content?.address || 'No. 8A, Natarajan Street, Padmavathi Srinivasan Nagar, Ambattur, Chennai, Tamil Nadu, India – 600053')}`}
-                        target="_blank"
-                        rel="noreferrer"
-                        title="Scan with phone or click to navigate on Google Maps"
-                        className="group relative p-2.5 bg-white rounded-xl shadow-lg hover:scale-105 transition-all duration-300 block shrink-0 ring-1 ring-white/20"
-                      >
-                        <Image
-                          src="/images/orgi-logo.jpg"
-                          alt="Scan location QR code for Google Maps"
-                          width={160}
-                          height={160}
-                          className="w-32 h-32 sm:w-36 sm:h-36 md:w-40 md:h-40 object-contain"
-                          priority
-                        />
-                      </a>
-                      <div className="text-left sm:text-center">
-                        <span className="text-xs font-heading font-medium uppercase tracking-wider text-white block">
-                          Scan for Map
-                        </span>
-                        <span className="text-[11px] text-secondary font-light block mt-0.5">
-                          Open in Google Maps
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
                 {/* 2-Column Grid for Direct Communications & Operations */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Phone Numbers */}
@@ -279,8 +223,8 @@ const Contact = ({
                         PHONE NUMBER
                       </h4>
                       <div className="flex flex-col gap-1 text-sm font-light">
-                        <a href={`tel:${(content?.phone || '+91 902569124').replace(/[^0-9+]/g, '')}`} className="text-white/90 hover:text-white transition-colors">
-                          {content?.phone || '+91 902569124'}
+                        <a href={`tel:${(content?.phone || '+91 9444386671').replace(/[^0-9+]/g, '')}`} className="text-white/90 hover:text-white transition-colors">
+                          {content?.phone || '+91 9444386671'}
                         </a>
                       </div>
                     </div>
@@ -317,7 +261,7 @@ const Contact = ({
                           WHATSAPP
                         </h4>
                         <a
-                          href={`https://wa.me/${(content?.whatsapp || content?.phone || '91902569124').replace(/[^0-9]/g, '')}?text=${encodeURIComponent('Hello ORGI Instruments & Sensors, I have an instrumentation or calibration enquiry.')}`}
+                          href={`https://wa.me/${(content?.whatsapp || content?.phone || '919444386671').replace(/[^0-9]/g, '')}?text=${encodeURIComponent('Hello ORGI Instruments & Sensors, I have an instrumentation or calibration enquiry.')}`}
                           target="_blank"
                           rel="noreferrer"
                           className="text-white/90 text-sm font-light hover:text-white transition-colors"
@@ -356,7 +300,13 @@ const Contact = ({
               </div>
 
               <div className="w-full p-6 rounded-xl border border-white/10 bg-white/[0.02] flex flex-col sm:flex-row items-center gap-6 shadow-lg">
-                <div className="bg-white p-3 rounded-xl shrink-0">
+                <a
+                  href={content?.googleMapsUrl || 'https://www.google.com/maps/search/?api=1&query=ORGI+Instruments+and+Sensors+Ambattur+Chennai'}
+                  target="_blank"
+                  rel="noreferrer"
+                  title="Scan or click to open ORGI Instruments & Sensors on Google Maps"
+                  className="bg-white p-3 rounded-xl shrink-0 hover:scale-105 transition-transform block"
+                >
                   <Image
                     src="/images/location-qr.png"
                     alt="QR Scanner for ORGI Instruments & Sensors Ambattur Location"
@@ -365,7 +315,7 @@ const Contact = ({
                     className="w-40 h-40 object-contain"
                     unoptimized
                   />
-                </div>
+                </a>
                 <div className="text-center sm:text-left">
                   <h4 className="text-white font-heading text-base font-light mb-2">
                     ORGI INSTRUMENTS &amp; SENSORS

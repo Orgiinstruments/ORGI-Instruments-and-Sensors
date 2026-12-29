@@ -130,10 +130,10 @@ export async function createQuotationAction(formData) {
     }
   }
 
-  // Unique sequential quotation number MEC-QT-YYYY-XXXX
+  // Unique sequential quotation number ORGI-QT-YYYY-XXXX
   const currentYear = new Date().getFullYear();
   const count = await db.quotation.count();
-  const quotationNumber = `MEC-QT-${currentYear}-${String(count + 1).padStart(4, "0")}`;
+  const quotationNumber = `ORGI-QT-${currentYear}-${String(count + 1).padStart(4, "0")}`;
 
   const quotation = await db.$transaction(async (tx) => {
     const quote = await tx.quotation.create({
@@ -350,10 +350,10 @@ export async function convertQuotationToWorkOrderAction(quotationId) {
     });
   }
 
-  // Sequential Work Order number: MEC-WO-YYYY-XXXX
+  // Sequential Work Order number: ORGI-WO-YYYY-XXXX
   const currentYear = new Date().getFullYear();
   const count = await db.workOrder.count();
-  const workOrderNumber = `MEC-WO-${currentYear}-${String(count + 1).padStart(4, "0")}`;
+  const workOrderNumber = `ORGI-WO-${currentYear}-${String(count + 1).padStart(4, "0")}`;
 
   // Scheduled date: default to 3 days from now
   const scheduledDate = new Date(Date.now() + 3 * 24 * 60 * 60 * 1000);
@@ -542,7 +542,7 @@ export async function generateInvoiceAction({
   const issueDate = new Date();
   const dueDate = new Date(issueDate.getTime() + (parseInt(dueDateDays) || 30) * 24 * 60 * 60 * 1000);
 
-  // Sequential Invoice Number MEC-INV-YYYY-XXXX
+  // Sequential Invoice Number ORGI-INV-YYYY-XXXX
   const currentYear = new Date().getFullYear();
   const invoiceCount = await db.invoice.count();
   const invoiceNumber = `ORGI-INV-${currentYear}-${String(invoiceCount + 1).padStart(4, "0")}`;
