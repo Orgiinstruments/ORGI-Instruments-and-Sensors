@@ -4,7 +4,8 @@ import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import { Plus, Edit, Trash2, Shield, User as UserIcon } from 'lucide-react';
-import { approveStaffUser, rejectStaffUser } from '@/app/actions/users';
+import { approveStaffUser, rejectStaffUser, deleteManagedUser } from '@/app/actions/users';
+import ChangePasswordForm from '@/components/auth/ChangePasswordForm';
 
 export const metadata = {
   title: 'Staff & User Management | Admin',
@@ -33,7 +34,7 @@ export default async function AdminUsersPage() {
           <h1 className="text-2xl font-bold text-admin-heading">User Access Management</h1>
           <p className="text-admin-muted text-sm mt-1">Manage admin roles and portal access.</p>
         </div>
-        <Link href="/admin/users/new" className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md flex items-center gap-2 text-sm font-medium transition-colors">
+        <Link href="/admin/users/new" className="bg-accent hover:bg-accent-hover text-white px-4 py-2 rounded-md flex items-center gap-2 text-xs font-heading font-semibold uppercase tracking-wider transition-colors">
           <Plus size={16} />
           New User
         </Link>
@@ -100,12 +101,15 @@ export default async function AdminUsersPage() {
                           </form>
                         </>
                       )}
-                      <Link href={`/admin/users/${user.id}/edit`} className="text-blue-600 hover:text-blue-900 transition-colors ml-1">
+                      <Link href={`/admin/users/${user.id}/edit`} className="text-accent hover:text-accent-hover transition-colors ml-1" title="Edit user / Reset password">
                         <Edit size={16} />
                       </Link>
-                      <button className="text-red-500 hover:text-red-700 transition-colors">
-                        <Trash2 size={16} />
-                      </button>
+                      <form action={deleteManagedUser}>
+                        <input type="hidden" name="userId" value={user.id} />
+                        <button type="submit" className="text-red-500 hover:text-red-400 transition-colors" title="Delete user">
+                          <Trash2 size={16} />
+                        </button>
+                      </form>
                     </div>
                   )}
                   {session.user.email === user.email && (
@@ -116,6 +120,18 @@ export default async function AdminUsersPage() {
             ))}
           </tbody>
         </table>
+      </div>
+
+      {/* Admin Change / Reset Password */}
+      <div className="mt-8 bg-admin-surface rounded-md border border-admin-border overflow-hidden max-w-2xl">
+        <div className="px-6 py-3.5 border-b border-admin-border bg-admin-bg/60">
+          <h2 className="text-xs font-heading font-bold uppercase tracking-wider text-admin-heading">
+            Change My Administrator Password ({session.user.email})
+          </h2>
+        </div>
+        <div className="p-6">
+          <ChangePasswordForm />
+        </div>
       </div>
     </div>
   );
