@@ -92,7 +92,7 @@ export async function generateMetadata({ params }) {
 
   if (!industry) return { title: 'Industry Not Found' };
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://orgiinstrumentsandsensors.vercel.app';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.orgiinstrumentsandsensors.com';
   return {
     title: `${industry.title} | ORGI INSTRUMENTS & SENSORS`,
     description: industry.description,

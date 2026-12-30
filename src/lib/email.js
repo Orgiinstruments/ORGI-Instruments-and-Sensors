@@ -28,7 +28,7 @@ const sendMailSafe = async (options) => {
 };
 
 const getBaseUrl = () =>
-  (process.env.NEXTAUTH_URL || process.env.NEXT_PUBLIC_SITE_URL || 'https://orgiinstrumentsandsensors.vercel.app').replace(/\/$/, '');
+  (process.env.NEXTAUTH_URL || process.env.NEXT_PUBLIC_SITE_URL || 'https://www.orgiinstrumentsandsensors.com').replace(/\/$/, '');
 
 export const sendVerificationEmail = async (email, token) => {
   const confirmLink = `${getBaseUrl()}/auth/verify-email?token=${token}`;

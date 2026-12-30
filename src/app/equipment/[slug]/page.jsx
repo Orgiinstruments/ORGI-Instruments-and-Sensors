@@ -29,7 +29,7 @@ export async function generateMetadata({ params }) {
     return { title: 'Equipment Not Found | ORGI' };
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://orgiinstrumentsandsensors.vercel.app';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.orgiinstrumentsandsensors.com';
   return {
     title: `${item.title} (${item.capacityRange}) | ORGI INSTRUMENTS & SENSORS`,
     description: item.shortDescription,

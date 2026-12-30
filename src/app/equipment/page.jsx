@@ -1,6 +1,6 @@
 import EquipmentCatalogView from '@/components/EquipmentCatalogView';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://orgiinstrumentsandsensors.vercel.app';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.orgiinstrumentsandsensors.com';
 
 export const metadata = {
   title: 'Thermocouples & Industrial Heating Products | ORGI INSTRUMENTS & SENSORS',

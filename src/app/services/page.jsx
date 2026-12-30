@@ -6,7 +6,7 @@ import { getAllServices } from '@/data/servicesData';
 
 export const revalidate = 60;
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://orgiinstrumentsandsensors.vercel.app';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.orgiinstrumentsandsensors.com';
 
 export const metadata = {
   title: 'Calibration Services (CC-2554) | ORGI INSTRUMENTS & SENSORS',
