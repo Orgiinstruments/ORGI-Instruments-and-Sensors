@@ -84,11 +84,16 @@ export async function POST(req) {
       }
     });
 
+    const { sendVerificationEmail, sendAdminStaffRegistrationNotification } = await import('@/lib/email');
     try {
-      const { sendVerificationEmail } = await import('@/lib/email');
       await sendVerificationEmail(email, token);
     } catch (emailError) {
       logger.error('Failed to send verification email during registration', emailError);
+    }
+    try {
+      await sendAdminStaffRegistrationNotification({ name, email });
+    } catch (adminEmailError) {
+      logger.error('Failed to send admin staff registration notification email', adminEmailError);
     }
 
     return NextResponse.json(

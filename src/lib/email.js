@@ -117,6 +117,43 @@ export const sendAdminInquiryNotification = async (inquiryData) => {
   await sendMailSafe(mailOptions);
 };
 
+export const sendAdminStaffRegistrationNotification = async ({ name, email }) => {
+  const safeName = escapeHtml(name || 'Unnamed Staff');
+  const safeEmail = escapeHtml(email || '');
+  const mailOptions = {
+    from: process.env.EMAIL_FROM || `"ORGI Instruments & Sensors" <${process.env.SMTP_USER}>`,
+    to: 'jkporgi@gmail.com',
+    subject: `New Staff Registration Pending Approval — ${safeName}`,
+    html: `
+      <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #333;">
+        <div style="background-color: #0a1628; padding: 24px; text-align: center;">
+          <h1 style="color: #fff; font-size: 16px; font-weight: 500; letter-spacing: 2px; margin: 0;">STAFF REGISTRATION PENDING</h1>
+          <p style="color: #38bdf8; font-size: 12px; margin: 8px 0 0;">ORGI Instruments &amp; Sensors</p>
+        </div>
+
+        <div style="padding: 24px;">
+          <p style="font-size: 14px; line-height: 1.6; margin: 0 0 16px;">
+            A new staff account has registered and is waiting for your approval before they can sign in to the Staff Portal.
+          </p>
+
+          <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+            <tr><td style="padding: 10px 12px; border-bottom: 1px solid #eee; font-weight: 600; width: 120px;">Name</td><td style="padding: 10px 12px; border-bottom: 1px solid #eee;">${safeName}</td></tr>
+            <tr><td style="padding: 10px 12px; border-bottom: 1px solid #eee; font-weight: 600;">Email</td><td style="padding: 10px 12px; border-bottom: 1px solid #eee;"><a href="mailto:${safeEmail}">${safeEmail}</a></td></tr>
+            <tr><td style="padding: 10px 12px; border-bottom: 1px solid #eee; font-weight: 600;">Status</td><td style="padding: 10px 12px; border-bottom: 1px solid #eee;">PENDING APPROVAL</td></tr>
+          </table>
+
+          <p style="margin: 24px 0 0;">
+            <a href="${getBaseUrl()}/admin/approvals" style="display: inline-block; padding: 12px 22px; background-color: #0a1628; color: #fff; text-decoration: none; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; border-radius: 4px; margin-right: 10px;">Review in Approval Centre</a>
+            <a href="${getBaseUrl()}/admin/users" style="display: inline-block; padding: 12px 22px; border: 1px solid #0a1628; color: #0a1628; text-decoration: none; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; border-radius: 4px;">Manage Users</a>
+          </p>
+        </div>
+      </div>
+    `,
+  };
+
+  await sendMailSafe(mailOptions);
+};
+
 export const sendCustomerInquiryConfirmation = async (customerEmail, customerName, referenceNumber) => {
   const safeName = escapeHtml(customerName);
   const mailOptions = {
