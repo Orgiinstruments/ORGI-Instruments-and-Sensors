@@ -8,10 +8,18 @@ export const revalidate = 60;
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.orgiinstrumentsandsensors.com';
 
 export const metadata = {
-  title: 'Contact Us | ORGI Instruments & Sensors',
-  description: 'Request a quotation or technical consultation from ORGI Instruments & Sensors. Phone, email, WhatsApp, and online RFQ form available.',
+  title: 'Contact ORGI Instruments & Sensors | Calibration Quote & RFQ — Ambattur, Chennai',
+  description: 'Request a calibration or product quote from ORGI Instruments & Sensors (NABL CC-2554), No. 8A, Natarajan Street, Padmavathi Srinivasan Nagar, Ambattur, Chennai – 600053. Call +91 9444386671 or email orginabllab@gmail.com.',
+  keywords: [
+    'contact ORGI Instruments and Sensors',
+    'calibration quote Chennai',
+    'calibration lab phone number Ambattur',
+    'thermocouple RFQ Chennai',
+    'industrial heater quote Chennai',
+    'NABL lab Ambattur contact',
+  ],
   openGraph: {
-    title: 'Contact Us | ORGI Instruments & Sensors',
+    title: 'Contact ORGI Instruments & Sensors | Ambattur, Chennai',
     description: 'Request a quotation or technical consultation from ORGI Instruments & Sensors. Phone, email, WhatsApp, and online RFQ form available.',
     url: `${siteUrl}/contact`,
     images: [{ url: '/images/hero-bg.png', width: 1200, height: 630, alt: 'Contact ORGI' }],

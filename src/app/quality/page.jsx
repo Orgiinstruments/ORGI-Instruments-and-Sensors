@@ -5,12 +5,24 @@ import ScopeTable from '@/components/ScopeTable';
 
 export const revalidate = 60;
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.orgiinstrumentsandsensors.com';
+
 export const metadata = {
-  title: 'Quality & Technical Competence | ORGI Instruments & Sensors',
-  description: 'Quality-focused instrumentation and calibration operations at ORGI Instruments & Sensors.',
+  title: 'NABL Accreditation CC-2554 & Scope | ORGI Instruments & Sensors',
+  description: 'ORGI Instruments & Sensors NABL Accredited Calibration Laboratory (CC-2554, ISO/IEC 17025:2017, valid 07/02/2025 to 06/02/2029). Download Certificate CC-2554, Scope of Accreditation PDF, and search CMC ranges.',
+  keywords: [
+    'NABL CC-2554',
+    'NABL certificate CC-2554',
+    'Scope of Accreditation CC-2554',
+    'ISO/IEC 17025:2017 calibration lab Chennai',
+    'NABL accredited calibration lab Ambattur',
+    'CMC calibration ranges',
+    'calibration quality assurance',
+  ],
+  alternates: { canonical: `${siteUrl}/quality` },
   openGraph: {
-    title: 'Quality & Technical Competence | ORGI Instruments & Sensors',
-    description: 'Quality-focused instrumentation and calibration operations at ORGI Instruments & Sensors.',
+    title: 'NABL Accreditation CC-2554 & Scope | ORGI Instruments & Sensors',
+    description: 'Download NABL Certificate CC-2554 and Scope of Accreditation PDF, and search calibration ranges.',
     images: [{ url: '/images/hero-bg.png', width: 1200, height: 630, alt: 'ORGI Quality & Technical Competence' }],
     type: 'website',
   },

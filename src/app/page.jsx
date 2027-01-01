@@ -14,14 +14,23 @@ import { getAllServices } from '@/data/servicesData';
 
 export const revalidate = 60;
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.orgiinstrumentsandsensors.com';
 
 export const metadata = {
-  title: 'ORGI Instruments & Sensors | Industrial Instrumentation & Calibration',
-  description: 'ORGI Instruments & Sensors provides industrial instrumentation and measurement-related solutions, supporting businesses with reliable instruments, technical expertise and calibration services.',
+  title: 'ORGI Instruments & Sensors | NABL Calibration Lab (CC-2554) & Industrial Sensors Chennai',
+  description: 'NABL Accredited Calibration Laboratory (CC-2554, ISO/IEC 17025:2017) in Ambattur, Chennai providing Electro Technical, Mechanical (Pressure), and Thermal calibration AT LAB/SITE, plus Thermocouples and Industrial Heating Products.',
+  keywords: [
+    'ORGI Instruments and Sensors',
+    'NABL calibration lab Chennai',
+    'calibration lab Ambattur',
+    'CC-2554 NABL lab',
+    'ISO 17025 calibration lab Chennai',
+    'sensors and instruments Chennai',
+    'thermocouples and industrial heaters',
+  ],
   openGraph: {
-    title: 'ORGI Instruments & Sensors',
-    description: 'Precision in Measurement. Confidence in Every Result. Industrial instrumentation, measurement instruments, and calibration services.',
+    title: 'ORGI Instruments & Sensors | NABL Calibration Lab (CC-2554)',
+    description: 'Precision in Measurement. Confidence in Every Result. NABL Accredited Calibration Laboratory (CC-2554) in Ambattur, Chennai — calibration services, thermocouples, and industrial heaters.',
     url: siteUrl,
     siteName: 'ORGI Instruments & Sensors',
     images: [{ url: '/images/hero-bg.png', width: 1200, height: 630, alt: 'ORGI Instruments & Sensors' }],

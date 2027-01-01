@@ -15,15 +15,47 @@ import { validateEnv } from '@/lib/validateEnv';
 validateEnv();
 
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.orgiinstrumentsandsensors.com';
 
 export const metadata = {
-  title: 'ORGI Instruments & Sensors | Industrial Instrumentation & Calibration',
-  description: 'ORGI Instruments & Sensors provides industrial instrumentation and measurement-related solutions, supporting businesses with reliable instruments, technical expertise and calibration services.',
+  title: 'ORGI Instruments & Sensors | NABL Calibration Lab (CC-2554) in Chennai',
+  description: 'ORGI Instruments & Sensors is an NABL Accredited Calibration Laboratory (CC-2554, ISO/IEC 17025:2017) in Ambattur, Chennai offering Electro Technical, Mechanical & Thermal calibration services, Thermocouples (J, K, R, N, S), and Industrial Heating Products.',
+  keywords: [
+    'ORGI Instruments & Sensors',
+    'ORGI Instruments and Sensors',
+    'NABL calibration lab Chennai',
+    'NABL accredited calibration laboratory Ambattur',
+    'NABL CC-2554',
+    'ISO/IEC 17025:2017 calibration lab',
+    'calibration services Chennai',
+    'calibration lab Tamil Nadu',
+    'electro technical calibration',
+    'mechanical pressure calibration',
+    'thermal temperature calibration',
+    'on site calibration services Chennai',
+    'industrial instrumentation Chennai',
+    'industrial sensors manufacturer Chennai',
+    'thermocouples supplier Chennai',
+    'Type K thermocouple',
+    'Type J thermocouple',
+    'RTD PT-100 calibration',
+    'industrial heaters Chennai',
+    'cartridge heaters',
+    'band heaters',
+    'nozzle band heaters',
+    'strip heaters',
+    'finned strip heaters',
+    'alkaline heaters',
+    'water oil immersion heaters',
+    'air heaters',
+    'porcelain heaters',
+    'measuring instruments calibration',
+    'AMC calibration contracts Chennai',
+  ],
   metadataBase: new URL(siteUrl),
   openGraph: {
-    title: 'ORGI Instruments & Sensors',
-    description: 'Precision in Measurement. Confidence in Every Result. Industrial instrumentation, measurement instruments, and calibration services.',
+    title: 'ORGI Instruments & Sensors | NABL Calibration Lab (CC-2554)',
+    description: 'NABL Accredited Calibration Laboratory (CC-2554, ISO/IEC 17025:2017) in Ambattur, Chennai. Electro Technical, Mechanical & Thermal calibration, Thermocouples, and Industrial Heaters.',
     url: siteUrl,
     siteName: 'ORGI Instruments & Sensors',
     images: [
