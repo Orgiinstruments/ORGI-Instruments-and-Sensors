@@ -68,7 +68,7 @@ export default async function RootLayout({ children }) {
     name: company.legalName,
     alternateName: company.shortName,
     url: company.websiteUrl,
-    logo: `${company.websiteUrl}/favicon.svg`,
+    logo: `${company.websiteUrl}/images/orgi-logo.jpg`,
     description: company.description,
     ...(company.email ? { email: company.email } : {}),
     ...(company.phone ? { telephone: company.phone } : {}),
